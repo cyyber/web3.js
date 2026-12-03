@@ -34,6 +34,7 @@ import {
 	Bytes,
 	ContractAbi,
 	HexString32Bytes,
+	HexString64Bytes,
 	Uint,
 	Filter,
 } from '@theqrl/web3-types';
@@ -50,7 +51,7 @@ export interface EventLog {
 	readonly logIndex?: bigint | number | string;
 	readonly transactionIndex?: bigint | number | string;
 	readonly transactionHash?: HexString32Bytes;
-	readonly blockHash?: HexString32Bytes;
+	readonly blockHash?: HexString64Bytes;
 	readonly blockNumber?: bigint | number | string;
 	readonly address: string;
 	readonly topics: HexString[];
@@ -225,7 +226,7 @@ export interface NonPayableMethodObject<Inputs = unknown[], Outputs = unknown[]>
 	 *   > {
 	 *       "transactionHash": "0x9fc76417374aa880d4449a1f7f31ec597f00b1f6f3dd2d66f4c9c6c445836d8b",
 	 *       "transactionIndex": 0,
-	 *       "blockHash": "0xef95f2f1ed3ca60b048b4bf67cde2195961e0bba6f70bcbea9a2c4e133e34b46",
+	 *       "blockHash": "0xb226f4de52486a258d344353771412394882b6b5c3415e38386977e4955a281c98b01f9f95264a2d2f960f68f8bd8866909ce1f1878760f5f05a4e4c76c5d774",
 	 *       "blockNumber": 3,
 	 *       "contractAddress": "Q0B425Ed8E7399aF5dEFFE13a09e7F1776996a32466aa3c1BB1a34ad61760A2Eb72705C904aB988e3e089E55d1D8081DA21F20544E04CB5f0ac85aA6d5940e38D",
 	 *       "cumulativeGasUsed": 314159,
@@ -246,7 +247,7 @@ export interface NonPayableMethodObject<Inputs = unknown[], Outputs = unknown[]>
 	 *               logIndex: 0,
 	 *               transactionIndex: 0,
 	 *               transactionHash: '0x7f9fade1c0d57a7af66ab4ead79fade1c0d57a7af66ab4ead7c2c2eb7b11a91385',
-	 *               blockHash: '0xfd43ade1c09fade1c0d57a7af66ab4ead7c2c2eb7b11a91ffdd57a7af66ab4ead7',
+	 *               blockHash: '0xcebeed6887e4c98eec782cb9d2c65a8cc6c06aa3a4732cb9d5e2f38f7d94ba394a9606cf749e8348886557407905bfe079d2196ae4bf5fc3c33b90f73a33bca5',
 	 *               blockNumber: 1234,
 	 *               address: 'QCfeC0cbeE560cbD6ed89580204AF71448f1fB8c577e60e9afC6E697019E2312cF3B24B98Eb763627a1C38c96ecd7E7c20BA9774cb6c0a810B78E8ea529ccdc40'
 	 *           },
@@ -414,7 +415,7 @@ export interface PayableMethodObject<Inputs = unknown[], Outputs = unknown[]> {
 	 *   > {
 	 *       "transactionHash": "0x9fc76417374aa880d4449a1f7f31ec597f00b1f6f3dd2d66f4c9c6c445836d8b",
 	 *       "transactionIndex": 0,
-	 *       "blockHash": "0xef95f2f1ed3ca60b048b4bf67cde2195961e0bba6f70bcbea9a2c4e133e34b46",
+	 *       "blockHash": "0xb226f4de52486a258d344353771412394882b6b5c3415e38386977e4955a281c98b01f9f95264a2d2f960f68f8bd8866909ce1f1878760f5f05a4e4c76c5d774",
 	 *       "blockNumber": 3,
 	 *       "contractAddress": "Q0B425Ed8E7399aF5dEFFE13a09e7F1776996a32466aa3c1BB1a34ad61760A2Eb72705C904aB988e3e089E55d1D8081DA21F20544E04CB5f0ac85aA6d5940e38D",
 	 *       "cumulativeGasUsed": 314159,
@@ -435,7 +436,7 @@ export interface PayableMethodObject<Inputs = unknown[], Outputs = unknown[]> {
 	 *               logIndex: 0,
 	 *               transactionIndex: 0,
 	 *               transactionHash: '0x7f9fade1c0d57a7af66ab4ead79fade1c0d57a7af66ab4ead7c2c2eb7b11a91385',
-	 *               blockHash: '0xfd43ade1c09fade1c0d57a7af66ab4ead7c2c2eb7b11a91ffdd57a7af66ab4ead7',
+	 *               blockHash: '0xcebeed6887e4c98eec782cb9d2c65a8cc6c06aa3a4732cb9d5e2f38f7d94ba394a9606cf749e8348886557407905bfe079d2196ae4bf5fc3c33b90f73a33bca5',
 	 *               blockNumber: 1234,
 	 *               address: 'QCfeC0cbeE560cbD6ed89580204AF71448f1fB8c577e60e9afC6E697019E2312cF3B24B98Eb763627a1C38c96ecd7E7c20BA9774cb6c0a810B78E8ea529ccdc40'
 	 *           },

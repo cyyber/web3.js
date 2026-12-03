@@ -20,6 +20,7 @@ import {
 	BlockNumberOrTag,
 	Filter,
 	HexString32Bytes,
+	HexString64Bytes,
 	HexStringBytes,
 	QRLTypedData,
 	TransactionCallAPI,
@@ -107,9 +108,9 @@ export async function getTransactionCount(
 
 export async function getBlockTransactionCountByHash(
 	requestManager: Web3RequestManager,
-	blockHash: HexString32Bytes,
+	blockHash: HexString64Bytes,
 ) {
-	validator.validate(['bytes32'], [blockHash]);
+	validator.validate(['bytes64'], [blockHash]);
 
 	return requestManager.send({
 		method: 'qrl_getBlockTransactionCountByHash',
@@ -257,10 +258,10 @@ export async function estimateGas(
 
 export async function getBlockByHash(
 	requestManager: Web3RequestManager,
-	blockHash: HexString32Bytes,
+	blockHash: HexString64Bytes,
 	hydrated: boolean,
 ) {
-	validator.validate(['bytes32', 'bool'], [blockHash, hydrated]);
+	validator.validate(['bytes64', 'bool'], [blockHash, hydrated]);
 
 	return requestManager.send({
 		method: 'qrl_getBlockByHash',
@@ -295,10 +296,10 @@ export async function getTransactionByHash(
 
 export async function getTransactionByBlockHashAndIndex(
 	requestManager: Web3RequestManager,
-	blockHash: HexString32Bytes,
+	blockHash: HexString64Bytes,
 	transactionIndex: Uint,
 ) {
-	validator.validate(['bytes32', 'hex'], [blockHash, transactionIndex]);
+	validator.validate(['bytes64', 'hex'], [blockHash, transactionIndex]);
 
 	return requestManager.send({
 		method: 'qrl_getTransactionByBlockHashAndIndex',

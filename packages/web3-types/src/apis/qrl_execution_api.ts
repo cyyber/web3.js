@@ -17,6 +17,7 @@ along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 import {
 	Address,
 	HexString32Bytes,
+	HexString64Bytes,
 	Uint,
 	HexStringBytes,
 	HexStringSingleByte,
@@ -83,7 +84,7 @@ export type TransactionSignedAPI = Transaction1559SignedAPI;
 
 // https://github.com/ethereum/execution-apis/blob/main/src/schemas/transaction.yaml#L216
 export type TransactionInfoAPI = TransactionSignedAPI & {
-	readonly blockHash?: HexString32Bytes;
+	readonly blockHash?: HexString64Bytes;
 	readonly blockNumber?: Uint;
 	readonly from: Address;
 	readonly hash: HexString32Bytes;
@@ -99,8 +100,10 @@ export interface SignedTransactionInfoAPI {
 export type TransactionWithSenderAPI = TransactionUnsignedAPI & { from: Address };
 
 // https://github.com/ethereum/execution-apis/blob/main/src/schemas/block.yaml#L2
+// The byte type covers the block hash, the parent hash and the header's trie roots, which are
+// 64-byte Keccak-512 digests, and `prevRandao`, which stays 32 bytes.
 export type BlockAPI = BlockBase<
-	HexString32Bytes,
+	HexString64Bytes,
 	HexString,
 	Uint,
 	HexStringBytes,
@@ -128,7 +131,9 @@ export type SyncingStatusAPI =
 export type FeeHistoryResultAPI = FeeHistoryBase<Uint>;
 
 // https://github.com/ethereum/execution-apis/blob/main/src/schemas/filter.yaml#L2
-export type FilterResultsAPI = HexString32Bytes[] | LogAPI[];
+// A block filter yields 64-byte block hashes, a pending transaction filter 32-byte
+// transaction hashes.
+export type FilterResultsAPI = HexString32Bytes[] | HexString64Bytes[] | LogAPI[];
 
 // The reply of `qrl_createAccessList` (go-qrl `internal/qrlapi` `accessListResult`): the
 // access list the call touched, the gas it used with that list, and the revert reason when
@@ -141,9 +146,9 @@ export interface AccessListResultAPI {
 
 export type QRLExecutionAPI = {
 	// https://github.com/ethereum/execution-apis/blob/main/src/eth/block.yaml
-	qrl_getBlockByHash: (blockHash: HexString32Bytes, hydrated: boolean) => BlockAPI;
+	qrl_getBlockByHash: (blockHash: HexString64Bytes, hydrated: boolean) => BlockAPI;
 	qrl_getBlockByNumber: (blockNumber: BlockNumberOrTag, hydrated: boolean) => BlockAPI;
-	qrl_getBlockTransactionCountByHash: (blockHash: HexString32Bytes) => Uint;
+	qrl_getBlockTransactionCountByHash: (blockHash: HexString64Bytes) => Uint;
 	qrl_getBlockTransactionCountByNumber: (blockNumber: BlockNumberOrTag) => Uint;
 
 	// https://github.com/ethereum/execution-apis/blob/main/src/eth/transaction.yaml
@@ -151,7 +156,7 @@ export type QRLExecutionAPI = {
 		transactionHash: HexString32Bytes,
 	) => TransactionInfoAPI | undefined;
 	qrl_getTransactionByBlockHashAndIndex: (
-		blockHash: HexString32Bytes,
+		blockHash: HexString64Bytes,
 		transactionIndex: Uint,
 	) => TransactionInfoAPI | undefined;
 	qrl_getTransactionByBlockNumberAndIndex: (

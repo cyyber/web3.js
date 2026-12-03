@@ -34,8 +34,8 @@ export const topicOf = (signature: string): string => rightPad(sha3Raw(signature
 
 const BLOCK = {
 	number: '0x10',
-	hash: `0x${'55'.repeat(32)}`,
-	parentHash: `0x${'66'.repeat(32)}`,
+	hash: `0x${'55'.repeat(64)}`,
+	parentHash: `0x${'66'.repeat(64)}`,
 	baseFeePerGas: '0x7',
 	gasLimit: '0x1c9c380',
 	gasUsed: '0x0',
@@ -45,9 +45,9 @@ const BLOCK = {
 	size: '0x1',
 	extraData: '0x',
 	logsBloom: `0x${'0'.repeat(512)}`,
-	stateRoot: `0x${'0'.repeat(64)}`,
-	receiptsRoot: `0x${'0'.repeat(64)}`,
-	transactionsRoot: `0x${'0'.repeat(64)}`,
+	stateRoot: `0x${'0'.repeat(128)}`,
+	receiptsRoot: `0x${'0'.repeat(128)}`,
+	transactionsRoot: `0x${'0'.repeat(128)}`,
 	prevRandao: `0x${'0'.repeat(64)}`,
 };
 
@@ -57,7 +57,7 @@ export const RECEIPT = {
 	contractAddress: null,
 	transactionHash: `0x${'33'.repeat(32)}`,
 	blockNumber: '0x10',
-	blockHash: `0x${'55'.repeat(32)}`,
+	blockHash: `0x${'55'.repeat(64)}`,
 	transactionIndex: '0x0',
 	gasUsed: '0x5208',
 	cumulativeGasUsed: '0x5208',

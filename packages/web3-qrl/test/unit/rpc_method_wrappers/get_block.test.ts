@@ -44,13 +44,13 @@ describe('getBlock', () => {
 		`should call rpcMethods.getBlock with expected parameters\nTitle: %s\nInput parameters: %s\n`,
 		async (_, inputParameters) => {
 			const [inputBlock, hydrated] = inputParameters;
-			// Only a 32-byte value is a block hash (P4-L-11).
-			const inputBlockIsBytes = isBytes(inputBlock as Bytes, { size: 32 });
+			// Only a 64-byte value is a block hash (P4-L-11).
+			const inputBlockIsBytes = isBytes(inputBlock as Bytes, { size: 64 });
 
 			let inputBlockFormatted;
 
 			if (inputBlockIsBytes) {
-				inputBlockFormatted = format({ format: 'bytes32' }, inputBlock, QRL_DATA_FORMAT);
+				inputBlockFormatted = format({ format: 'bytes64' }, inputBlock, QRL_DATA_FORMAT);
 			} else if (isNullish(inputBlock)) {
 				inputBlockFormatted = web3Context.defaultBlock;
 			} else {
@@ -72,8 +72,8 @@ describe('getBlock', () => {
 			const requested = inputBlock ?? web3Context.defaultBlock;
 			const expectedMockRpcResponse = {
 				...baseResponse,
-				...(isBytes(requested as Bytes, { size: 32 })
-					? { hash: format({ format: 'bytes32' }, requested, QRL_DATA_FORMAT) }
+				...(isBytes(requested as Bytes, { size: 64 })
+					? { hash: format({ format: 'bytes64' }, requested, QRL_DATA_FORMAT) }
 					: isBlockTag(requested as string)
 						? {}
 						: { number: format({ format: 'uint' }, requested, QRL_DATA_FORMAT) }),
@@ -83,8 +83,8 @@ describe('getBlock', () => {
 				expectedMockRpcResponse,
 				expectedReturnFormat,
 			);
-			// Only a 32-byte value is a block hash (P4-L-11).
-			const inputBlockIsBytes = isBytes(inputBlock as Bytes, { size: 32 });
+			// Only a 64-byte value is a block hash (P4-L-11).
+			const inputBlockIsBytes = isBytes(inputBlock as Bytes, { size: 64 });
 			(
 				(inputBlockIsBytes
 					? qrlRpcMethods.getBlockByHash

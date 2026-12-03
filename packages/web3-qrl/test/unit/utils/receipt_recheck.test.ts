@@ -25,7 +25,7 @@ test.each([{ logs: 'x' }, { from: 5 }, { logsBloom: 7 }, { logs: [[[[{}]]]] }])(
 	async fields => {
 		(qrlRpcMethods.getTransactionReceipt as jest.Mock).mockResolvedValue({
 			...expectedTransactionReceipt,
-			blockHash: `0x${'ab'.repeat(32)}`,
+			blockHash: `0x${'ab'.repeat(64)}`,
 			...fields,
 		});
 		return expect(
@@ -34,7 +34,7 @@ test.each([{ logs: 'x' }, { from: 5 }, { logsBloom: 7 }, { logs: [[[[{}]]]] }])(
 	},
 );
 test('adopts a validated moved receipt', async () => {
-	const fresh = { ...expectedTransactionReceipt, blockHash: `0x${'ab'.repeat(32)}` };
+	const fresh = { ...expectedTransactionReceipt, blockHash: `0x${'ab'.repeat(64)}` };
 	(qrlRpcMethods.getTransactionReceipt as jest.Mock).mockResolvedValue(fresh);
 	await expect(recheckReceipt(new Web3Context(), expectedTransactionReceipt)).resolves.toEqual({
 		kind: 'moved',
@@ -46,7 +46,7 @@ test.each([false, true])('does not adopt a foreign receipt (moved=%s)', async mo
 	(qrlRpcMethods.getTransactionReceipt as jest.Mock).mockResolvedValue({
 		...expectedTransactionReceipt,
 		transactionHash: `0x${'ff'.repeat(32)}`,
-		...(moved ? { blockHash: `0x${'ab'.repeat(32)}` } : {}),
+		...(moved ? { blockHash: `0x${'ab'.repeat(64)}` } : {}),
 	});
 	await expect(recheckReceipt(new Web3Context(), expectedTransactionReceipt)).resolves.toEqual({
 		kind: 'unknown',

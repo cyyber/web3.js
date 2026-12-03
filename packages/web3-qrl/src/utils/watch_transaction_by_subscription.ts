@@ -20,7 +20,7 @@ import { format } from '@theqrl/web3-utils';
 import { DataFormat } from '@theqrl/web3-types';
 import { NewHeadsSubscription } from '../web3_subscriptions.js';
 import { transactionReceiptSchema } from '../schemas.js';
-import { isHash32, isValidUnsignedHexNumber } from './hex_guards.js';
+import { isHash64, isValidUnsignedHexNumber } from './hex_guards.js';
 import { reportWatcherError, emitConfirmation } from './promi_event_errors.js';
 import {
 	missingReceiptError,
@@ -101,8 +101,8 @@ export const watchTransactionBySubscription = <
 					if (
 						!newBlockHeader?.number ||
 						!isValidUnsignedHexNumber(newBlockHeader.number) ||
-						!isHash32(newBlockHeader.hash) ||
-						!isHash32(newBlockHeader.parentHash) ||
+						!isHash64(newBlockHeader.hash) ||
+						!isHash64(newBlockHeader.parentHash) ||
 						// For some cases, the on-data event is fired couple times for the same block!
 						// This needs investigation but seems to be because of multiple `subscription.on('data'...)` even this should not cause that.
 						lastCaughtBlockHash === newBlockHeader?.parentHash
@@ -158,7 +158,7 @@ export const watchTransactionBySubscription = <
 								),
 								receipt: format(transactionReceiptSchema, receipt, returnFormat),
 								latestBlockHash: format(
-									{ format: 'bytes32' },
+									{ format: 'bytes64' },
 									newBlockHeader.hash as Bytes,
 									returnFormat,
 								),

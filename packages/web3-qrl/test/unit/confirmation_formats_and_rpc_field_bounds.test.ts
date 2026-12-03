@@ -64,7 +64,7 @@ test('allows creation receipt nulls and only a paired pending block hash/miner',
 	expect(() =>
 		assertRpcResult(
 			'qrl_getBlockByNumber',
-			{ hash: `0x${'ab'.repeat(32)}`, miner: null },
+			{ hash: `0x${'ab'.repeat(64)}`, miner: null },
 			blockSchema,
 		),
 	).toThrow();
@@ -108,7 +108,7 @@ test.each([FMT_BYTES.HEX, FMT_BYTES.UINT8ARRAY])(
 			effectiveGasPrice: '0x1',
 			type: '0x2',
 			blockNumber: '0x11',
-			blockHash: `0x${'ab'.repeat(32)}`,
+			blockHash: `0x${'ab'.repeat(64)}`,
 			transactionHash: `0x${'cd'.repeat(32)}`,
 			status: '0x1',
 		};
@@ -119,7 +119,7 @@ test.each([FMT_BYTES.HEX, FMT_BYTES.UINT8ARRAY])(
 					await Promise.resolve(
 						method === 'qrl_getTransactionReceipt'
 							? receipt
-							: { hash: `0x${'ef'.repeat(32)}`, number: params[0] },
+							: { hash: `0x${'ef'.repeat(64)}`, number: params[0] },
 					),
 			);
 		const context = new Web3Context({ request, supportsSubscriptions: () => false } as never);
@@ -169,14 +169,14 @@ test.each(reorgFormats)(
 		const returnFormat: DataFormat = { number, bytes };
 		const receipt = {
 			blockNumber: '0x10',
-			blockHash: `0x${'ab'.repeat(32)}`,
+			blockHash: `0x${'ab'.repeat(64)}`,
 			transactionHash: `0x${'cd'.repeat(32)}`,
 			status: '0x1',
 		} as TransactionReceipt;
 		const moved = {
 			...receipt,
 			blockNumber: '0x11',
-			blockHash: `0x${'ef'.repeat(32)}`,
+			blockHash: `0x${'ef'.repeat(64)}`,
 			status,
 		};
 		const request = jest
@@ -186,7 +186,7 @@ test.each(reorgFormats)(
 					await Promise.resolve(
 						method === 'qrl_getTransactionReceipt'
 							? moved
-							: { hash: `0x${'12'.repeat(32)}`, number: params[0] },
+							: { hash: `0x${'12'.repeat(64)}`, number: params[0] },
 					),
 			);
 		const context = new Web3Context({
@@ -227,8 +227,8 @@ test.each(reorgFormats)(
 				for (const n of [18, 19]) {
 					sub.emit('data', {
 						number: `0x${n.toString(16)}`,
-						hash: `0x${n.toString(16).padStart(64, '0')}`,
-						parentHash: `0x${(n - 1).toString(16).padStart(64, '0')}`,
+						hash: `0x${n.toString(16).padStart(128, '0')}`,
+						parentHash: `0x${(n - 1).toString(16).padStart(128, '0')}`,
 					});
 					// eslint-disable-next-line no-await-in-loop -- process each header before the next
 					await jest.advanceTimersByTimeAsync(1);

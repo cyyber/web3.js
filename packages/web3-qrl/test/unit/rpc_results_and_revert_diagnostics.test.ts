@@ -30,6 +30,7 @@ import { getTransactionError } from '../../src/utils/get_transaction_error';
 import { validateFeeMarketGas } from '../../src/validation';
 const address = `Q${'11'.repeat(64)}`;
 const hash = `0x${'22'.repeat(32)}`;
+const blockHash = `0x${'33'.repeat(64)}`;
 const context = (request: jest.Mock) => new Web3Context<QRLExecutionAPI>({ provider: { request } });
 describe('RPC results, fees and revert diagnostics (pass-5 audit)', () => {
 	it.each([
@@ -108,7 +109,9 @@ describe('RPC results, fees and revert diagnostics (pass-5 audit)', () => {
 	it('rejects a null miner on a mined block', async () => {
 		await expect(
 			rpc.getBlock(
-				context(jest.fn().mockResolvedValue({ hash, miner: null, number: '0x1' })),
+				context(
+					jest.fn().mockResolvedValue({ hash: blockHash, miner: null, number: '0x1' }),
+				),
 				'latest',
 				false,
 				fmt,

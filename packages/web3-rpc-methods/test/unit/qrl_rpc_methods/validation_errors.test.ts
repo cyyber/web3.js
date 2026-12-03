@@ -105,4 +105,38 @@ describe('caller input that used to escape as a raw TypeError (L-26)', () => {
 			},
 		);
 	});
+
+	// go-qrl's block hashes are 64-byte Keccak-512 digests (`common.Hash512`).
+	describe('block hash methods', () => {
+		const blockHash = `0x${'ab'.repeat(64)}`;
+
+		it.each([
+			['a 32-byte hash', `0x${'ab'.repeat(32)}`],
+			['a 63-byte value', `0x${'ab'.repeat(63)}`],
+			['a 65-byte value', `0x${'ab'.repeat(65)}`],
+			['a non-hex value', 'zz'],
+		])('reject %s as a block hash with a Web3ValidatorError', async (_, value) => {
+			await expect(
+				qrlRpcMethods.getBlockByHash(requestManager, value, false),
+			).rejects.toBeInstanceOf(Web3ValidatorError);
+			await expect(
+				qrlRpcMethods.getBlockTransactionCountByHash(requestManager, value),
+			).rejects.toBeInstanceOf(Web3ValidatorError);
+			await expect(
+				qrlRpcMethods.getTransactionByBlockHashAndIndex(requestManager, value, '0x0'),
+			).rejects.toBeInstanceOf(Web3ValidatorError);
+			expect(sendSpy).not.toHaveBeenCalled();
+		});
+
+		it('send a 64-byte block hash', async () => {
+			await qrlRpcMethods.getBlockByHash(requestManager, blockHash, true);
+			await qrlRpcMethods.getBlockTransactionCountByHash(requestManager, blockHash);
+			await qrlRpcMethods.getTransactionByBlockHashAndIndex(requestManager, blockHash, '0x0');
+			expect(sendSpy.mock.calls.map(([request]) => request as unknown)).toEqual([
+				{ method: 'qrl_getBlockByHash', params: [blockHash, true] },
+				{ method: 'qrl_getBlockTransactionCountByHash', params: [blockHash] },
+				{ method: 'qrl_getTransactionByBlockHashAndIndex', params: [blockHash, '0x0'] },
+			]);
+		});
+	});
 });

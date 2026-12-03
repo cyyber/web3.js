@@ -62,7 +62,7 @@ describe('getBlockByHash', () => {
 		async (_, inputParameters) => {
 			const validatorSpy = jest.spyOn(validator, 'validate');
 			await qrlRpcMethods.getBlockByHash(requestManager, ...inputParameters);
-			expect(validatorSpy).toHaveBeenCalledWith(['bytes32', 'bool'], inputParameters);
+			expect(validatorSpy).toHaveBeenCalledWith(['bytes64', 'bool'], inputParameters);
 		},
 	);
 });

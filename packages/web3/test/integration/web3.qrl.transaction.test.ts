@@ -67,7 +67,7 @@ describe('signTransaction', () => {
 						case 'qrl_getTransactionReceipt':
 							response.result = {
 								blockHash:
-									'0xa957d47df264a31badc3ae823e10ac1d444b098d9b73d204c40426e57f47e8c3',
+									'0xa957d47df264a31badc3ae823e10ac1d444b098d9b73d204c40426e57f47e8c3a957d47df264a31badc3ae823e10ac1d444b098d9b73d204c40426e57f47e8c3',
 								blockNumber: `0x${blockNum.toString(16)}`,
 								cumulativeGasUsed: '0xa12515',
 								// "effectiveGasPrice": payload.effectiveGasPrice,

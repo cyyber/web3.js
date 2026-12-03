@@ -20,7 +20,7 @@ export const mockRpcResponse: LogsInput[] = [
 	{
 		logIndex: '0x1',
 		blockNumber: '0x1b4',
-		blockHash: `0x${'82'.repeat(32)}`,
+		blockHash: `0x${'82'.repeat(64)}`,
 		transactionHash: `0x${'df'.repeat(32)}`,
 		transactionIndex: '0x0',
 		address:

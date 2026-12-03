@@ -18,6 +18,8 @@ minimumReleaseAgeExclude:
 # fails on it.
 - 'body-parser@2.4.0'
 - 'joi@17.13.9'
+- 'cross-spawn@7.1.2'
+- 'websocket-driver@0.8.2'
 blockExoticSubdeps: true
 overrides:
   # CVE-2026-118664 — remove decode-uri-component via micromatch 3's
@@ -45,14 +47,14 @@ overrides:
   # (critical); release tooling via conventional-changelog-writer.
   "handlebars@<4.7.10": "4.7.10"
   # CVE remediation — ws memory-exhaustion DoS (high)
-  "ws@>=7.0.0 <7.5.11": "7.5.11"
-  "ws@>=8.0.0 <8.21.0": "8.21.0"
+  "ws@>=7.0.0 <7.5.14": "7.5.14"
+  "ws@>=8.0.0 <8.23.0": "8.23.0"
   # CVE remediation — high/critical in dev tooling (Trivy HIGH,CRITICAL gate)
-  "http-proxy-middleware@<2.0.10": "2.0.10"
-  "http-proxy-middleware@>=4.0.0 <4.1.1": "4.2.0"
+  "http-proxy-middleware@<2.0.12": "2.0.12"
+  "http-proxy-middleware@>=4.0.0 <4.2.2": "4.2.2"
   "linkify-it@<5.0.1": "5.0.2"
   "tmp@<0.2.6": "0.2.7"
-  "websocket-driver@<0.7.5": "0.7.5"
+  "websocket-driver@<0.8.2": "0.8.2"
   "@babel/plugin-transform-modules-systemjs@<7.29.4": "7.29.4"
   "qs@>=6.11.1 <6.15.2": "6.15.3"
   "cookie@<0.7.0": "0.7.2"
@@ -78,6 +80,12 @@ overrides:
   "source-map-js@<1.2.2": "1.2.2"
   "tinypool@<2.1.2": "2.1.2"
   "webpack-dev-middleware@>=7.0.0 <7.4.6": "7.4.6"
+  # CVE-2026-137199 — cross-spawn command injection when spawning batch files on
+  # Windows (critical); 7.1.2 also carries the GHSA-w3gc-668g-rf8f follow-up fix.
+  "cross-spawn@>=7.0.0 <7.1.2": "7.1.2"
+  # CVE-2026-140008 — minimatch quadratic compile time for long wildcard
+  # patterns (high); lint tooling via eslint-plugin-import-x.
+  "minimatch@>=11.0.0 <11.0.7": "11.0.8"
   "@docusaurus/core": 3.10.2
   "@docusaurus/mdx-loader": 3.10.2
   "@docusaurus/module-type-aliases": 3.10.2

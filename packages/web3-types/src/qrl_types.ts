@@ -110,7 +110,7 @@ export interface LogsOutput {
 	readonly logIndex?: Numbers;
 	readonly transactionIndex?: Numbers;
 	readonly transactionHash?: HexString32Bytes;
-	readonly blockHash?: HexString32Bytes;
+	readonly blockHash?: HexString64Bytes;
 	readonly blockNumber?: Numbers;
 	readonly address: string;
 	readonly topics: HexString[];
@@ -137,7 +137,7 @@ export interface BlockOutput {
 	readonly transactions?: TransactionOutput[];
 	readonly miner?: QPrefixedHexString;
 	readonly baseFeePerGas?: bigint | number;
-	readonly parentHash?: HexString32Bytes;
+	readonly parentHash?: HexString64Bytes;
 }
 
 /**
@@ -153,14 +153,14 @@ export interface Withdrawals {
 }
 
 export interface BlockHeaderOutput {
-	readonly hash?: HexString32Bytes;
-	readonly parentHash?: HexString32Bytes;
-	readonly receiptsRoot?: HexString32Bytes;
+	readonly hash?: HexString64Bytes;
+	readonly parentHash?: HexString64Bytes;
+	readonly receiptsRoot?: HexString64Bytes;
 	readonly miner?: QPrefixedHexString;
-	readonly stateRoot?: HexString32Bytes;
-	readonly transactionsRoot?: HexString32Bytes;
+	readonly stateRoot?: HexString64Bytes;
+	readonly transactionsRoot?: HexString64Bytes;
 	/** @deprecated Ethereum leftover: QRL block headers carry no withdrawals root. */
-	readonly withdrawalsRoot?: HexString32Bytes;
+	readonly withdrawalsRoot?: HexString64Bytes;
 	readonly logsBloom?: Bytes;
 	readonly number?: Numbers;
 	readonly gasLimit: Numbers;
@@ -256,8 +256,8 @@ export interface Filter {
 	readonly fromBlock?: BlockNumberOrTag;
 	readonly toBlock?: BlockNumberOrTag;
 	readonly address?: Address | Address[];
-	/** Restricts the filter to the logs of one block; a 32-byte block hash, not an address. */
-	readonly blockHash?: HexString32Bytes;
+	/** Restricts the filter to the logs of one block; a 64-byte block hash, not an address. */
+	readonly blockHash?: HexString64Bytes;
 	// Using "null" type intentionally to match specifications
 	readonly topics?: (null | Topic | Topic[])[];
 	readonly filter?: FilterOption;

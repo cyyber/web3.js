@@ -32,15 +32,22 @@ import { hexToBytes } from '@theqrl/web3-utils';
 import * as rpc from '../../src/rpc_method_wrappers';
 import { decodeSignedTransaction } from '../../src/utils/decode_signed_transaction';
 
-const hash = `0x${'ab'.repeat(32)}`;
-const otherHash = `0x${'cd'.repeat(32)}`;
+// Block hashes are 64 bytes; transaction hashes stay 32.
+const hash = `0x${'ab'.repeat(64)}`;
+const otherHash = `0x${'cd'.repeat(64)}`;
+const transactionHash = `0x${'cd'.repeat(32)}`;
 const address = `Q${'ab'.repeat(64)}`;
 const otherAddress = `Q${'cd'.repeat(64)}`;
 const topic = `0x${'12'.repeat(64)}`;
 const otherTopic = `0x${'34'.repeat(64)}`;
 const context = (reply: unknown) =>
 	new Web3Context<QRLExecutionAPI>({ provider: { request: jest.fn().mockResolvedValue(reply) } });
-const tx = { hash: otherHash, blockHash: hash, blockNumber: '0x12', transactionIndex: '0x0' };
+const tx = {
+	hash: transactionHash,
+	blockHash: hash,
+	blockNumber: '0x12',
+	transactionIndex: '0x0',
+};
 const log = { address, topics: [topic, otherTopic], data: '0x' };
 
 test('snapshots raw log arguments, including nested topic alternatives (P13-QRL-1)', () => {

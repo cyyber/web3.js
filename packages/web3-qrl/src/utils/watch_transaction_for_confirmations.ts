@@ -62,7 +62,7 @@ export function watchTransactionForConfirmations<
 	if (isNullish(transactionReceipt) || isNullish(transactionReceipt.blockHash))
 		throw new TransactionMissingReceiptOrBlockHashError({
 			receipt: transactionReceipt,
-			blockHash: format({ format: 'bytes32' }, transactionReceipt?.blockHash, returnFormat),
+			blockHash: format({ format: 'bytes64' }, transactionReceipt?.blockHash, returnFormat),
 			transactionHash: format({ format: 'bytes32' }, transactionHash, returnFormat),
 		});
 
@@ -72,7 +72,7 @@ export function watchTransactionForConfirmations<
 	if (!isBlockHash(transactionReceipt.blockHash) || !isUInt(transactionReceipt.blockNumber)) {
 		throw invalidResponseError(
 			'qrl_getTransactionReceipt',
-			'a receipt with a 32-byte block hash and an unsigned block number',
+			'a receipt with a 64-byte block hash and an unsigned block number',
 			transactionReceipt,
 		);
 	}
@@ -82,7 +82,7 @@ export function watchTransactionForConfirmations<
 	emitConfirmation(transactionPromiEvent, {
 		confirmations: format({ format: 'uint' }, firstConfirmation, returnFormat),
 		receipt: format(transactionReceiptSchema, transactionReceipt, returnFormat),
-		latestBlockHash: format({ format: 'bytes32' }, transactionReceipt.blockHash, returnFormat),
+		latestBlockHash: format({ format: 'bytes64' }, transactionReceipt.blockHash, returnFormat),
 	});
 
 	// One confirmation already satisfies a threshold of 0 or 1: no watcher is started, which

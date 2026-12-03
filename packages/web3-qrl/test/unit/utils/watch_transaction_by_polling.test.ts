@@ -50,7 +50,7 @@ beforeEach(() => {
 jest.mock('../../../src/utils/wait_for_transaction_receipt');
 
 const mockBlockData = {
-	hash: '0xdc0818cf78f21a8e70579cb46a43643f78291264dda342ae31049421c82d21ae',
+	hash: '0xdc0818cf78f21a8e70579cb46a43643f78291264dda342ae31049421c82d21aedc0818cf78f21a8e70579cb46a43643f78291264dda342ae31049421c82d21ae',
 };
 
 const testMessage =
@@ -164,6 +164,8 @@ describe('watchTransactionByPolling', () => {
 		it.each([
 			{ hash: '0x1' },
 			{ hash: 7 },
+			// A 32-byte value is not a block hash: go-qrl's are 64-byte Keccak-512 digests.
+			{ hash: `0x${'ab'.repeat(32)}` },
 			{ number: '0x0' },
 			{ number: 'abc' },
 			{ number: undefined },
@@ -189,7 +191,7 @@ describe('watchTransactionByPolling', () => {
 			);
 			(qrlRpcMethods.getTransactionReceipt as jest.Mock).mockResolvedValue({
 				...expectedTransactionReceipt,
-				blockHash: `0x${'55'.repeat(32)}`,
+				blockHash: `0x${'55'.repeat(64)}`,
 				effectiveGasPrice: '0x1000000000000000',
 			});
 			const errors = jest.fn();
@@ -297,7 +299,7 @@ describe('watchTransactionByPolling', () => {
 		});
 
 		it('follows a transaction that a reorg moved to another block (round 2)', async () => {
-			const movedBlockHash = `0x${'ee'.repeat(32)}`;
+			const movedBlockHash = `0x${'ee'.repeat(64)}`;
 			const movedReceipt = {
 				...expectedTransactionReceipt,
 				blockHash: movedBlockHash,

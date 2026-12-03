@@ -29,6 +29,8 @@ import { formatTransaction } from '../../src/utils/format_transaction';
 
 const Q_ADDRESS = `Q${'00'.repeat(64)}`;
 const B32 = `0x${'11'.repeat(32)}`;
+// Block hashes and header trie roots are 64 bytes.
+const B64 = `0x${'11'.repeat(64)}`;
 
 describe('schemas keep every go-qrl reply field (L-73)', () => {
 	it('blockSchema keeps withdrawals and withdrawalsRoot', () => {
@@ -36,15 +38,15 @@ describe('schemas keep every go-qrl reply field (L-73)', () => {
 			blockSchema,
 			{
 				number: '0x10',
-				hash: B32,
-				withdrawalsRoot: B32,
+				hash: B64,
+				withdrawalsRoot: B64,
 				withdrawals: [
 					{ index: '0x1', validatorIndex: '0x2', address: Q_ADDRESS, amount: '0x3' },
 				],
 			},
 			DEFAULT_RETURN_FORMAT,
 		);
-		expect(block.withdrawalsRoot).toBe(B32);
+		expect(block.withdrawalsRoot).toBe(B64);
 		expect(block.withdrawals).toStrictEqual([
 			{ index: BigInt(1), validatorIndex: BigInt(2), address: Q_ADDRESS, amount: BigInt(3) },
 		]);

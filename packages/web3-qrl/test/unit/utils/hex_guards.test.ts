@@ -16,9 +16,15 @@ along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
 import { hexToBytes } from '@theqrl/web3-utils';
 
-import { isBlockHash, isHash32, isValidUnsignedHexNumber } from '../../../src/utils/hex_guards';
+import {
+	isBlockHash,
+	isHash32,
+	isHash64,
+	isValidUnsignedHexNumber,
+} from '../../../src/utils/hex_guards';
 
 const HASH = `0x${'ab'.repeat(32)}`;
+const HASH64 = `0x${'ab'.repeat(64)}`;
 // A `null` value is one of the inputs under test.
 // eslint-disable-next-line no-null/no-null
 const NULL_VALUE: unknown = null;
@@ -70,18 +76,42 @@ describe('hex guards', () => {
 		});
 	});
 
+	describe('isHash64', () => {
+		it('accepts exactly 128 hex digits behind 0x, in either letter case', () => {
+			expect(isHash64(HASH64)).toBe(true);
+			expect(isHash64(HASH64.toUpperCase().replace('0X', '0x'))).toBe(true);
+		});
+
+		it.each([
+			[HASH],
+			[`0x${'ab'.repeat(63)}`],
+			[`0x${'ab'.repeat(65)}`],
+			[`-0x${'ab'.repeat(63)}cd`],
+			[`0X${'ab'.repeat(64)}`],
+			['ab'.repeat(64)],
+			[hexToBytes(HASH64)],
+			[NULL_VALUE],
+			[42],
+		])('rejects %p', value => {
+			expect(isHash64(value)).toBe(false);
+		});
+	});
+
 	describe('isBlockHash (P4-L-11)', () => {
-		it('accepts a 32-byte hex string or Uint8Array', () => {
-			expect(isBlockHash(HASH)).toBe(true);
-			expect(isBlockHash(hexToBytes(HASH))).toBe(true);
+		it('accepts a 64-byte hex string or Uint8Array', () => {
+			expect(isBlockHash(HASH64)).toBe(true);
+			expect(isBlockHash(hexToBytes(HASH64))).toBe(true);
 		});
 
 		it.each([
 			['0x10'],
 			[`0x${'ab'.repeat(20)}`],
 			[hexToBytes(`0x${'ab'.repeat(20)}`)],
-			[new Uint8Array(31)],
-			[new Uint8Array(33)],
+			// Block hashes are Keccak-512 digests: a 32-byte value is not one.
+			[HASH],
+			[hexToBytes(HASH)],
+			[new Uint8Array(63)],
+			[new Uint8Array(65)],
 			['latest'],
 			['1207'],
 			[16],
