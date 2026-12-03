@@ -220,8 +220,8 @@ one once every dependent has released a compatible fixed version.
 | `svgo@>=3.0.0 <3.3.5` | `3.3.5` | Patched 3.x release for GHSA-2p49-hgcm-8545 and GHSA-w27v-7q3p-w38r (removeScripts executable links, high); quarantine-excluded for the security update. |
 | `shell-quote@<1.11.0` | `1.11.0` | CVE-2026-102422 command injection through a line terminator after a comment token (critical). |
 | `handlebars@<4.7.10` | `4.7.10` | CVE-2026-106445 / CVE-2026-106446 JavaScript injection (critical); release tooling via `conventional-changelog-writer` in the semantic-release commit analyzer and release-notes generator. |
-| `ws@>=7.0.0 <7.5.11` | `7.5.11` | Memory-exhaustion DoS advisory (high), ws 7 line. |
-| `ws@>=8.0.0 <8.21.0` | `8.21.0` | Memory-exhaustion DoS advisory (high), ws 8 line. |
+| `ws@>=7.0.0 <7.5.14` | `7.5.14` | CVE-2026-140009 memory exhaustion through unbounded automatic pong responses (high), plus the earlier memory-exhaustion DoS advisory, ws 7 line. |
+| `ws@>=8.0.0 <8.23.0` | `8.23.0` | CVE-2026-140009 memory exhaustion through unbounded automatic pong responses (high), plus the earlier memory-exhaustion DoS advisory, ws 8 line; the release `web3-core` and `web3-providers-ws` depend on directly. |
 | `serialize-javascript` | `7.0.5` | Patched version for GHSA-5c6j-r48x-rmvq in the Docusaurus/webpack graph. |
 
 ### Development-tooling patch floors
@@ -233,11 +233,11 @@ they execute on developer and CI machines, so they are remediated the same way.
 | Override | Resolves to | Reason |
 | --- | --- | --- |
 | `jest-message-util@24.9.0>micromatch` | `4.0.8` | Removes the Cypress adapter's micromatch 3 → snapdragon → source-map-resolve → decode-uri-component chain affected by [CVE-2026-118664](https://github.com/SamVerschueren/decode-uri-component/security/advisories/GHSA-qr28-fpjm-wq7f). Jest 24 uses only the retained `micromatch.some` API. A direct decoder override would break the CommonJS caller because decoder 0.5.1 is ESM. Remove when the adapter no longer uses Jest 24. |
-| `http-proxy-middleware@<2.0.10` | `2.0.10` | Patch floor, 2.x line. |
-| `http-proxy-middleware@>=4.0.0 <4.1.1` | `4.2.0` | Patch floor, 4.x line. |
+| `http-proxy-middleware@<2.0.12` | `2.0.12` | CVE-2026-140102 remote gateway crash through an `Upgrade` request (high), 2.x line via `webpack-dev-server`. |
+| `http-proxy-middleware@>=4.0.0 <4.2.2` | `4.2.2` | CVE-2026-140102 remote gateway crash through an `Upgrade` request (high), 4.x line; devDependency of the WebSocket integration proxy. |
 | `linkify-it@<5.0.1` | `5.0.2` | Patch floor. |
 | `tmp@<0.2.6` | `0.2.7` | Patch floor. |
-| `websocket-driver@<0.7.5` | `0.7.5` | Patch floor. |
+| `websocket-driver@<0.8.2` | `0.8.2` | CVE-2026-140000 to CVE-2026-140005 message corruption, handshake and pong-frame crashes and memory exhaustion (critical/high); dev server via `sockjs` and `faye-websocket`. Quarantine-excluded for the security update. |
 | `@babel/plugin-transform-modules-systemjs@<7.29.4` | `7.29.4` | Patch floor; also quarantine-excluded so the fix can land inside the seven-day window. |
 | `@babel/core@<7.29.6` | `7.29.7` | Patch floor. |
 | `qs@>=6.11.1 <6.15.2` | `6.15.3` | Patch floor. |
@@ -258,6 +258,8 @@ they execute on developer and CI machines, so they are remediated the same way.
 | `source-map-js@<1.2.2` | `1.2.2` | CVE-2026-93749 source map parsing DoS (high). |
 | `tinypool@<2.1.2` | `2.1.2` | CVE-2026-104848 / CVE-2026-104849 prototype pollution gadgets (critical). Docusaurus uses the default export and worker_threads API retained in 2.x; validate with the docs build. |
 | `webpack-dev-middleware@>=7.0.0 <7.4.6` | `7.4.6` | CVE-2026-76844 directory traversal (high), retaining the webpack middleware 7 line. |
+| `cross-spawn@>=7.0.0 <7.1.2` | `7.1.2` | CVE-2026-137199 command injection when spawning batch files on Windows (critical) and the follow-up GHSA-w3gc-668g-rf8f fix of 7.1.1; 7.1.2 restores `%~dp0` for batch files found in `PATH`. Tooling via `eslint`, `execa` and `foreground-child`. Quarantine-excluded for the security update. |
+| `minimatch@>=11.0.0 <11.0.7` | `11.0.8` | CVE-2026-140008 quadratic compile time for long wildcard patterns (high); lint tooling via `eslint-plugin-import-x`. Resolves to the 11.0.8 already in the graph. |
 
 ### Resolution pins
 
