@@ -28,14 +28,14 @@ type Confirmation = SendTransactionEvents<typeof DEFAULT_RETURN_FORMAT>['confirm
 
 const header = (number: number) => ({
 	number: `0x${number.toString(16)}`,
-	parentHash: `0x${number.toString(16).padStart(64, '0')}`,
-	hash: `0x${(number + 1).toString(16).padStart(64, '0')}`,
+	parentHash: `0x${number.toString(16).padStart(128, '0')}`,
+	hash: `0x${(number + 1).toString(16).padStart(128, '0')}`,
 });
 
 describe('watchTransactionBySubscription (L-54)', () => {
 	const receipt = {
 		transactionHash: `0x${'11'.repeat(32)}`,
-		blockHash: `0x${'ab'.repeat(32)}`,
+		blockHash: `0x${'ab'.repeat(64)}`,
 		blockNumber: BigInt(16),
 		status: BigInt(1),
 	} as unknown as TransactionReceipt;
@@ -69,7 +69,7 @@ describe('watchTransactionBySubscription (L-54)', () => {
 			.spyOn(web3Context.subscriptionManager, 'removeSubscription')
 			.mockResolvedValue('0x1' as never);
 		(qrlRpcMethods.getBlockByNumber as jest.Mock).mockImplementation((_manager, number) => ({
-			hash: `0x${'cd'.repeat(32)}`,
+			hash: `0x${'cd'.repeat(64)}`,
 			number,
 		}));
 
@@ -101,6 +101,20 @@ describe('watchTransactionBySubscription (L-54)', () => {
 		await jest.advanceTimersByTimeAsync(1);
 		expect(confirmations).toEqual([]);
 		// A bad header must neither suppress a valid header nor cancel the polling fallback.
+		subscription.emit('data', header(0x11));
+		await jest.advanceTimersByTimeAsync(1);
+		expect(confirmations).toEqual([BigInt(2)]);
+	});
+
+	it('does not count a header whose hash or parent hash is 32 bytes', async () => {
+		// go-qrl's block hashes are 64-byte Keccak-512 digests.
+		const hash32 = `0x${'12'.repeat(32)}`;
+		start();
+		await jest.advanceTimersByTimeAsync(1);
+		subscription.emit('data', { ...header(0x11), hash: hash32 });
+		subscription.emit('data', { ...header(0x11), parentHash: hash32 });
+		await jest.advanceTimersByTimeAsync(1);
+		expect(confirmations).toEqual([]);
 		subscription.emit('data', header(0x11));
 		await jest.advanceTimersByTimeAsync(1);
 		expect(confirmations).toEqual([BigInt(2)]);
@@ -212,7 +226,7 @@ describe('watchTransactionBySubscription (L-54)', () => {
 		expect(confirmations).toStrictEqual([BigInt(2), BigInt(3)]);
 	});
 	it('waits through a missing receipt, follows reinclusion and never repeats confirmation one', async () => {
-		const moved = { ...receipt, blockNumber: '0x11', blockHash: `0x${'cd'.repeat(32)}` };
+		const moved = { ...receipt, blockNumber: '0x11', blockHash: `0x${'cd'.repeat(64)}` };
 
 		(qrlRpcMethods.getTransactionReceipt as jest.Mock)
 			// eslint-disable-next-line no-null/no-null -- transient receipt disappearance
@@ -234,7 +248,7 @@ describe('watchTransactionBySubscription (L-54)', () => {
 		(qrlRpcMethods.getTransactionReceipt as jest.Mock).mockResolvedValue({
 			...receipt,
 			blockNumber: '0x11',
-			blockHash: `0x${'cd'.repeat(32)}`,
+			blockHash: `0x${'cd'.repeat(64)}`,
 			status: '0x0',
 		});
 		const errors = jest.fn();

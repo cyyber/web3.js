@@ -52,6 +52,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Breaking:** Receipt schemas no longer include `TransactionReceipt.root`; `FeeHistory.baseFeePerGas` is an array; log topics use `bytes64` to match VM64.
+- **Breaking:** Block hashes are 64 bytes, following go-qrl's Keccak-512 block hashes. `blockSchema` and `blockHeaderSchema` format `hash`, `parentHash`, `stateRoot`, `transactionsRoot`, `receiptsRoot` and `withdrawalsRoot` as `bytes64`, and `transactionInfoSchema`, `transactionReceiptSchema` and `logSchema` format `blockHash` as `bytes64`; a reply with a 32-byte value there is rejected. `prevRandao` and transaction hashes stay 32 bytes.
+- **Breaking:** `getBlock`, `getBlockTransactionCount` and `getTransactionFromBlock` request a block by hash only for a 64-byte identifier. A 32-byte hex string is sent as a block number and a 32-byte `Uint8Array` fails validation. The confirmation watchers require 64-byte block hashes, and `latestBlockHash` of a `confirmation` event is 64 bytes.
 
 ### Removed
 

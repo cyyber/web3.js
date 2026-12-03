@@ -68,7 +68,7 @@ describe('getTransactionByBlockHashAndIndex', () => {
 				requestManager,
 				...inputParameters,
 			);
-			expect(validatorSpy).toHaveBeenCalledWith(['bytes32', 'hex'], inputParameters);
+			expect(validatorSpy).toHaveBeenCalledWith(['bytes64', 'hex'], inputParameters);
 		},
 	);
 });

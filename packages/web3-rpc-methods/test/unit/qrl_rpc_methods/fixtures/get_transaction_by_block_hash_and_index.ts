@@ -14,7 +14,7 @@ GNU Lesser General Public License for more details.
 You should have received a copy of the GNU Lesser General Public License
 along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
-import { HexString32Bytes, Uint } from '@theqrl/web3-types';
+import { HexString64Bytes, Uint } from '@theqrl/web3-types';
 
 /**
  * Array consists of:
@@ -23,10 +23,13 @@ import { HexString32Bytes, Uint } from '@theqrl/web3-types';
  *     - transactionHash
  *     - transactionIndex
  */
-type TestData = [string, [HexString32Bytes, Uint]];
+type TestData = [string, [HexString64Bytes, Uint]];
 export const testData: TestData[] = [
 	[
-		'transactionHash = "0x88df016429689c079f3b2f6ad39fa052532c56795b733da78a91ebe6a713944b", hydrated = true',
-		['0x88df016429689c079f3b2f6ad39fa052532c56795b733da78a91ebe6a713944b', '0x88'],
+		'transactionHash = "0x88df016429689c079f3b2f6ad39fa052532c56795b733da78a91ebe6a713944b88df016429689c079f3b2f6ad39fa052532c56795b733da78a91ebe6a713944b", hydrated = true',
+		[
+			'0x88df016429689c079f3b2f6ad39fa052532c56795b733da78a91ebe6a713944b88df016429689c079f3b2f6ad39fa052532c56795b733da78a91ebe6a713944b',
+			'0x88',
+		],
 	],
 ];

@@ -58,3 +58,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Breaking:** A decoded `EventLog.signature` is the 32-byte keccak event-signature hash extracted from the 64-byte log topic. Hashed indexed event parameters likewise decode to their 32-byte hash.
+- **Breaking:** `EventLog.blockHash` is `HexString64Bytes`: go-qrl's block hashes are 64-byte Keccak-512 digests, and a log with a 32-byte block hash is rejected.

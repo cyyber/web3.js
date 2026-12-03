@@ -26,7 +26,7 @@ import { format, numberToHex, isNullish } from '@theqrl/web3-utils';
 import { qrlRpcMethods } from '@theqrl/web3-rpc-methods';
 
 import { SendSignedTransactionEvents, SendTransactionEvents } from '../types.js';
-import { isHash32, isValidUnsignedHexNumber } from './hex_guards.js';
+import { isHash64, isValidUnsignedHexNumber } from './hex_guards.js';
 import { invalidResponseError } from './invalid_response_error.js';
 import { transactionReceiptSchema } from '../schemas.js';
 import { MAX_CONSECUTIVE_POLLING_ERRORS } from '../constants.js';
@@ -112,13 +112,13 @@ export const watchTransactionByPolling = <
 			}
 
 			if (
-				!isHash32(nextBlock.hash) ||
+				!isHash64(nextBlock.hash) ||
 				!isValidUnsignedHexNumber(nextBlock.number) ||
 				BigInt(nextBlock.number) !== nextNumber
 			) {
 				throw invalidResponseError(
 					'qrl_getBlockByNumber',
-					'a block with the requested number and a 32-byte hash',
+					'a block with the requested number and a 64-byte hash',
 					nextBlock,
 				);
 			}
@@ -161,7 +161,7 @@ export const watchTransactionByPolling = <
 				confirmations: format({ format: 'uint' }, formattedConfirmations, returnFormat),
 				receipt: format(transactionReceiptSchema, receipt, returnFormat),
 				latestBlockHash: format(
-					{ format: 'bytes32' },
+					{ format: 'bytes64' },
 					nextBlock.hash as Bytes,
 					returnFormat,
 				),

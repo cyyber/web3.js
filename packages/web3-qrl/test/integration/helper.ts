@@ -68,6 +68,8 @@ export const sendFewTxes = async ({
 
 const regexAddress = /^Q[0-9a-fA-F]{128}$/i;
 const regexHex32 = /0[xX][0-9a-fA-F]{64}/i;
+// Block hashes and header trie roots are 64-byte Keccak-512 digests.
+const regexHex64 = /^0[xX][0-9a-fA-F]{128}$/i;
 
 type ExpectOptions = {
 	type?: number;
@@ -79,7 +81,7 @@ export const validateTransaction = (
 	expect(tx.nonce).toBeDefined();
 	expect(tx.hash).toMatch(regexHex32);
 	expect(Number(tx.type)).toBe(expectOptions.type);
-	expect(tx.blockHash).toMatch(regexHex32);
+	expect(tx.blockHash).toMatch(regexHex64);
 	expect(Number(tx.blockNumber)).toBeGreaterThan(0);
 	expect(tx.transactionIndex).toBeDefined();
 	expect(tx.from).toMatch(regexAddress);
@@ -95,13 +97,13 @@ export const validateTransaction = (
 export const validateBlock = (b: Block) => {
 	expect(Number(b.baseFeePerGas)).toBeGreaterThan(0);
 	expect(b.number).toBeDefined();
-	expect(b.hash).toMatch(regexHex32);
-	expect(b.parentHash).toMatch(regexHex32);
-	expect(b.transactionsRoot).toMatch(regexHex32);
-	expect(b.receiptsRoot).toMatch(regexHex32);
+	expect(b.hash).toMatch(regexHex64);
+	expect(b.parentHash).toMatch(regexHex64);
+	expect(b.transactionsRoot).toMatch(regexHex64);
+	expect(b.receiptsRoot).toMatch(regexHex64);
 	expect(b.logsBloom).toBeDefined();
 	expect(b.miner).toMatch(regexAddress);
-	expect(b.stateRoot).toMatch(regexHex32);
+	expect(b.stateRoot).toMatch(regexHex64);
 	expect(b.gasLimit).toBeDefined();
 	expect(b.gasUsed).toBeDefined();
 	expect(b.timestamp).toBeDefined();
@@ -114,7 +116,7 @@ export const validateBlock = (b: Block) => {
 export const validateReceipt = (r: TransactionReceipt) => {
 	expect(r.transactionHash).toMatch(regexHex32);
 	expect(r.transactionIndex).toBeDefined();
-	expect(r.blockHash).toMatch(regexHex32);
+	expect(r.blockHash).toMatch(regexHex64);
 	expect(r.blockNumber).toBeDefined();
 	expect(r.from).toMatch(regexAddress);
 	expect(r.to).toMatch(regexAddress);

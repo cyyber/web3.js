@@ -62,7 +62,7 @@ describe('getBlockTransactionCountByHash', () => {
 		async (_, inputParameters) => {
 			const validatorSpy = jest.spyOn(validator, 'validate');
 			await qrlRpcMethods.getBlockTransactionCountByHash(requestManager, ...inputParameters);
-			expect(validatorSpy).toHaveBeenCalledWith(['bytes32'], inputParameters);
+			expect(validatorSpy).toHaveBeenCalledWith(['bytes64'], inputParameters);
 		},
 	);
 });

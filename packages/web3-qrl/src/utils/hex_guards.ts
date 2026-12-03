@@ -37,10 +37,19 @@ export const isHash32 = (value: unknown): value is string =>
 	typeof value === 'string' && /^0x[0-9a-fA-F]{64}$/.test(value);
 
 /**
- * Whether a caller-supplied block identifier is a block hash: a 32-byte value, as a 66-character
- * hex string or a 32-byte `Uint8Array`. Anything else (`'0x10'`, a 20-byte hex string, a number,
- * a tag) is a block number or tag. `isBytes` was used before and accepts every even-length hex
- * string, so `getBlock('0x10')` was sent as `qrl_getBlockByHash` and returned `null` (P4-L-11).
+ * Whether a value is a 64-byte hash as the node encodes it: `0x` followed by exactly 128 hex
+ * digits. go-qrl's block hashes and header trie roots are Keccak-512 digests; transaction hashes
+ * stay 32 bytes ({@link isHash32}).
+ */
+export const isHash64 = (value: unknown): value is string =>
+	typeof value === 'string' && /^0x[0-9a-fA-F]{128}$/.test(value);
+
+/**
+ * Whether a caller-supplied block identifier is a block hash: a 64-byte value, as a 130-character
+ * hex string or a 64-byte `Uint8Array`. Anything else (`'0x10'`, a 20-byte or 32-byte hex string,
+ * a number, a tag) is a block number or tag. `isBytes` was used before and accepts every
+ * even-length hex string, so `getBlock('0x10')` was sent as `qrl_getBlockByHash` and returned
+ * `null` (P4-L-11).
  */
 export const isBlockHash = (value: unknown): boolean =>
-	isHash32(value) || (value instanceof Uint8Array && value.length === 32);
+	isHash64(value) || (value instanceof Uint8Array && value.length === 64);

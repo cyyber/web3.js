@@ -14,7 +14,7 @@ GNU Lesser General Public License for more details.
 You should have received a copy of the GNU Lesser General Public License
 along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
-import { HexString32Bytes } from '@theqrl/web3-types';
+import { HexString64Bytes } from '@theqrl/web3-types';
 
 export const mockRpcResponse = '0xb';
 
@@ -25,14 +25,20 @@ export const mockRpcResponse = '0xb';
  *     - blockNumber
  *     - hydrated
  */
-type TestData = [string, [HexString32Bytes, boolean]];
+type TestData = [string, [HexString64Bytes, boolean]];
 export const testData: TestData[] = [
 	[
-		'blockNumber = "0x88df016429689c079f3b2f6ad39fa052532c56795b733da78a91ebe6a713944b", hydrated = true',
-		['0x88df016429689c079f3b2f6ad39fa052532c56795b733da78a91ebe6a713944b', true],
+		'blockNumber = "0x88df016429689c079f3b2f6ad39fa052532c56795b733da78a91ebe6a713944b88df016429689c079f3b2f6ad39fa052532c56795b733da78a91ebe6a713944b", hydrated = true',
+		[
+			'0x88df016429689c079f3b2f6ad39fa052532c56795b733da78a91ebe6a713944b88df016429689c079f3b2f6ad39fa052532c56795b733da78a91ebe6a713944b',
+			true,
+		],
 	],
 	[
-		'blockNumber = "0x88df016429689c079f3b2f6ad39fa052532c56795b733da78a91ebe6a713944b", hydrated = false',
-		['0x88df016429689c079f3b2f6ad39fa052532c56795b733da78a91ebe6a713944b', false],
+		'blockNumber = "0x88df016429689c079f3b2f6ad39fa052532c56795b733da78a91ebe6a713944b88df016429689c079f3b2f6ad39fa052532c56795b733da78a91ebe6a713944b", hydrated = false',
+		[
+			'0x88df016429689c079f3b2f6ad39fa052532c56795b733da78a91ebe6a713944b88df016429689c079f3b2f6ad39fa052532c56795b733da78a91ebe6a713944b',
+			false,
+		],
 	],
 ];

@@ -19,7 +19,8 @@ import { hexToBytes } from '@theqrl/web3-utils';
 
 export const mockRpcResponse: TransactionInfo = {
 	accessList: [],
-	blockHash: '0xc9e87d2d1aa23d241fe281b8db7856c497320aa4f1f582a7fcd4fab7d2addf74',
+	blockHash:
+		'0xc9e87d2d1aa23d241fe281b8db7856c497320aa4f1f582a7fcd4fab7d2addf74c9e87d2d1aa23d241fe281b8db7856c497320aa4f1f582a7fcd4fab7d2addf74',
 	blockNumber: '0xc66332',
 	chainId: '0x1',
 	from: 'Qf662B4173531f5bC17bEA03BA5a823AC0567Fd4c5636e223172d2877e6229B5E976733CFFf5f28294E4846A52Cc4c0DA449D738D7FC736F1563bcf380f8a4f21',

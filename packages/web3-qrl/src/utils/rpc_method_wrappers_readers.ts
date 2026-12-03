@@ -82,10 +82,10 @@ export async function getBlock<ReturnFormat extends DataFormat>(
 	hydrated = false,
 	returnFormat: ReturnFormat,
 ) {
-	// Only a 32-byte value is a block hash; `'0x10'` is a block number (P4-L-11).
+	// Only a 64-byte value is a block hash; `'0x10'` is a block number (P4-L-11).
 	const byHash = isBlockHash(block);
 	const blockFormatted = byHash
-		? format({ format: 'bytes32' }, block as Bytes, QRL_DATA_FORMAT)
+		? format({ format: 'bytes64' }, block as Bytes, QRL_DATA_FORMAT)
 		: isBlockTag(block as string)
 			? (block as BlockTag)
 			: format({ format: 'uint' }, block as Numbers, QRL_DATA_FORMAT);

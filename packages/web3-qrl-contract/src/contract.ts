@@ -855,7 +855,7 @@ export class Contract<Abi extends ContractAbi>
 	 *   logIndex: 0,
 	 *   transactionIndex: 0,
 	 *   transactionHash: '0x7f9fade1c0d57a7af66ab4ead79fade1c0d57a7af66ab4ead7c2c2eb7b11a91385',
-	 *   blockHash: '0xfd43ade1c09fade1c0d57a7af66ab4ead7c2c2eb7b11a91ffdd57a7af66ab4ead7',
+	 *   blockHash: '0xcebeed6887e4c98eec782cb9d2c65a8cc6c06aa3a4732cb9d5e2f38f7d94ba394a9606cf749e8348886557407905bfe079d2196ae4bf5fc3c33b90f73a33bca5',
 	 *   blockNumber: 1234,
 	 *   address: 'QCfeC0cbeE560cbD6ed89580204AF71448f1fB8c577e60e9afC6E697019E2312cF3B24B98Eb763627a1C38c96ecd7E7c20BA9774cb6c0a810B78E8ea529ccdc40'
 	 * },{

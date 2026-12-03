@@ -22,7 +22,7 @@ import {
 	Address,
 	Bytes,
 	Filter,
-	HexString32Bytes,
+	HexString64Bytes,
 	Numbers,
 	BlockNumberOrTag,
 	LogsOutput,
@@ -389,12 +389,12 @@ export class Web3QRL extends Web3Context<Web3QRLExecutionAPI, RegisteredSubscrip
 	 * ```ts
 	 * web3.qrl.getBlock(0).then(console.log);
 	 * > {
-	 *    hash: '0x7dbfdc6a7a67a670cb9b0c3f81ca60c007762f1e4e598cb027a470678ff26d0d',
-	 *    parentHash: '0x0000000000000000000000000000000000000000000000000000000000000000',
+	 *    hash: '0xf4b24386cd7394ef54f8a9f3f72f306ab58bc21a23b926464a801c3dd03e39a27f746e198d7ac0f8e4e494b2fed74c457d39ef48225c8c12d8404149d0c02d64',
+	 *    parentHash: '0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
 	 *    miner: 'Q00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
-	 *    stateRoot: '0x5ed9882897d363c4632a6e67fba6203df61bd994813dcf048da59be442a9c6c4',
-	 *    transactionsRoot: '0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421',
-	 *    receiptsRoot: '0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421',
+	 *    stateRoot: '0x5d196606165a24b5277abfe200d390cf0ba93ff4580ea31ac8302d40a53638062f46cf05042087c242848bade4690c7db64bb49b7b0162f8847ad5e3fe395a06',
+	 *    transactionsRoot: '0xa088c353acbb4ba1d73c451acd04ce0c09dc20b5991305555c66d143aa763dc629084179101f69d2fef68731dd99c81a8357595303d53eace341a141df4cb52e',
+	 *    receiptsRoot: '0xa088c353acbb4ba1d73c451acd04ce0c09dc20b5991305555c66d143aa763dc629084179101f69d2fef68731dd99c81a8357595303d53eace341a141df4cb52e',
 	 *    logsBloom: '0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
 	 *    number: 0n,
 	 *    gasLimit: 30000000n,
@@ -408,17 +408,17 @@ export class Web3QRL extends Web3Context<Web3QRLExecutionAPI, RegisteredSubscrip
 	 *  }
 	 *
 	 * web3.qrl.getBlock(
-	 *      "0x7dbfdc6a7a67a670cb9b0c3f81ca60c007762f1e4e598cb027a470678ff26d0d",
+	 *      "0xf4b24386cd7394ef54f8a9f3f72f306ab58bc21a23b926464a801c3dd03e39a27f746e198d7ac0f8e4e494b2fed74c457d39ef48225c8c12d8404149d0c02d64",
 	 *      false,
 	 *      { number: FMT_NUMBER.NUMBER , bytes: FMT_BYTES.HEX }
 	 * ).then(console.log);
 	 * > {
-	 *    hash: '0x7dbfdc6a7a67a670cb9b0c3f81ca60c007762f1e4e598cb027a470678ff26d0d',
-	 *    parentHash: '0x0000000000000000000000000000000000000000000000000000000000000000',
+	 *    hash: '0xf4b24386cd7394ef54f8a9f3f72f306ab58bc21a23b926464a801c3dd03e39a27f746e198d7ac0f8e4e494b2fed74c457d39ef48225c8c12d8404149d0c02d64',
+	 *    parentHash: '0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
 	 *    miner: 'Q00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
-	 *    stateRoot: '0x5ed9882897d363c4632a6e67fba6203df61bd994813dcf048da59be442a9c6c4',
-	 *    transactionsRoot: '0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421',
-	 *    receiptsRoot: '0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421',
+	 *    stateRoot: '0x5d196606165a24b5277abfe200d390cf0ba93ff4580ea31ac8302d40a53638062f46cf05042087c242848bade4690c7db64bb49b7b0162f8847ad5e3fe395a06',
+	 *    transactionsRoot: '0xa088c353acbb4ba1d73c451acd04ce0c09dc20b5991305555c66d143aa763dc629084179101f69d2fef68731dd99c81a8357595303d53eace341a141df4cb52e',
+	 *    receiptsRoot: '0xa088c353acbb4ba1d73c451acd04ce0c09dc20b5991305555c66d143aa763dc629084179101f69d2fef68731dd99c81a8357595303d53eace341a141df4cb52e',
 	 *    logsBloom: '0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
 	 *    number: 0,
 	 *    gasLimit: 30000000,
@@ -433,7 +433,7 @@ export class Web3QRL extends Web3Context<Web3QRLExecutionAPI, RegisteredSubscrip
 	 * ```
 	 */
 	public async getBlock<ReturnFormat extends DataFormat = typeof DEFAULT_RETURN_FORMAT>(
-		block: HexString32Bytes | BlockNumberOrTag = this.defaultBlock,
+		block: HexString64Bytes | BlockNumberOrTag = this.defaultBlock,
 		hydrated = false,
 		returnFormat: ReturnFormat = DEFAULT_RETURN_FORMAT as ReturnFormat,
 	) {
@@ -459,7 +459,7 @@ export class Web3QRL extends Web3Context<Web3QRLExecutionAPI, RegisteredSubscrip
 	public async getBlockTransactionCount<
 		ReturnFormat extends DataFormat = typeof DEFAULT_RETURN_FORMAT,
 	>(
-		block: HexString32Bytes | BlockNumberOrTag = this.defaultBlock,
+		block: HexString64Bytes | BlockNumberOrTag = this.defaultBlock,
 		returnFormat: ReturnFormat = DEFAULT_RETURN_FORMAT as ReturnFormat,
 	) {
 		return rpcMethodsWrappers.getBlockTransactionCount(this, block, returnFormat);
@@ -476,7 +476,7 @@ export class Web3QRL extends Web3Context<Web3QRLExecutionAPI, RegisteredSubscrip
 	 *    hash: '0x73aea70e969941f23f9d24103e91aa1f55c7964eb13daf1c9360c308a72686dc',
 	 *    type: 2n,
 	 *    nonce: 0n,
-	 *    blockHash: '0x43202bd16b6bd54bea1b310736bd78bdbe93a64ad940f7586739d9eb25ad8d00',
+	 *    blockHash: '0x2fe7fc81557ec653e16827513b7ee755a1fbb326bdf26ae081224b4015bf5c60510a88278f8f381ae1ab73513f005e5b70e7dc42409aa0c4d234b0af9202c8d8',
 	 *    blockNumber: 1n,
 	 *    transactionIndex: 0n,
 	 *    from: 'Q9Fa83f21CE9bd493B02D7460E03d82D44a77B4612d8B6a0Acc94655106Fbb96152d3E16a0ba414C368653BaE2fe868cB109c05727Ca47148114749451afb7Cc1',
@@ -500,7 +500,7 @@ export class Web3QRL extends Web3Context<Web3QRLExecutionAPI, RegisteredSubscrip
 	 *    hash: '0x73aea70e969941f23f9d24103e91aa1f55c7964eb13daf1c9360c308a72686dc',
 	 *    type: 2,
 	 *    nonce: 0,
-	 *    blockHash: '0x43202bd16b6bd54bea1b310736bd78bdbe93a64ad940f7586739d9eb25ad8d00',
+	 *    blockHash: '0x2fe7fc81557ec653e16827513b7ee755a1fbb326bdf26ae081224b4015bf5c60510a88278f8f381ae1ab73513f005e5b70e7dc42409aa0c4d234b0af9202c8d8',
 	 *    blockNumber: 1,
 	 *    transactionIndex: 0,
 	 *    from: 'Q9Fa83f21CE9bd493B02D7460E03d82D44a77B4612d8B6a0Acc94655106Fbb96152d3E16a0ba414C368653BaE2fe868cB109c05727Ca47148114749451afb7Cc1',
@@ -543,7 +543,7 @@ export class Web3QRL extends Web3Context<Web3QRLExecutionAPI, RegisteredSubscrip
 	 *          hash: '0x73aea70e969941f23f9d24103e91aa1f55c7964eb13daf1c9360c308a72686dc',
 	 *          type: 2n,
 	 *          nonce: 0n,
-	 *          blockHash: '0x0000000000000000000000000000000000000000000000000000000000000000',
+	 *          blockHash: '0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
 	 *          blockNumber: null,
 	 *          transactionIndex: 0n,
 	 *          from: 'Q9Fa83f21CE9bd493B02D7460E03d82D44a77B4612d8B6a0Acc94655106Fbb96152d3E16a0ba414C368653BaE2fe868cB109c05727Ca47148114749451afb7Cc1',
@@ -562,7 +562,7 @@ export class Web3QRL extends Web3Context<Web3QRLExecutionAPI, RegisteredSubscrip
 	 *          hash: '0xdf7756865c2056ce34c4eabe4eff42ad251a9f920a1c620c00b4ea0988731d3f',
 	 *          type: 2n,
 	 *          nonce: 1n,
-	 *          blockHash: '0x0000000000000000000000000000000000000000000000000000000000000000',
+	 *          blockHash: '0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
 	 *          blockNumber: null,
 	 *          transactionIndex: 0n,
 	 *          from: 'Q9Fa83f21CE9bd493B02D7460E03d82D44a77B4612d8B6a0Acc94655106Fbb96152d3E16a0ba414C368653BaE2fe868cB109c05727Ca47148114749451afb7Cc1',
@@ -585,7 +585,7 @@ export class Web3QRL extends Web3Context<Web3QRLExecutionAPI, RegisteredSubscrip
 	 *          hash: '0x73aea70e969941f23f9d24103e91aa1f55c7964eb13daf1c9360c308a72686dc',
 	 *          type: 2,
 	 *          nonce: 0,
-	 *          blockHash: '0x0000000000000000000000000000000000000000000000000000000000000000',
+	 *          blockHash: '0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
 	 *          blockNumber: null,
 	 *          transactionIndex: 0,
 	 *          from: 'Q9Fa83f21CE9bd493B02D7460E03d82D44a77B4612d8B6a0Acc94655106Fbb96152d3E16a0ba414C368653BaE2fe868cB109c05727Ca47148114749451afb7Cc1',
@@ -604,7 +604,7 @@ export class Web3QRL extends Web3Context<Web3QRLExecutionAPI, RegisteredSubscrip
 	 *          hash: '0xdf7756865c2056ce34c4eabe4eff42ad251a9f920a1c620c00b4ea0988731d3f',
 	 *          type: 2,
 	 *          nonce: 1,
-	 *          blockHash: '0x0000000000000000000000000000000000000000000000000000000000000000',
+	 *          blockHash: '0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
 	 *          blockNumber: null,
 	 *          transactionIndex: 0,
 	 *          from: 'Q9Fa83f21CE9bd493B02D7460E03d82D44a77B4612d8B6a0Acc94655106Fbb96152d3E16a0ba414C368653BaE2fe868cB109c05727Ca47148114749451afb7Cc1',
@@ -640,7 +640,7 @@ export class Web3QRL extends Web3Context<Web3QRLExecutionAPI, RegisteredSubscrip
 	 *    hash: '0x73aea70e969941f23f9d24103e91aa1f55c7964eb13daf1c9360c308a72686dc',
 	 *    type: 2n,
 	 *    nonce: 0n,
-	 *    blockHash: '0x43202bd16b6bd54bea1b310736bd78bdbe93a64ad940f7586739d9eb25ad8d00',
+	 *    blockHash: '0x2fe7fc81557ec653e16827513b7ee755a1fbb326bdf26ae081224b4015bf5c60510a88278f8f381ae1ab73513f005e5b70e7dc42409aa0c4d234b0af9202c8d8',
 	 *    blockNumber: 1n,
 	 *    transactionIndex: 0n,
 	 *    from: 'Q9Fa83f21CE9bd493B02D7460E03d82D44a77B4612d8B6a0Acc94655106Fbb96152d3E16a0ba414C368653BaE2fe868cB109c05727Ca47148114749451afb7Cc1',
@@ -665,7 +665,7 @@ export class Web3QRL extends Web3Context<Web3QRLExecutionAPI, RegisteredSubscrip
 	 *    hash: '0x73aea70e969941f23f9d24103e91aa1f55c7964eb13daf1c9360c308a72686dc',
 	 *    type: 2,
 	 *    nonce: 0,
-	 *    blockHash: '0x43202bd16b6bd54bea1b310736bd78bdbe93a64ad940f7586739d9eb25ad8d00',
+	 *    blockHash: '0x2fe7fc81557ec653e16827513b7ee755a1fbb326bdf26ae081224b4015bf5c60510a88278f8f381ae1ab73513f005e5b70e7dc42409aa0c4d234b0af9202c8d8',
 	 *    blockNumber: 1,
 	 *    transactionIndex: 0,
 	 *    from: 'Q9Fa83f21CE9bd493B02D7460E03d82D44a77B4612d8B6a0Acc94655106Fbb96152d3E16a0ba414C368653BaE2fe868cB109c05727Ca47148114749451afb7Cc1',
@@ -685,7 +685,7 @@ export class Web3QRL extends Web3Context<Web3QRLExecutionAPI, RegisteredSubscrip
 	public async getTransactionFromBlock<
 		ReturnFormat extends DataFormat = typeof DEFAULT_RETURN_FORMAT,
 	>(
-		block: HexString32Bytes | BlockNumberOrTag = this.defaultBlock,
+		block: HexString64Bytes | BlockNumberOrTag = this.defaultBlock,
 		transactionIndex: Numbers,
 		returnFormat: ReturnFormat = DEFAULT_RETURN_FORMAT as ReturnFormat,
 	) {
@@ -708,7 +708,7 @@ export class Web3QRL extends Web3Context<Web3QRLExecutionAPI, RegisteredSubscrip
 	 *      transactionHash: '0xdf7756865c2056ce34c4eabe4eff42ad251a9f920a1c620c00b4ea0988731d3f',
 	 *      transactionIndex: 0n,
 	 *      blockNumber: 2n,
-	 *      blockHash: '0xeb1565a08b23429552dafa92e32409f42eb43944f7611963c63ce40e7243941a',
+	 *      blockHash: '0xcb845ebdbfb63d76465e53c04482e4511dafec4e613e54e8bb6a8e0816b14ad4d62c61dad368d908a952ddee3e4c67cd0fdcfd52868357ca52beadb492d4290c',
 	 *      from: 'Q9Fa83f21CE9bd493B02D7460E03d82D44a77B4612d8B6a0Acc94655106Fbb96152d3E16a0ba414C368653BaE2fe868cB109c05727Ca47148114749451afb7Cc1',
 	 *      to: 'Q32bC304efeA6eeDA861cf8949EBb480da50B91dA5F7f8d5918779865C88e16C790935cB72a27613327126Ad142b767616784022611b0A345fF346F4E81fA1499',
 	 *      cumulativeGasUsed: 21000n,
@@ -728,7 +728,7 @@ export class Web3QRL extends Web3Context<Web3QRLExecutionAPI, RegisteredSubscrip
 	 *      transactionHash: '0xdf7756865c2056ce34c4eabe4eff42ad251a9f920a1c620c00b4ea0988731d3f',
 	 *      transactionIndex: 0,
 	 *      blockNumber: 2,
-	 *      blockHash: '0xeb1565a08b23429552dafa92e32409f42eb43944f7611963c63ce40e7243941a',
+	 *      blockHash: '0xcb845ebdbfb63d76465e53c04482e4511dafec4e613e54e8bb6a8e0816b14ad4d62c61dad368d908a952ddee3e4c67cd0fdcfd52868357ca52beadb492d4290c',
 	 *      from: 'Q9Fa83f21CE9bd493B02D7460E03d82D44a77B4612d8B6a0Acc94655106Fbb96152d3E16a0ba414C368653BaE2fe868cB109c05727Ca47148114749451afb7Cc1',
 	 *      to: 'Q32bC304efeA6eeDA861cf8949EBb480da50B91dA5F7f8d5918779865C88e16C790935cB72a27613327126Ad142b767616784022611b0A345fF346F4E81fA1499',
 	 *      cumulativeGasUsed: 21000,
@@ -803,7 +803,7 @@ export class Web3QRL extends Web3Context<Web3QRLExecutionAPI, RegisteredSubscrip
 	 *      transactionHash: '0xdf7756865c2056ce34c4eabe4eff42ad251a9f920a1c620c00b4ea0988731d3f',
 	 *      transactionIndex: 0n,
 	 *      blockNumber: 2n,
-	 *      blockHash: '0xeb1565a08b23429552dafa92e32409f42eb43944f7611963c63ce40e7243941a',
+	 *      blockHash: '0xcb845ebdbfb63d76465e53c04482e4511dafec4e613e54e8bb6a8e0816b14ad4d62c61dad368d908a952ddee3e4c67cd0fdcfd52868357ca52beadb492d4290c',
 	 *      from: 'Q9Fa83f21CE9bd493B02D7460E03d82D44a77B4612d8B6a0Acc94655106Fbb96152d3E16a0ba414C368653BaE2fe868cB109c05727Ca47148114749451afb7Cc1',
 	 *      to: 'Q32bC304efeA6eeDA861cf8949EBb480da50B91dA5F7f8d5918779865C88e16C790935cB72a27613327126Ad142b767616784022611b0A345fF346F4E81fA1499',
 	 *      cumulativeGasUsed: 21000n,
@@ -862,7 +862,7 @@ export class Web3QRL extends Web3Context<Web3QRLExecutionAPI, RegisteredSubscrip
 	 *      transactionHash: '0xdf7756865c2056ce34c4eabe4eff42ad251a9f920a1c620c00b4ea0988731d3f',
 	 *      transactionIndex: 0n,
 	 *      blockNumber: 2n,
-	 *      blockHash: '0xeb1565a08b23429552dafa92e32409f42eb43944f7611963c63ce40e7243941a',
+	 *      blockHash: '0xcb845ebdbfb63d76465e53c04482e4511dafec4e613e54e8bb6a8e0816b14ad4d62c61dad368d908a952ddee3e4c67cd0fdcfd52868357ca52beadb492d4290c',
 	 *      from: 'Q9Fa83f21CE9bd493B02D7460E03d82D44a77B4612d8B6a0Acc94655106Fbb96152d3E16a0ba414C368653BaE2fe868cB109c05727Ca47148114749451afb7Cc1',
 	 *      to: 'Q32bC304efeA6eeDA861cf8949EBb480da50B91dA5F7f8d5918779865C88e16C790935cB72a27613327126Ad142b767616784022611b0A345fF346F4E81fA1499',
 	 *      cumulativeGasUsed: 21000n,
@@ -883,7 +883,7 @@ export class Web3QRL extends Web3Context<Web3QRLExecutionAPI, RegisteredSubscrip
 	 *         transactionHash: '0xb4a3a35ae0f3e77ef0ff7be42010d948d011b21a4e341072ee18717b67e99ab8',
 	 *         transactionIndex: 0n,
 	 *         blockNumber: 5n,
-	 *         blockHash: '0xb57fbe6f145cefd86a305a9a024a4351d15d4d39607d7af53d69a319bc3b5548',
+	 *         blockHash: '0xef8dc3454514907cbcd61d65c8c1a97802e01b287ad6f90e7b3952e0cf94db99b5e443122f4abaf9678c00112c42ed901f556b75d2c94108f235c47d21c16134',
 	 *         from: 'Q9Fa83f21CE9bd493B02D7460E03d82D44a77B4612d8B6a0Acc94655106Fbb96152d3E16a0ba414C368653BaE2fe868cB109c05727Ca47148114749451afb7Cc1',
 	 *         to: 'Q32bC304efeA6eeDA861cf8949EBb480da50B91dA5F7f8d5918779865C88e16C790935cB72a27613327126Ad142b767616784022611b0A345fF346F4E81fA1499',
 	 *         cumulativeGasUsed: 21000n,
@@ -894,7 +894,7 @@ export class Web3QRL extends Web3Context<Web3QRLExecutionAPI, RegisteredSubscrip
 	 *         effectiveGasPrice: 2000000000n,
 	 *         type: 2n
 	 *     },
-	 *     latestBlockHash: '0xb57fbe6f145cefd86a305a9a024a4351d15d4d39607d7af53d69a319bc3b5548'
+	 *     latestBlockHash: '0xef8dc3454514907cbcd61d65c8c1a97802e01b287ad6f90e7b3952e0cf94db99b5e443122f4abaf9678c00112c42ed901f556b75d2c94108f235c47d21c16134'
 	 * }
 	 * ```
 	 * - `error` (emitted for every failure, as a typed error, when a listener is attached; see the note above)
@@ -958,7 +958,7 @@ export class Web3QRL extends Web3Context<Web3QRLExecutionAPI, RegisteredSubscrip
 	 * ```ts
 	 * web3.qrl.sendSignedTransaction(signedTransaction).on('receipt', receipt => console.log(receipt));
 	 * > {
-	 *      blockHash: '0xff2b1687995d81066361bc6affe4455746120a7d4bb75fc938211a2692a50081',
+	 *      blockHash: '0xa5f7de75af169b211f14972336408fd6ddfe1bd9314511368d4569b13c6c41d7587e8a0ae74758df849cd9565d36a7bd5a83b91cae37201af714e8025936b6f7',
 	 *      blockNumber: 1n,
 	 *      cumulativeGasUsed: 21000n,
 	 *      effectiveGasPrice: 1000000001n,
@@ -979,7 +979,7 @@ export class Web3QRL extends Web3Context<Web3QRLExecutionAPI, RegisteredSubscrip
 	 * > {
 	 *     confirmations: 1n,
 	 *     receipt: {
-	 *          blockHash: '0xff2b1687995d81066361bc6affe4455746120a7d4bb75fc938211a2692a50081',
+	 *          blockHash: '0xa5f7de75af169b211f14972336408fd6ddfe1bd9314511368d4569b13c6c41d7587e8a0ae74758df849cd9565d36a7bd5a83b91cae37201af714e8025936b6f7',
 	 *          blockNumber: 1n,
 	 *          cumulativeGasUsed: 21000n,
 	 *          effectiveGasPrice: 1000000001n,
@@ -993,7 +993,7 @@ export class Web3QRL extends Web3Context<Web3QRLExecutionAPI, RegisteredSubscrip
 	 *          transactionIndex: 0n,
 	 *          type: 2n
 	 *     },
-	 *     latestBlockHash: '0xff2b1687995d81066361bc6affe4455746120a7d4bb75fc938211a2692a50081'
+	 *     latestBlockHash: '0xa5f7de75af169b211f14972336408fd6ddfe1bd9314511368d4569b13c6c41d7587e8a0ae74758df849cd9565d36a7bd5a83b91cae37201af714e8025936b6f7'
 	 * }
 	 * ```
 	 * - `error`

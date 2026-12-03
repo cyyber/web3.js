@@ -262,10 +262,10 @@ export async function getBlockTransactionCount<ReturnFormat extends DataFormat>(
 ) {
 	let response;
 	let method: 'qrl_getBlockTransactionCountByHash' | 'qrl_getBlockTransactionCountByNumber';
-	// Only a 32-byte value is a block hash; `'0x10'` is a block number (P4-L-11).
+	// Only a 64-byte value is a block hash; `'0x10'` is a block number (P4-L-11).
 	if (isBlockHash(block)) {
 		method = 'qrl_getBlockTransactionCountByHash';
-		const blockHashFormatted = format({ format: 'bytes32' }, block, QRL_DATA_FORMAT);
+		const blockHashFormatted = format({ format: 'bytes64' }, block, QRL_DATA_FORMAT);
 		response = await qrlRpcMethods.getBlockTransactionCountByHash(
 			web3Context.requestManager,
 			blockHashFormatted as HexString,
@@ -372,10 +372,10 @@ export async function getTransactionFromBlock<ReturnFormat extends DataFormat>(
 ) {
 	const transactionIndexFormatted = format({ format: 'uint' }, transactionIndex, QRL_DATA_FORMAT);
 
-	// Only a 32-byte value is a block hash; `'0x10'` is a block number (P4-L-11).
+	// Only a 64-byte value is a block hash; `'0x10'` is a block number (P4-L-11).
 	const byHash = isBlockHash(block);
 	const blockFormatted = byHash
-		? format({ format: 'bytes32' }, block as Bytes, QRL_DATA_FORMAT)
+		? format({ format: 'bytes64' }, block as Bytes, QRL_DATA_FORMAT)
 		: isBlockTag(block as string)
 			? (block as BlockTag)
 			: format({ format: 'uint' }, block as Numbers, QRL_DATA_FORMAT);

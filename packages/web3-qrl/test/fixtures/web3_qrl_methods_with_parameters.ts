@@ -24,6 +24,7 @@ import {
 	BlockTags,
 	Filter,
 	HexString32Bytes,
+	HexString64Bytes,
 	HexStringBytes,
 	Uint,
 	Uint256,
@@ -363,8 +364,8 @@ export const getBalanceValidData: [
  * - array of passed RPC parameters (excluding Web3Context) - This is to account for any defaults set by the method
  */
 export const getBlockValidData: [
-	[HexString32Bytes | BlockNumberOrTag | undefined, boolean | undefined, DataFormat | undefined],
-	[HexString32Bytes | BlockNumberOrTag, boolean, DataFormat | undefined],
+	[HexString64Bytes | BlockNumberOrTag | undefined, boolean | undefined, DataFormat | undefined],
+	[HexString64Bytes | BlockNumberOrTag, boolean, DataFormat | undefined],
 ][] = [
 	// All possible undefined values
 	[
@@ -374,12 +375,12 @@ export const getBlockValidData: [
 	// Defined block, undefined hydrated and returnType
 	[
 		[
-			'0xdc0818cf78f21a8e70579cb46a43643f78291264dda342ae31049421c82d21ae',
+			'0xdc0818cf78f21a8e70579cb46a43643f78291264dda342ae31049421c82d21aedc0818cf78f21a8e70579cb46a43643f78291264dda342ae31049421c82d21ae',
 			undefined,
 			undefined,
 		],
 		[
-			'0xdc0818cf78f21a8e70579cb46a43643f78291264dda342ae31049421c82d21ae',
+			'0xdc0818cf78f21a8e70579cb46a43643f78291264dda342ae31049421c82d21aedc0818cf78f21a8e70579cb46a43643f78291264dda342ae31049421c82d21ae',
 			false,
 			DEFAULT_RETURN_FORMAT,
 		],
@@ -538,8 +539,8 @@ export const getBlockValidData: [
  * - array of passed RPC parameters (excluding Web3Context) - This is to account for any defaults set by the method
  */
 export const getBlockTransactionCountValidData: [
-	[HexString32Bytes | BlockNumberOrTag | undefined, DataFormat | undefined],
-	[HexString32Bytes | BlockNumberOrTag, DataFormat | undefined],
+	[HexString64Bytes | BlockNumberOrTag | undefined, DataFormat | undefined],
+	[HexString64Bytes | BlockNumberOrTag, DataFormat | undefined],
 ][] = [
 	// All possible undefined values
 	[
@@ -548,9 +549,12 @@ export const getBlockTransactionCountValidData: [
 	],
 	// Defined block, undefined returnType
 	[
-		['0xdc0818cf78f21a8e70579cb46a43643f78291264dda342ae31049421c82d21ae', undefined],
 		[
-			'0xdc0818cf78f21a8e70579cb46a43643f78291264dda342ae31049421c82d21ae',
+			'0xdc0818cf78f21a8e70579cb46a43643f78291264dda342ae31049421c82d21aedc0818cf78f21a8e70579cb46a43643f78291264dda342ae31049421c82d21ae',
+			undefined,
+		],
+		[
+			'0xdc0818cf78f21a8e70579cb46a43643f78291264dda342ae31049421c82d21aedc0818cf78f21a8e70579cb46a43643f78291264dda342ae31049421c82d21ae',
 			DEFAULT_RETURN_FORMAT,
 		],
 	],
@@ -723,8 +727,8 @@ export const getTransactionValidData: [
  * - array of passed RPC parameters (excluding Web3Context) - This is to account for any defaults set by the method
  */
 export const getTransactionFromBlockValidData: [
-	[HexString32Bytes | BlockNumberOrTag | undefined, Uint, DataFormat | undefined],
-	[HexString32Bytes | BlockNumberOrTag, Uint, DataFormat | undefined],
+	[HexString64Bytes | BlockNumberOrTag | undefined, Uint, DataFormat | undefined],
+	[HexString64Bytes | BlockNumberOrTag, Uint, DataFormat | undefined],
 ][] = [
 	// All possible undefined values
 	[
@@ -733,9 +737,13 @@ export const getTransactionFromBlockValidData: [
 	],
 	// Defined block, and undefined returnType
 	[
-		['0xc3073501c72f0d9372a18015637c86a394c7d52b633ced791d64e88969cfa3e2', '0x0', undefined],
 		[
-			'0xc3073501c72f0d9372a18015637c86a394c7d52b633ced791d64e88969cfa3e2',
+			'0xc3073501c72f0d9372a18015637c86a394c7d52b633ced791d64e88969cfa3e2c3073501c72f0d9372a18015637c86a394c7d52b633ced791d64e88969cfa3e2',
+			'0x0',
+			undefined,
+		],
+		[
+			'0xc3073501c72f0d9372a18015637c86a394c7d52b633ced791d64e88969cfa3e2c3073501c72f0d9372a18015637c86a394c7d52b633ced791d64e88969cfa3e2',
 			'0x0',
 			DEFAULT_RETURN_FORMAT,
 		],
@@ -896,8 +904,8 @@ export const getTransactionReceiptValidData: [
  * - array of passed RPC parameters (excluding Web3Context) - This is to account for any defaults set by the method
  */
 export const getTransactionCountValidData: [
-	[Address, HexString32Bytes | BlockNumberOrTag | undefined, DataFormat | undefined],
-	[Address, HexString32Bytes | BlockNumberOrTag, DataFormat | undefined],
+	[Address, HexString64Bytes | BlockNumberOrTag | undefined, DataFormat | undefined],
+	[Address, HexString64Bytes | BlockNumberOrTag, DataFormat | undefined],
 ][] = [
 	// All possible undefined values
 	[
@@ -908,12 +916,12 @@ export const getTransactionCountValidData: [
 	[
 		[
 			'Q83cd1122848dd1b2E3AF9ca60a1340e595B2C6d5b3B340AfD625e38EEf9067bc9C28db215702Aa8B3C0243Bb13785a9365A35ee1Fe8e57983b1D47d9fff835a3',
-			'0xc3073501c72f0d9372a18015637c86a394c7d52b633ced791d64e88969cfa3e2',
+			'0xc3073501c72f0d9372a18015637c86a394c7d52b633ced791d64e88969cfa3e2c3073501c72f0d9372a18015637c86a394c7d52b633ced791d64e88969cfa3e2',
 			undefined,
 		],
 		[
 			'Q83cd1122848dd1b2E3AF9ca60a1340e595B2C6d5b3B340AfD625e38EEf9067bc9C28db215702Aa8B3C0243Bb13785a9365A35ee1Fe8e57983b1D47d9fff835a3',
-			'0xc3073501c72f0d9372a18015637c86a394c7d52b633ced791d64e88969cfa3e2',
+			'0xc3073501c72f0d9372a18015637c86a394c7d52b633ced791d64e88969cfa3e2c3073501c72f0d9372a18015637c86a394c7d52b633ced791d64e88969cfa3e2',
 			DEFAULT_RETURN_FORMAT,
 		],
 	],
@@ -1084,12 +1092,12 @@ export const getTransactionCountValidData: [
 export const estimateGasValidData: [
 	[
 		Partial<TransactionWithSenderAPI>,
-		HexString32Bytes | BlockNumberOrTag | undefined,
+		HexString64Bytes | BlockNumberOrTag | undefined,
 		DataFormat | undefined,
 	],
 	[
 		Partial<TransactionWithSenderAPI>,
-		HexString32Bytes | BlockNumberOrTag,
+		HexString64Bytes | BlockNumberOrTag,
 		DataFormat | undefined,
 	],
 ][] = [
@@ -1102,12 +1110,12 @@ export const estimateGasValidData: [
 	[
 		[
 			transactionWithSender,
-			'0xc3073501c72f0d9372a18015637c86a394c7d52b633ced791d64e88969cfa3e2',
+			'0xc3073501c72f0d9372a18015637c86a394c7d52b633ced791d64e88969cfa3e2c3073501c72f0d9372a18015637c86a394c7d52b633ced791d64e88969cfa3e2',
 			undefined,
 		],
 		[
 			transactionWithSender,
-			'0xc3073501c72f0d9372a18015637c86a394c7d52b633ced791d64e88969cfa3e2',
+			'0xc3073501c72f0d9372a18015637c86a394c7d52b633ced791d64e88969cfa3e2c3073501c72f0d9372a18015637c86a394c7d52b633ced791d64e88969cfa3e2',
 			DEFAULT_RETURN_FORMAT,
 		],
 	],
@@ -1276,8 +1284,8 @@ export const estimateGasValidData: [
  * - array of passed RPC parameters (excluding Web3Context) - This is to account for any defaults set by the method
  */
 export const getFeeHistoryValidData: [
-	[Uint, HexString32Bytes | BlockNumberOrTag | undefined, number[], DataFormat | undefined],
-	[Uint, HexString32Bytes | BlockNumberOrTag, number[], DataFormat | undefined],
+	[Uint, HexString64Bytes | BlockNumberOrTag | undefined, number[], DataFormat | undefined],
+	[Uint, HexString64Bytes | BlockNumberOrTag, number[], DataFormat | undefined],
 ][] = [
 	// All possible undefined values
 	[
@@ -1288,13 +1296,13 @@ export const getFeeHistoryValidData: [
 	[
 		[
 			'0x4',
-			'0xc3073501c72f0d9372a18015637c86a394c7d52b633ced791d64e88969cfa3e2',
+			'0xc3073501c72f0d9372a18015637c86a394c7d52b633ced791d64e88969cfa3e2c3073501c72f0d9372a18015637c86a394c7d52b633ced791d64e88969cfa3e2',
 			[],
 			undefined,
 		],
 		[
 			'0x4',
-			'0xc3073501c72f0d9372a18015637c86a394c7d52b633ced791d64e88969cfa3e2',
+			'0xc3073501c72f0d9372a18015637c86a394c7d52b633ced791d64e88969cfa3e2c3073501c72f0d9372a18015637c86a394c7d52b633ced791d64e88969cfa3e2',
 			[],
 			DEFAULT_RETURN_FORMAT,
 		],
@@ -1561,7 +1569,12 @@ export const getPastLogsValidFormatData: [Filter][] = [
 	[{ fromBlock: 0, toBlock: 100 }],
 	[{ fromBlock: BigInt(0), toBlock: BigInt(100) }],
 	[{ fromBlock: '0x0', toBlock: '0x10' }],
-	[{ blockHash: '0x19e54b41ac6ed5eb5045aab59967489bbab1852e742857b1987f62290a4b89af' }],
+	[
+		{
+			blockHash:
+				'0x19e54b41ac6ed5eb5045aab59967489bbab1852e742857b1987f62290a4b89af19e54b41ac6ed5eb5045aab59967489bbab1852e742857b1987f62290a4b89af',
+		},
+	],
 ];
 /**
  * Array consists of:
@@ -1575,11 +1588,17 @@ export const getPastLogsValidData: [[Filter, DataFormat | undefined], [Filter, D
 	],
 	[
 		[
-			{ blockHash: '0x19e54b41ac6ed5eb5045aab59967489bbab1852e742857b1987f62290a4b89af' },
+			{
+				blockHash:
+					'0x19e54b41ac6ed5eb5045aab59967489bbab1852e742857b1987f62290a4b89af19e54b41ac6ed5eb5045aab59967489bbab1852e742857b1987f62290a4b89af',
+			},
 			undefined,
 		],
 		[
-			{ blockHash: '0x19e54b41ac6ed5eb5045aab59967489bbab1852e742857b1987f62290a4b89af' },
+			{
+				blockHash:
+					'0x19e54b41ac6ed5eb5045aab59967489bbab1852e742857b1987f62290a4b89af19e54b41ac6ed5eb5045aab59967489bbab1852e742857b1987f62290a4b89af',
+			},
 			DEFAULT_RETURN_FORMAT,
 		],
 	],
@@ -2039,7 +2058,8 @@ export const getProofValidData: [
 ];
 
 export const tx = {
-	blockHash: '0xb3a667f84f58c90ab87476073e06c5d1186a0f0b0b69aa3033bfe0e4df264350',
+	blockHash:
+		'0xb3a667f84f58c90ab87476073e06c5d1186a0f0b0b69aa3033bfe0e4df264350b3a667f84f58c90ab87476073e06c5d1186a0f0b0b69aa3033bfe0e4df264350',
 	blockNumber: '123',
 	from: 'Q88E4135121D5d2b7dbEb1442D3BE2A03174Eb16Be92Ad1a39D808aDA774B55C01701823E78E0C578af3bBc2CFF538b4f37B34d5b4803e46aD748C844db2Fa1b4',
 	gas: '21000',
@@ -2062,7 +2082,8 @@ export const tx = {
 };
 
 export const txReceipt: TransactionReceipt = {
-	blockHash: '0xb3a667f84f58c90ab87476073e06c5d1186a0f0b0b69aa3033bfe0e4df264350',
+	blockHash:
+		'0xb3a667f84f58c90ab87476073e06c5d1186a0f0b0b69aa3033bfe0e4df264350b3a667f84f58c90ab87476073e06c5d1186a0f0b0b69aa3033bfe0e4df264350',
 	blockNumber: BigInt(123),
 	cumulativeGasUsed: BigInt(21000),
 	effectiveGasPrice: BigInt(10000),

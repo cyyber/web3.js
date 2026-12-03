@@ -50,7 +50,9 @@ jest.mock('@theqrl/web3-rpc-methods');
 
 const Q_ADDRESS = `Q${'00'.repeat(64)}`;
 const HASH = `0x${'11'.repeat(32)}`;
-const BLOCK = { number: '0x10', hash: HASH, baseFeePerGas: '0x3b9aca00' };
+// Block hashes are 64 bytes; transaction hashes stay 32.
+const BLOCK_HASH = `0x${'22'.repeat(64)}`;
+const BLOCK = { number: '0x10', hash: BLOCK_HASH, baseFeePerGas: '0x3b9aca00' };
 // A `null` result is one of the reply shapes under test.
 // eslint-disable-next-line no-null/no-null
 const NULL_REPLY: unknown = null;
@@ -251,7 +253,7 @@ describe('malformed node replies are reported as InvalidResponseError (L-26)', (
 					reply,
 				);
 				await expect(
-					getBlockTransactionCount(web3Context, HASH, DEFAULT_RETURN_FORMAT),
+					getBlockTransactionCount(web3Context, BLOCK_HASH, DEFAULT_RETURN_FORMAT),
 				).rejects.toThrow(InvalidResponseError);
 			},
 		);
@@ -277,7 +279,7 @@ describe('malformed node replies are reported as InvalidResponseError (L-26)', (
 				'0x3',
 			);
 			await expect(
-				getBlockTransactionCount(web3Context, HASH, DEFAULT_RETURN_FORMAT),
+				getBlockTransactionCount(web3Context, BLOCK_HASH, DEFAULT_RETURN_FORMAT),
 			).resolves.toBe(BigInt(3));
 		});
 	});

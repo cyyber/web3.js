@@ -118,7 +118,7 @@ describe('sendTransaction', () => {
 			};
 			expect(outcome).toEqual(expected[status as keyof typeof expected]);
 			expect(received.mock.calls[0][0].blockHash).toEqual(
-				format({ format: 'bytes32' }, receipt.blockHash, { number: FMT_NUMBER.HEX, bytes }),
+				format({ format: 'bytes64' }, receipt.blockHash, { number: FMT_NUMBER.HEX, bytes }),
 			);
 			expect(received).toHaveBeenCalledWith(
 				expect.objectContaining({ status, effectiveGasPrice: receipt.effectiveGasPrice }),

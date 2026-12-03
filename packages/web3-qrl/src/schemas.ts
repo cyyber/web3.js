@@ -162,9 +162,10 @@ export const transactionInfoSchema = {
 	type: 'object',
 	properties: {
 		...transactionSchema.properties,
+		// A Keccak-512 block hash; the transaction's own `hash` stays 32 bytes.
 		blockHash: {
 			nullable: true,
-			format: 'bytes32',
+			format: 'bytes64',
 		},
 		blockNumber: {
 			nullable: true,
@@ -254,24 +255,27 @@ export const withdrawalsSchema = {
 	},
 };
 
+// go-qrl hashes blocks and tries with Keccak-512: the block hash, the parent hash and the
+// header's state, transactions, receipts and withdrawals roots are 64 bytes (`common.Hash512`).
+// `prevRandao` and transaction hashes stay 32 bytes (`common.Hash`).
 export const blockSchema = {
 	type: 'object',
 	properties: {
 		parentHash: {
-			format: 'bytes32',
+			format: 'bytes64',
 		},
 		miner: {
 			nullableWhen: 'hash',
 			format: 'address',
 		},
 		stateRoot: {
-			format: 'bytes32',
+			format: 'bytes64',
 		},
 		transactionsRoot: {
-			format: 'bytes32',
+			format: 'bytes64',
 		},
 		receiptsRoot: {
-			format: 'bytes32',
+			format: 'bytes64',
 		},
 		logsBloom: {
 			format: 'bytes256',
@@ -318,10 +322,10 @@ export const blockSchema = {
 		},
 		hash: {
 			nullableWhen: 'miner',
-			format: 'bytes32',
+			format: 'bytes64',
 		},
 		withdrawalsRoot: {
-			format: 'bytes32',
+			format: 'bytes64',
 		},
 		withdrawals: {
 			type: 'array',
@@ -339,25 +343,25 @@ export const blockHeaderSchema = {
 			format: 'bytes32',
 		},
 		hash: {
-			format: 'bytes32',
+			format: 'bytes64',
 		},
 		parentHash: {
-			format: 'bytes32',
+			format: 'bytes64',
 		},
 		receiptsRoot: {
-			format: 'bytes32',
+			format: 'bytes64',
 		},
 		miner: {
 			format: 'address',
 		},
 		stateRoot: {
-			format: 'bytes32',
+			format: 'bytes64',
 		},
 		transactionsRoot: {
-			format: 'bytes32',
+			format: 'bytes64',
 		},
 		withdrawalsRoot: {
-			format: 'bytes32',
+			format: 'bytes64',
 		},
 		logsBloom: {
 			format: 'bytes256',
@@ -420,7 +424,7 @@ export const logSchema = {
 			format: 'bytes32',
 		},
 		blockHash: {
-			format: 'bytes32',
+			format: 'bytes64',
 		},
 		blockNumber: {
 			format: 'uint',
@@ -512,7 +516,7 @@ export const transactionReceiptSchema = {
 			format: 'uint',
 		},
 		blockHash: {
-			format: 'bytes32',
+			format: 'bytes64',
 		},
 		blockNumber: {
 			format: 'uint',

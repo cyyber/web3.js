@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Breaking:** Renamed `Eip712TypedData` and `Eip712TypeDetails` to `QRLTypedData` and `QRLTypedDataTypeDetails`. The domain type is `QRLTypedDataDomain`; hashes produced with the old `EIP712Domain` schema are incompatible.
 - **Breaking:** `FeeHistory.baseFeePerGas` is an array of block base fees, including the next block.
 - **Breaking:** `Topic` now uses `HexString64Bytes` for 64-byte QRVM log topics.
+- **Breaking:** Block hashes are typed `HexString64Bytes`, following go-qrl's Keccak-512 block hashes: `BlockAPI`, `BlockHeaderOutput`, `BlockOutput.parentHash`, `TransactionInfoAPI.blockHash`, `LogsOutput.blockHash`, `Filter.blockHash` and the by-hash methods of `QRLExecutionAPI`. `FilterResultsAPI` admits 64-byte block hashes. Transaction hashes and `prevRandao` stay 32 bytes.
 
 ### Removed
 

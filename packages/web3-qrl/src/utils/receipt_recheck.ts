@@ -30,7 +30,7 @@ import { isNullish, isObject, isUInt } from '@theqrl/web3-validator';
 
 import { assertRpcResult } from './invalid_response_error.js';
 import { transactionReceiptSchema } from '../schemas.js';
-import { isHash32, isValidUnsignedHexNumber } from './hex_guards.js';
+import { isHash32, isHash64, isValidUnsignedHexNumber } from './hex_guards.js';
 
 /**
  * What a fresh `qrl_getTransactionReceipt` says about a transaction whose receipt is being
@@ -47,7 +47,7 @@ export type ReceiptRecheck =
 const blockHashHex = (receipt: TransactionReceipt): string | undefined => {
 	if (isNullish(receipt.blockHash)) return undefined;
 	return String(
-		format({ format: 'bytes32' }, receipt.blockHash as Bytes, QRL_DATA_FORMAT),
+		format({ format: 'bytes64' }, receipt.blockHash as Bytes, QRL_DATA_FORMAT),
 	).toLowerCase();
 };
 
@@ -84,7 +84,7 @@ export const recheckReceipt = async (
 	if (fresh === null) return { kind: 'missing' };
 	if (
 		!isObject(fresh) ||
-		!isHash32(fresh.blockHash) ||
+		!isHash64(fresh.blockHash) ||
 		!isHash32(fresh.transactionHash) ||
 		fresh.transactionHash.toLowerCase() !== transactionHash.toLowerCase() ||
 		!isValidUnsignedHexNumber(fresh.blockNumber) ||
@@ -108,7 +108,7 @@ export const missingReceiptError = <ReturnFormat extends DataFormat>(
 ): TransactionMissingReceiptOrBlockHashError =>
 	new TransactionMissingReceiptOrBlockHashError({
 		receipt: format(transactionReceiptSchema, receipt, returnFormat),
-		blockHash: format({ format: 'bytes32' }, receipt.blockHash as Bytes, returnFormat),
+		blockHash: format({ format: 'bytes64' }, receipt.blockHash as Bytes, returnFormat),
 		transactionHash: format(
 			{ format: 'bytes32' },
 			receipt.transactionHash as Bytes,
