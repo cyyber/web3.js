@@ -394,6 +394,10 @@ export default {
 			v: 0,
 			d: 'Base fee of the DELEGATECALL opcode',
 		},
+		// go-qrl prices modexp by EIP-7883 since commit 6392e39 ("core/vm: reprice modexp and
+		// cap input lengths at 1024 bytes"): `bigModExp.RequiredGas` applies no divisor and a
+		// 500 gas minimum. Earlier revisions, including release v0.3.3, price by EIP-2565 with
+		// divisor 3 and a 200 gas minimum.
 		modexpGquaddivisor: {
 			v: 1,
 			d: 'Gquaddivisor from modexp precompile for gas calculation: 1 since the pricing of EIP-7883, which has no divisor',

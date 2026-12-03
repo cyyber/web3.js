@@ -635,7 +635,7 @@ export class Web3QRL extends Web3Context<Web3QRLExecutionAPI, RegisteredSubscrip
 	 * @returns The desired transaction object.
 	 *
 	 * ```ts
-	 * web3.qrl.getTransactionFromBlock('0x43202bd16b6bd54bea1b310736bd78bdbe93a64ad940f7586739d9eb25ad8d00', 0).then(console.log);
+	 * web3.qrl.getTransactionFromBlock('0x2fe7fc81557ec653e16827513b7ee755a1fbb326bdf26ae081224b4015bf5c60510a88278f8f381ae1ab73513f005e5b70e7dc42409aa0c4d234b0af9202c8d8', 0).then(console.log);
 	 * {
 	 *    hash: '0x73aea70e969941f23f9d24103e91aa1f55c7964eb13daf1c9360c308a72686dc',
 	 *    type: 2n,
