@@ -100,7 +100,7 @@ export type TransactionWithSenderAPI = TransactionUnsignedAPI & { from: Address 
 
 // https://github.com/ethereum/execution-apis/blob/main/src/schemas/block.yaml#L2
 // The byte type covers the block hash, the parent hash and the header's trie roots, which are
-// 64-byte Keccak-512 digests, and `prevRandao`, which stays 32 bytes.
+// 64-byte Keccak-512 digests, and `prevRandao`, which is 64 bytes as well.
 export type BlockAPI = BlockBase<
 	HexString64Bytes,
 	HexString,

@@ -67,8 +67,8 @@ export const sendFewTxes = async ({
 };
 
 const regexAddress = /^Q[0-9a-fA-F]{128}$/i;
-const regexHex32 = /0[xX][0-9a-fA-F]{64}/i;
-// Block hashes, header trie roots and transaction hashes are 64-byte Keccak-512 digests.
+// Block hashes, header trie roots and transaction hashes are 64-byte Keccak-512 digests, and
+// `prevRandao` is 64 bytes as well.
 const regexHex64 = /^0[xX][0-9a-fA-F]{128}$/i;
 
 type ExpectOptions = {
@@ -108,7 +108,7 @@ export const validateBlock = (b: Block) => {
 	expect(b.gasUsed).toBeDefined();
 	expect(b.timestamp).toBeDefined();
 	expect(b.extraData).toBeDefined();
-	expect(b.prevRandao).toMatch(regexHex32);
+	expect(b.prevRandao).toMatch(regexHex64);
 	expect(b.baseFeePerGas).toBeDefined();
 	expect(b.size).toBeDefined();
 	expect(Array.isArray(b.transactions)).toBe(true);

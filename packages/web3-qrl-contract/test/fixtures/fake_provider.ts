@@ -48,7 +48,7 @@ const BLOCK = {
 	stateRoot: `0x${'0'.repeat(128)}`,
 	receiptsRoot: `0x${'0'.repeat(128)}`,
 	transactionsRoot: `0x${'0'.repeat(128)}`,
-	prevRandao: `0x${'0'.repeat(64)}`,
+	prevRandao: `0x${'0'.repeat(128)}`,
 };
 
 export const RECEIPT = {

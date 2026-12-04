@@ -17,9 +17,9 @@ along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
  * Replies of a go-qrl node that hashes blocks and transactions with Keccak-512, copied from
- * go-qrl's own RPC test vectors (`internal/qrlapi/testdata`, as regenerated for Keccak-512
- * transaction hashes). The block hash, the parent hash, the header's trie roots and transaction
- * hashes are 64 bytes; `prevRandao` is 32 bytes.
+ * go-qrl's own RPC test vectors (`internal/qrlapi/testdata`, as regenerated for the 64-byte
+ * `prevRandao`). The block hash, the parent hash, the header's trie roots, transaction hashes
+ * and `prevRandao` are 64 bytes.
  */
 
 /** `qrl_getBlockByHash-hash-1.json`: a block with one transaction, as transaction hashes. */
@@ -28,16 +28,17 @@ export const goQrlBlock = {
 	extraData: '0x',
 	gasLimit: '0x47e7c4',
 	gasUsed: '0x5208',
-	hash: '0x7cd1c832ccd0050658a89c7ecaabab489a83efa11ad0d37531f8427f868c73b5391344ae43a8a8d5745cef2359875eff39f7be8197bbbc9e738ed70b5262e6ea',
+	hash: '0x8858458522c124d45feb8524525b83056b3857adc5840d1b0ece7db672efad39b3e3e1e047a0dfe441e8053c2abbe8a21679d049ba01c7f58b744510879d69d5',
 	logsBloom: `0x${'0'.repeat(512)}`,
 	miner: 'Q00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
 	number: '0x1',
 	parentHash:
-		'0x00c3c6da4ee628d0160db26e66c06f7ade784135ea7b002bdfd67a30e94ec7976e5164084ff5f329330a7b2ccd254591b6881302cf77bf01a0d6d39cb89b4b93',
-	prevRandao: '0x0000000000000000000000000000000000000000000000000000000000000000',
+		'0x6bd5867bfda3786b0570ee87f20ec09db820adf34a0fe8b60872372824835936d7be0e5c7b95ad4ee9e87cce26dd8e821b5b0fc9dafd822ce80be5148c58cd62',
+	prevRandao:
+		'0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
 	receiptsRoot:
 		'0x51ece6b2a68fbac8cf3b31b1d278f53fd757e37a4fb667ba788ad5d69cee472982552ccd3cb815d91be5410d888117821abece487b39ebcff64ac56b546cf94f',
-	size: '0x1f62',
+	size: '0x1f83',
 	stateRoot:
 		'0x6c0ed653c59ff767a6c0b190e78f7f767be35f53058c635a9315ca72efff48ab9d0017af7897b58c98014cfe8e8ebd36ee9712ad4d02670d924d4b952773a2cf',
 	timestamp: '0xa',
@@ -54,7 +55,7 @@ export const goQrlBlock = {
 /** `qrl_getTransactionReceipt-with-logs.json`: the receipt of a contract call that logged. */
 export const goQrlReceipt = {
 	blockHash:
-		'0x2ac51931240adb983c0fa883d070ad35aa46fb7fc69fe44992d53e5a85cb55d513cd713f4df33332a746c86f005e5e37fe7e7f18ec90b09f1f12f4d8552e4e29',
+		'0x694ed04ad3779eaf42616737c1ee562a9610819f682bac88b54ad424445f81b8c8a77f37267784c7232af85df96a0a80f196c62ac0e382eb3d93f938a7890829',
 	blockNumber: '0x3',
 	// eslint-disable-next-line no-null/no-null -- JSON-RPC null
 	contractAddress: null,
@@ -76,7 +77,7 @@ export const goQrlReceipt = {
 				'0xe0ded89cc7a1b964a1931e390340e355feae9bffd1c58cc1296d257299acbc2186fbc44377bac93a127148717128ea1807a0f1482ffff37844d6daa0640073f6',
 			transactionIndex: '0x0',
 			blockHash:
-				'0x2ac51931240adb983c0fa883d070ad35aa46fb7fc69fe44992d53e5a85cb55d513cd713f4df33332a746c86f005e5e37fe7e7f18ec90b09f1f12f4d8552e4e29',
+				'0x694ed04ad3779eaf42616737c1ee562a9610819f682bac88b54ad424445f81b8c8a77f37267784c7232af85df96a0a80f196c62ac0e382eb3d93f938a7890829',
 			logIndex: '0x0',
 			removed: false,
 		},

@@ -168,7 +168,7 @@ export interface BlockHeaderOutput {
 	readonly timestamp: Numbers;
 	readonly extraData?: Bytes;
 	readonly baseFeePerGas?: Numbers;
-	readonly prevRandao?: HexString32Bytes;
+	readonly prevRandao?: HexString64Bytes;
 }
 
 export interface ReceiptInput {

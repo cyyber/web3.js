@@ -257,7 +257,7 @@ export const withdrawalsSchema = {
 
 // go-qrl hashes blocks and tries with Keccak-512: the block hash, the parent hash and the
 // header's state, transactions, receipts and withdrawals roots are 64 bytes (`common.Hash512`).
-// Transaction hashes are Keccak-512 digests as well. `prevRandao` stays 32 bytes (`common.Hash`).
+// Transaction hashes are Keccak-512 digests as well, and `prevRandao` is 64 bytes too.
 export const blockSchema = {
 	type: 'object',
 	properties: {
@@ -296,7 +296,7 @@ export const blockSchema = {
 			format: 'bytes',
 		},
 		prevRandao: {
-			format: 'bytes32',
+			format: 'bytes64',
 		},
 		baseFeePerGas: {
 			format: 'uint',
@@ -391,7 +391,7 @@ export const blockHeaderSchema = {
 			format: 'uint',
 		},
 		prevRandao: {
-			format: 'bytes32',
+			format: 'bytes64',
 		},
 		transactions: {
 			type: 'array',
