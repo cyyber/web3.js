@@ -350,11 +350,20 @@ export const invalidDecryptData: [
 ];
 
 export const validHashMessageData: [string, string][] = [
-	['🤗', '0xcae553ad3d0ab274e62944105dee942352692738f79f48c55e3c4235ca82c274'],
+	[
+		'🤗',
+		'0x162b96b7f4f0c06ecc2013298755aab91bf490c3dce1c86c519593ef7b06408aa9b4a41ecc7555b7383f07bb3464e83a1b7782b89b413ad048e56091a9715ea5',
+	],
 	[
 		'Some long text with integers 1233 and special characters and unicode \u1234 as well.',
-		'0xca5dd6e9cb2f27051ef4a23dc5ba62a4cdb98369355a1d9c9121100e68576d5d',
+		'0xb5fe57dd82ab56ed985e2ec9e39bf93cc9b4bc3ad3b9ce09218900267530c091d3a29f85ff9e135a4e7e8615bdac51caadceaebb082e500774824f078d40f60e',
 	],
-	['non utf8 string', '0x3bbc26183e34d9f0c27fb7af8c9dcb2cfb32cdd55335aa01abab191bc540d18c'],
-	['', '0xd1e20245c66f2cc8733c0a25cf6136279aab0d4e4d5eb18ede8759cd83b69516'],
+	[
+		'non utf8 string',
+		'0x30fe0f1027911c45565ab756bbe4db9f3568bb0d12e843fbf6e1a7e46f6dca653144d06c009cd3ba3b06c72604cfab48a87a3886b77fe7911eb482d6f0cdc738',
+	],
+	[
+		'',
+		'0xe92fa0c8b4184541c7d85b9e05e945c20bc6d2040a8b06dd4058793e77f552965595d3358ff47853fa6997c2b2a6ffe5ac30770e959c1754e2371736ac712eca',
+	],
 ];

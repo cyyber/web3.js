@@ -45,7 +45,7 @@ test('adopts a validated moved receipt', async () => {
 test.each([false, true])('does not adopt a foreign receipt (moved=%s)', async moved => {
 	(qrlRpcMethods.getTransactionReceipt as jest.Mock).mockResolvedValue({
 		...expectedTransactionReceipt,
-		transactionHash: `0x${'ff'.repeat(32)}`,
+		transactionHash: `0x${'ff'.repeat(64)}`,
 		...(moved ? { blockHash: `0x${'ab'.repeat(64)}` } : {}),
 	});
 	await expect(recheckReceipt(new Web3Context(), expectedTransactionReceipt)).resolves.toEqual({

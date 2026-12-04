@@ -42,7 +42,7 @@ describe('getTransaction', () => {
 		async (_, inputParameters) => {
 			const [inputTransactionHash] = inputParameters;
 			const inputTransactionHashFormatted = format(
-				{ format: 'bytes32' },
+				{ format: 'bytes64' },
 				inputTransactionHash,
 				DEFAULT_RETURN_FORMAT,
 			);
@@ -60,7 +60,7 @@ describe('getTransaction', () => {
 		async (_, inputParameters) => {
 			const reply = {
 				...mockRpcResponse,
-				hash: format({ format: 'bytes32' }, inputParameters[0], DEFAULT_RETURN_FORMAT),
+				hash: format({ format: 'bytes64' }, inputParameters[0], DEFAULT_RETURN_FORMAT),
 			};
 			const expectedReturnFormat = { number: FMT_NUMBER.STR, bytes: FMT_BYTES.UINT8ARRAY };
 			const expectedFormattedResult = formatTransaction(reply, expectedReturnFormat, {
@@ -79,13 +79,13 @@ describe('getTransaction', () => {
 });
 
 test('matches the returned transaction hash to the request before formatting', async () => {
-	const hash = `0x${'ab'.repeat(32)}`;
+	const hash = `0x${'ab'.repeat(64)}`;
 	(qrlRpcMethods.getTransactionByHash as jest.Mock).mockResolvedValue({
 		...mockRpcResponse,
 		hash: hash,
 	});
 	await expect(
-		getTransaction(new Web3Context(), `0x${'cd'.repeat(32)}`, DEFAULT_RETURN_FORMAT),
+		getTransaction(new Web3Context(), `0x${'cd'.repeat(64)}`, DEFAULT_RETURN_FORMAT),
 	).rejects.toThrow(/requested transaction hash/);
 	await expect(
 		getTransaction(

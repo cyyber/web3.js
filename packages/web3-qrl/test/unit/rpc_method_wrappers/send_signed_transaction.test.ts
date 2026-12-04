@@ -15,7 +15,7 @@ You should have received a copy of the GNU Lesser General Public License
 along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
 import { Web3Context } from '@theqrl/web3-core';
-import { format, sha3Raw } from '@theqrl/web3-utils';
+import { format, keccak512 } from '@theqrl/web3-utils';
 import {
 	Bytes,
 	DataFormat,
@@ -56,9 +56,9 @@ jest.mock('../../../src/utils/watch_transaction_for_confirmations');
 // eslint-disable-next-line no-null/no-null
 const NULL_REPLY: unknown = null;
 
-// The hash of a raw transaction is `keccak256` of its bytes; the node has to answer it (P4-L-9).
+// The hash of a raw transaction is `keccak512` of its bytes; the node has to answer it (P4-L-9).
 const localHashOf = (signedTransaction: Bytes) =>
-	sha3Raw(format({ format: 'bytes' }, signedTransaction, DEFAULT_RETURN_FORMAT));
+	keccak512(format({ format: 'bytes' }, signedTransaction, DEFAULT_RETURN_FORMAT));
 
 describe('sendTransaction', () => {
 	const testMessage =
@@ -75,7 +75,7 @@ describe('sendTransaction', () => {
 		// local hash (P4-L-9) and the block number read by the block-timeout watcher must be a
 		// quantity (P4-L-13), so the automocked `undefined` replies need well-formed defaults.
 		(qrlRpcMethods.sendRawTransaction as jest.Mock).mockImplementation(
-			(_requestManager: unknown, raw: string) => sha3Raw(raw),
+			(_requestManager: unknown, raw: string) => keccak512(raw),
 		);
 		(qrlRpcMethods.getBlockNumber as jest.Mock).mockResolvedValue('0x1');
 	});
@@ -622,8 +622,9 @@ describe('sendTransaction', () => {
 		const options = { checkRevertBeforeSending: false };
 
 		it.each([
-			['a different 32-byte hash', expectedTransactionHash],
-			['the all-0xee hash of the PoC', `0x${'ee'.repeat(32)}`],
+			['a different 64-byte hash', expectedTransactionHash],
+			['the all-0xee hash of the PoC', `0x${'ee'.repeat(64)}`],
+			['a 32-byte value', `0x${'ab'.repeat(32)}`],
 			["'abc'", 'abc'],
 			['a 20-byte value', `0x${'ab'.repeat(20)}`],
 			['null', NULL_REPLY],

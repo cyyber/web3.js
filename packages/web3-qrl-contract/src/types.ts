@@ -50,7 +50,7 @@ export interface EventLog {
 	readonly id?: string;
 	readonly logIndex?: bigint | number | string;
 	readonly transactionIndex?: bigint | number | string;
-	readonly transactionHash?: HexString32Bytes;
+	readonly transactionHash?: HexString64Bytes;
 	readonly blockHash?: HexString64Bytes;
 	readonly blockNumber?: bigint | number | string;
 	readonly address: string;
@@ -224,7 +224,7 @@ export interface NonPayableMethodObject<Inputs = unknown[], Outputs = unknown[]>
 	 *   // receipt example
 	 *   console.log(receipt);
 	 *   > {
-	 *       "transactionHash": "0x9fc76417374aa880d4449a1f7f31ec597f00b1f6f3dd2d66f4c9c6c445836d8b",
+	 *       "transactionHash": "0xcdb6c07baf33fb2933f2ef18d204ac000250ab839670d6f00f500a70815315e082fa6629d7e883487c52804753bdbc02217ce75a8a829e076f0f57d00828e83c",
 	 *       "transactionIndex": 0,
 	 *       "blockHash": "0xb226f4de52486a258d344353771412394882b6b5c3415e38386977e4955a281c98b01f9f95264a2d2f960f68f8bd8866909ce1f1878760f5f05a4e4c76c5d774",
 	 *       "blockNumber": 3,
@@ -413,7 +413,7 @@ export interface PayableMethodObject<Inputs = unknown[], Outputs = unknown[]> {
 	 *   // receipt example
 	 *   console.log(receipt);
 	 *   > {
-	 *       "transactionHash": "0x9fc76417374aa880d4449a1f7f31ec597f00b1f6f3dd2d66f4c9c6c445836d8b",
+	 *       "transactionHash": "0xcdb6c07baf33fb2933f2ef18d204ac000250ab839670d6f00f500a70815315e082fa6629d7e883487c52804753bdbc02217ce75a8a829e076f0f57d00828e83c",
 	 *       "transactionIndex": 0,
 	 *       "blockHash": "0xb226f4de52486a258d344353771412394882b6b5c3415e38386977e4955a281c98b01f9f95264a2d2f960f68f8bd8866909ce1f1878760f5f05a4e4c76c5d774",
 	 *       "blockNumber": 3,

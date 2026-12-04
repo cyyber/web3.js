@@ -16,21 +16,21 @@ along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
 
 import { QRLTypedData } from '@theqrl/web3-types';
-import { keccak256 } from '@theqrl/web3-utils';
+import { keccak512 } from '@theqrl/web3-utils';
 import { getEncodedQRLTypedData } from '../../src';
 
-// Build reference hashes from explicit type strings and bytes32 values in 64-byte ABI words.
+// Build reference hashes from explicit type strings: every Keccak-512 hash is one 64-byte word.
 const hashWords = (...words: string[]): string =>
-	keccak256(`0x${words.map(word => word.slice(2).padEnd(128, '0')).join('')}`);
+	keccak512(`0x${words.map(word => word.slice(2)).join('')}`);
 const hashStruct = (type: string, ...fieldHashes: string[]): string =>
-	hashWords(keccak256(type), ...fieldHashes);
-const emptyArrayHash = keccak256('0x');
-const domainHash = hashStruct('QRLTypedDataDomain(string name)', keccak256('test'));
+	hashWords(keccak512(type), ...fieldHashes);
+const emptyArrayHash = keccak512('0x');
+const domainHash = hashStruct('QRLTypedDataDomain(string name)', keccak512('test'));
 
 const expectMessage = (typedData: QRLTypedData, structHash: string) => {
 	const message = `0x1901${domainHash.slice(2)}${structHash.slice(2)}`;
 	expect(getEncodedQRLTypedData(typedData, false)).toBe(message);
-	expect(getEncodedQRLTypedData(typedData, true)).toBe(keccak256(message));
+	expect(getEncodedQRLTypedData(typedData, true)).toBe(keccak512(message));
 };
 
 describe('recursive QRL typed-data schemas', () => {
@@ -49,13 +49,13 @@ describe('recursive QRL typed-data schemas', () => {
 	};
 
 	it('encodes a self-referencing type with an empty array', () => {
-		expectMessage(personData, hashStruct(personType, keccak256('Alice'), emptyArrayHash));
+		expectMessage(personData, hashStruct(personType, keccak512('Alice'), emptyArrayHash));
 	});
 
 	it('encodes a finite tree of a self-referencing type', () => {
-		const carolHash = hashStruct(personType, keccak256('Carol'), emptyArrayHash);
-		const bobHash = hashStruct(personType, keccak256('Bob'), hashWords(carolHash));
-		const daveHash = hashStruct(personType, keccak256('Dave'), emptyArrayHash);
+		const carolHash = hashStruct(personType, keccak512('Carol'), emptyArrayHash);
+		const bobHash = hashStruct(personType, keccak512('Bob'), hashWords(carolHash));
+		const daveHash = hashStruct(personType, keccak512('Dave'), emptyArrayHash);
 
 		expectMessage(
 			{
@@ -68,7 +68,7 @@ describe('recursive QRL typed-data schemas', () => {
 					],
 				},
 			},
-			hashStruct(personType, keccak256('Alice'), hashWords(bobHash, daveHash)),
+			hashStruct(personType, keccak512('Alice'), hashWords(bobHash, daveHash)),
 		);
 	});
 
@@ -89,8 +89,8 @@ describe('recursive QRL typed-data schemas', () => {
 	});
 
 	it('includes a recursive dependency only once when multiple fields reference it', () => {
-		const aliceHash = hashStruct(personType, keccak256('Alice'), emptyArrayHash);
-		const bobHash = hashStruct(personType, keccak256('Bob'), emptyArrayHash);
+		const aliceHash = hashStruct(personType, keccak512('Alice'), emptyArrayHash);
+		const bobHash = hashStruct(personType, keccak512('Bob'), emptyArrayHash);
 
 		expectMessage(
 			{
@@ -130,11 +130,11 @@ describe('recursive QRL typed-data schemas', () => {
 	};
 
 	it('encodes mutually recursive types ending in an empty array', () => {
-		expectMessage(mutualData, hashStruct(memberType, keccak256('Alice'), emptyGroupHash));
+		expectMessage(mutualData, hashStruct(memberType, keccak512('Alice'), emptyGroupHash));
 	});
 
 	it('keeps the current primary type first when hashing mutually recursive values', () => {
-		const bobHash = hashStruct(memberType, keccak256('Bob'), emptyGroupHash);
+		const bobHash = hashStruct(memberType, keccak512('Bob'), emptyGroupHash);
 		const groupHash = hashStruct(groupType, hashWords(bobHash));
 
 		expectMessage(
@@ -145,12 +145,12 @@ describe('recursive QRL typed-data schemas', () => {
 					group: { members: [{ name: 'Bob', group: { members: [] } }] },
 				},
 			},
-			hashStruct(memberType, keccak256('Alice'), groupHash),
+			hashStruct(memberType, keccak512('Alice'), groupHash),
 		);
 	});
 
 	it('sorts and deduplicates shared transitive dependencies', () => {
-		const leafHash = hashStruct('Leaf(string value)', keccak256('shared'));
+		const leafHash = hashStruct('Leaf(string value)', keccak512('shared'));
 		const zedHash = hashStruct('Zed(Leaf leaf)Leaf(string value)', leafHash);
 		const alphaHash = hashStruct('Alpha(Leaf leaf)Leaf(string value)', leafHash);
 		const leaf = { value: 'shared' };

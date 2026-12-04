@@ -93,7 +93,7 @@ describe('decodeEventABI with a log that carries no topics', () => {
 		blockNumber: '0x1',
 		logIndex: '0x0',
 		transactionIndex: '0x0',
-		transactionHash: `0x${'11'.repeat(32)}`,
+		transactionHash: `0x${'11'.repeat(64)}`,
 		blockHash: `0x${'22'.repeat(64)}`,
 		removed: false,
 	} as unknown as LogsInput;

@@ -200,7 +200,7 @@ describe('getTransactionError', () => {
 			};
 			const receipt = {
 				transactionHash:
-					'0x55de60905fb9efdaa5dc5ac6a2e05736e92067d44b8a3077c80ec849545cbcf0',
+					'0x55de60905fb9efdaa5dc5ac6a2e05736e92067d44b8a3077c80ec849545cbcf055de60905fb9efdaa5dc5ac6a2e05736e92067d44b8a3077c80ec849545cbcf0',
 				transactionIndex: BigInt(0),
 				blockHash:
 					'0xc150c0a7f7f5c9014ea965d19b1be5f5ced07a6b17ea3b1126769d745dde9b2dc150c0a7f7f5c9014ea965d19b1be5f5ced07a6b17ea3b1126769d745dde9b2d',
@@ -263,7 +263,7 @@ describe('getTransactionError', () => {
 			};
 			const receipt = {
 				transactionHash:
-					'0x55de60905fb9efdaa5dc5ac6a2e05736e92067d44b8a3077c80ec849545cbcf0',
+					'0x55de60905fb9efdaa5dc5ac6a2e05736e92067d44b8a3077c80ec849545cbcf055de60905fb9efdaa5dc5ac6a2e05736e92067d44b8a3077c80ec849545cbcf0',
 				transactionIndex: BigInt(0),
 				blockHash:
 					'0xc150c0a7f7f5c9014ea965d19b1be5f5ced07a6b17ea3b1126769d745dde9b2dc150c0a7f7f5c9014ea965d19b1be5f5ced07a6b17ea3b1126769d745dde9b2d',
@@ -359,7 +359,7 @@ describe('getTransactionError', () => {
 			};
 			const receipt = {
 				transactionHash:
-					'0x55de60905fb9efdaa5dc5ac6a2e05736e92067d44b8a3077c80ec849545cbcf0',
+					'0x55de60905fb9efdaa5dc5ac6a2e05736e92067d44b8a3077c80ec849545cbcf055de60905fb9efdaa5dc5ac6a2e05736e92067d44b8a3077c80ec849545cbcf0',
 				transactionIndex: BigInt(0),
 				blockHash:
 					'0xc150c0a7f7f5c9014ea965d19b1be5f5ced07a6b17ea3b1126769d745dde9b2dc150c0a7f7f5c9014ea965d19b1be5f5ced07a6b17ea3b1126769d745dde9b2d',
@@ -465,7 +465,7 @@ describe('getTransactionError', () => {
 			};
 			const receipt = {
 				transactionHash:
-					'0x55de60905fb9efdaa5dc5ac6a2e05736e92067d44b8a3077c80ec849545cbcf0',
+					'0x55de60905fb9efdaa5dc5ac6a2e05736e92067d44b8a3077c80ec849545cbcf055de60905fb9efdaa5dc5ac6a2e05736e92067d44b8a3077c80ec849545cbcf0',
 				transactionIndex: BigInt(0),
 				blockHash:
 					'0xc150c0a7f7f5c9014ea965d19b1be5f5ced07a6b17ea3b1126769d745dde9b2dc150c0a7f7f5c9014ea965d19b1be5f5ced07a6b17ea3b1126769d745dde9b2d',

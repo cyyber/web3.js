@@ -35,7 +35,7 @@ import { decodeSignedTransaction } from '../../src/utils/decode_signed_transacti
 // Block hashes are 64 bytes; transaction hashes stay 32.
 const hash = `0x${'ab'.repeat(64)}`;
 const otherHash = `0x${'cd'.repeat(64)}`;
-const transactionHash = `0x${'cd'.repeat(32)}`;
+const transactionHash = `0x${'cd'.repeat(64)}`;
 const address = `Q${'ab'.repeat(64)}`;
 const otherAddress = `Q${'cd'.repeat(64)}`;
 const topic = `0x${'12'.repeat(64)}`;

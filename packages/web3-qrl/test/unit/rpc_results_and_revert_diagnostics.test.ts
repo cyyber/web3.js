@@ -29,7 +29,7 @@ import { getRevertReason } from '../../src/utils/get_revert_reason';
 import { getTransactionError } from '../../src/utils/get_transaction_error';
 import { validateFeeMarketGas } from '../../src/validation';
 const address = `Q${'11'.repeat(64)}`;
-const hash = `0x${'22'.repeat(32)}`;
+const hash = `0x${'22'.repeat(64)}`;
 const blockHash = `0x${'33'.repeat(64)}`;
 const context = (request: jest.Mock) => new Web3Context<QRLExecutionAPI>({ provider: { request } });
 describe('RPC results, fees and revert diagnostics (pass-5 audit)', () => {

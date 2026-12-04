@@ -19,7 +19,7 @@ import { QRLTypedData } from '@theqrl/web3-types';
 /**
  * string is the test title
  * QRLTypedData is the entire QRL Typed Structured Data object
- * boolean is whether the QRL typed data is Keccak-256 hashed
+ * boolean is whether the QRL typed data is Keccak-512 hashed
  * string is the encoded data expected from getEncodedQRLTypedData
  */
 export const testData: [string, QRLTypedData, boolean | undefined, string][] = [
@@ -91,7 +91,7 @@ export const testData: [string, QRLTypedData, boolean | undefined, string][] = [
 			},
 		},
 		undefined,
-		'0x190155139f67c1d0af6956fd6bd6034376c6d4fbb03729dca2b2c3ab0e1b1737ce62f74d278ada62d6a9af2e969813f67b02a0959443b427f4f3f2d7a1d3a8b7b9bc',
+		'0x1901b84a78d640433c12a483df62bf58cf2abcf05516dad13a38eff698a85d0f132f6743c68980f72ef99d87760306f5f775156ffa781b727856f237074f2e9b077410838b3830cae5c0ef85a5d4f28da160635af7a9807ff639b997ca8221705a4d490732cbe33756d7b6b147170ccc3a4c2da59042341ec697cc89797c60183ed3',
 	],
 	[
 		'should get encoded message without hashing, hash = false',
@@ -161,7 +161,7 @@ export const testData: [string, QRLTypedData, boolean | undefined, string][] = [
 			},
 		},
 		false,
-		'0x190155139f67c1d0af6956fd6bd6034376c6d4fbb03729dca2b2c3ab0e1b1737ce62f74d278ada62d6a9af2e969813f67b02a0959443b427f4f3f2d7a1d3a8b7b9bc',
+		'0x1901b84a78d640433c12a483df62bf58cf2abcf05516dad13a38eff698a85d0f132f6743c68980f72ef99d87760306f5f775156ffa781b727856f237074f2e9b077410838b3830cae5c0ef85a5d4f28da160635af7a9807ff639b997ca8221705a4d490732cbe33756d7b6b147170ccc3a4c2da59042341ec697cc89797c60183ed3',
 	],
 	[
 		'should get the hashed encoded message, hash = true',
@@ -231,7 +231,7 @@ export const testData: [string, QRLTypedData, boolean | undefined, string][] = [
 			},
 		},
 		true,
-		'0x40ef869167a9c0410e0c2aa6e0560f1ef2042740aaa30ad604624016c6c14df0',
+		'0x946e1c7a545f2bb4236ee4961bc06247d734dba3ce30c473fbd043a751e21aafe5124e36c8390a512b2d0f9ac083a4b6f8bb97678fd2834503c4313c77a3c934',
 	],
 	[
 		'should get encoded message with array types',
@@ -289,7 +289,7 @@ export const testData: [string, QRLTypedData, boolean | undefined, string][] = [
 			},
 		},
 		false,
-		'0x190117fa7042b8aa94b9ef86e1eb0846d9dbe945d7a2901618f7137c2849ce8370605c59b9659cf7843220e18df18a71d1599af1dc6461808d18d15c29381fc69a73',
+		'0x19014d012d1eacb864d9900224e743128e7461a85f577199c9f36061b572b6f2ee1a0d30952c9761a6db5caa67a6703e747436cb55b92e080fc4e6f78d682dfcc892b90226d02b6f201485161eec60eb49a51c13da8d3085330bc287910097d703309de963a637b64f01a7e5931e459a0ffbd4e1b07a81b47e21c14f03bcf2f63d61',
 	],
 	[
 		'should get encoded message with array types',
@@ -347,7 +347,7 @@ export const testData: [string, QRLTypedData, boolean | undefined, string][] = [
 			},
 		},
 		true,
-		'0x910c79f4dc6ed873523316d07c5f502b39412fd07eb1aa627a8f2c07d6faff2d',
+		'0x4e0629ce5f189c3931f4571435fe8e6642d362796732e293adf76fbce8645b9b1161274002421a55f6534889438a0b63b40afdc9ec02eec5001d9730c9d9be75',
 	],
 	[
 		'should get encoded message with bytes32',
@@ -391,7 +391,7 @@ export const testData: [string, QRLTypedData, boolean | undefined, string][] = [
 			},
 		},
 		false,
-		'0x190117fa7042b8aa94b9ef86e1eb0846d9dbe945d7a2901618f7137c2849ce837060bc5be4b6d5ef8cde54a896425544471fbba4990dee3749713466ec82f1a412dc',
+		'0x19014d012d1eacb864d9900224e743128e7461a85f577199c9f36061b572b6f2ee1a0d30952c9761a6db5caa67a6703e747436cb55b92e080fc4e6f78d682dfcc892b1b23ef401d5819798cd3ceafbf412a07a8c1a241a67f54c715b2b76fd33d5d5298955c9b6b804e4aa535448d598dfe7ec3b465eb8f6691204e5c9d5882f4549',
 	],
 	[
 		'should get encoded message with bytes32',
@@ -435,7 +435,7 @@ export const testData: [string, QRLTypedData, boolean | undefined, string][] = [
 			},
 		},
 		false,
-		'0x190117fa7042b8aa94b9ef86e1eb0846d9dbe945d7a2901618f7137c2849ce8370605823e155044288a8c7aeea2e0c77e8469c23cf6b13fd48c98da0d4bd6561221c',
+		'0x19014d012d1eacb864d9900224e743128e7461a85f577199c9f36061b572b6f2ee1a0d30952c9761a6db5caa67a6703e747436cb55b92e080fc4e6f78d682dfcc892e587a7c5fdc960f066a7acd156221479105bbac97ce266b68160b021104acb2c0d09ca83ec717dd7bef911fb95663494c4c25c5797ec60188ee77aaf76b629d1',
 	],
 	[
 		'should get encoded message with bytes32',
@@ -479,7 +479,7 @@ export const testData: [string, QRLTypedData, boolean | undefined, string][] = [
 			},
 		},
 		true,
-		'0x6e45f6f8417505d964ae9ebc9ca2c50e2588f3547a7189d4fdde938f26b64e31',
+		'0x2bd2ff8dfc074dc34a24d28d3feadf9665c45dde5ddb564b8dcb973fa91109005288e8a9eb09041d0d8b48715214d31a3b010235b8e58e0fa84e9429fbeb393e',
 	],
 	[
 		'should hash a hex-looking string value as UTF-8 text',
@@ -493,14 +493,14 @@ export const testData: [string, QRLTypedData, boolean | undefined, string][] = [
 			message: { value: '0x1234' },
 		},
 		true,
-		'0x1d209d6d7f729d7de4c7001ffddcc0c9e01fb789d42133690bc6829a7a242501',
+		'0x477371cb4e9768c24887a2fb78a46ce5d10d2f33781336621ad6cbf1d58cc1320d82578baf108060b2e68b29f667f6c98588d70b98157d706cd767da3a75a203',
 	],
 ];
 
 /**
  * string is the test title
  * QRLTypedData is the entire QRL Typed Structured Data object
- * boolean is whether the QRL typed data is Keccak-256 hashed
+ * boolean is whether the QRL typed data is Keccak-512 hashed
  * string is the encoded data expected from getEncodedQRLTypedData
  */
 export const erroneousTestData: [string, QRLTypedData, boolean | undefined, Error][] = [

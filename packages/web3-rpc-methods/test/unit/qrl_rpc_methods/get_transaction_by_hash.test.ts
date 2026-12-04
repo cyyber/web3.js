@@ -62,7 +62,7 @@ describe('getTransactionByHash', () => {
 		async (_, inputParameters) => {
 			const validatorSpy = jest.spyOn(validator, 'validate');
 			await qrlRpcMethods.getTransactionByHash(requestManager, ...inputParameters);
-			expect(validatorSpy).toHaveBeenCalledWith(['bytes32'], inputParameters);
+			expect(validatorSpy).toHaveBeenCalledWith(['bytes64'], inputParameters);
 		},
 	);
 });

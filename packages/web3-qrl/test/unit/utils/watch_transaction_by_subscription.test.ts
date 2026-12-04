@@ -34,7 +34,7 @@ const header = (number: number) => ({
 
 describe('watchTransactionBySubscription (L-54)', () => {
 	const receipt = {
-		transactionHash: `0x${'11'.repeat(32)}`,
+		transactionHash: `0x${'11'.repeat(64)}`,
 		blockHash: `0x${'ab'.repeat(64)}`,
 		blockNumber: BigInt(16),
 		status: BigInt(1),

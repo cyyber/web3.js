@@ -190,7 +190,7 @@ If everything is working correctly, you should see something like the following:
 ]
 100000000000000000000n 100000000000000000000n
 
-transactionHash 0xf685b64ccf5930d3779a33335ca22195b68901dbdc439f79dfc65d87c7ae88b0
+transactionHash 0xbc4594853cf5600bb2ba00fd2f8550972f28288ebedc007b43a875d1a443f2b022be267c76e20369c8267bba1dbcd33aa2719bc1d9c726e03aec8fb24f3e0a55
 
 98999580000000000000n 101000000000000000000n
 
@@ -338,10 +338,10 @@ If everything is working correctly, you should see something like the following:
 
 ```ts
 Transaction receipt: {
-  transactionHash: '0x742df8f1ad4d04f6e5632889109506dbb7cdc8a6a1c80af3dfdfc71a67a04ddc',
+  transactionHash: '0xea5e74169756aabc3154a62229919c4526655ab8dd1959d98f32e10ff5f5d7071a1be3d7f135ca82f9435cb49f9664d7ddb85e5514e1699544c0e53c9013d75e',
   transactionIndex: 0n,
   blockNumber: 1n,
-  blockHash: '0xab6678d76499b0ee383f182ab8f848ba27bd787e70e227524255c86b25224ed3',
+  blockHash: '0x4fb934edacbda2cb582d688ebbb692a9ef71b0d1f59e44cfdd8cd287a205d86b77f3e28ac504edc7f7dfb663141d7aead20dcdf03f0aab0cf7fefb8130ac3239',
   from: 'Q66ce32a5200aac57b258c4eac26bc1493fefddea',
   to: 'Q0afcfc43ac454348d8170c77b1f912b518b4ebe8',
   cumulativeGasUsed: 21000n,

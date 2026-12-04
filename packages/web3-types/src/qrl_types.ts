@@ -109,7 +109,7 @@ export interface LogsOutput {
 	readonly removed: boolean;
 	readonly logIndex?: Numbers;
 	readonly transactionIndex?: Numbers;
-	readonly transactionHash?: HexString32Bytes;
+	readonly transactionHash?: HexString64Bytes;
 	readonly blockHash?: HexString64Bytes;
 	readonly blockNumber?: Numbers;
 	readonly address: string;

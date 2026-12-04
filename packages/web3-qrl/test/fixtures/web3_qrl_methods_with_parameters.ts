@@ -664,58 +664,61 @@ export const getBlockTransactionCountValidData: [
  * - expected output
  */
 export const getTransactionValidData: [
-	[HexString32Bytes, DataFormat | undefined],
-	[HexString32Bytes, DataFormat | undefined],
+	[HexString64Bytes, DataFormat | undefined],
+	[HexString64Bytes, DataFormat | undefined],
 ][] = [
 	// Defined transactionHash, undefined returnType
 	[
-		['0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547', undefined],
 		[
-			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
+			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547e21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
+			undefined,
+		],
+		[
+			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547e21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
 			DEFAULT_RETURN_FORMAT,
 		],
 	],
 	// Defined transactionHash and returnType = DEFAULT_RETURN_FORMAT
 	[
 		[
-			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
+			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547e21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
 			DEFAULT_RETURN_FORMAT,
 		],
 		[
-			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
+			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547e21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
 			DEFAULT_RETURN_FORMAT,
 		],
 	],
 	// Defined transactionHash and returnType = {...DEFAULT_RETURN_FORMAT, number: FMT_NUMBER.STR}
 	[
 		[
-			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
+			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547e21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
 			{ ...DEFAULT_RETURN_FORMAT, number: FMT_NUMBER.STR },
 		],
 		[
-			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
+			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547e21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
 			{ ...DEFAULT_RETURN_FORMAT, number: FMT_NUMBER.STR },
 		],
 	],
 	// Defined block, hydrated = true, and returnType = {...DEFAULT_RETURN_FORMAT, number: FMT_NUMBER.NUMBER}
 	[
 		[
-			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
+			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547e21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
 			{ ...DEFAULT_RETURN_FORMAT, number: FMT_NUMBER.NUMBER },
 		],
 		[
-			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
+			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547e21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
 			{ ...DEFAULT_RETURN_FORMAT, number: FMT_NUMBER.NUMBER },
 		],
 	],
 	// Defined block and returnType = {...DEFAULT_RETURN_FORMAT, number: FMT_NUMBER.BIGINT}
 	[
 		[
-			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
+			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547e21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
 			{ ...DEFAULT_RETURN_FORMAT, number: FMT_NUMBER.BIGINT },
 		],
 		[
-			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
+			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547e21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
 			{ ...DEFAULT_RETURN_FORMAT, number: FMT_NUMBER.BIGINT },
 		],
 	],
@@ -841,58 +844,61 @@ export const getTransactionFromBlockValidData: [
  * - array of passed RPC parameters (excluding Web3Context) - This is to account for any defaults set by the method
  */
 export const getTransactionReceiptValidData: [
-	[HexString32Bytes, DataFormat | undefined],
-	[HexString32Bytes, DataFormat | undefined],
+	[HexString64Bytes, DataFormat | undefined],
+	[HexString64Bytes, DataFormat | undefined],
 ][] = [
 	// Defined block, undefined returnType
 	[
-		['0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547', undefined],
 		[
-			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
+			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547e21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
+			undefined,
+		],
+		[
+			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547e21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
 			DEFAULT_RETURN_FORMAT,
 		],
 	],
 	// Defined block and returnType = DEFAULT_RETURN_FORMAT
 	[
 		[
-			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
+			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547e21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
 			DEFAULT_RETURN_FORMAT,
 		],
 		[
-			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
+			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547e21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
 			DEFAULT_RETURN_FORMAT,
 		],
 	],
 	// Defined block and returnType = {...DEFAULT_RETURN_FORMAT, number: FMT_NUMBER.STR}
 	[
 		[
-			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
+			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547e21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
 			{ ...DEFAULT_RETURN_FORMAT, number: FMT_NUMBER.STR },
 		],
 		[
-			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
+			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547e21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
 			{ ...DEFAULT_RETURN_FORMAT, number: FMT_NUMBER.STR },
 		],
 	],
 	// Defined block, hydrated = true, and returnType = {...DEFAULT_RETURN_FORMAT, number: FMT_NUMBER.NUMBER}
 	[
 		[
-			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
+			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547e21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
 			{ ...DEFAULT_RETURN_FORMAT, number: FMT_NUMBER.NUMBER },
 		],
 		[
-			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
+			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547e21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
 			{ ...DEFAULT_RETURN_FORMAT, number: FMT_NUMBER.NUMBER },
 		],
 	],
 	// Defined block and returnType = {...DEFAULT_RETURN_FORMAT, number: FMT_NUMBER.BIGINT}
 	[
 		[
-			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
+			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547e21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
 			{ ...DEFAULT_RETURN_FORMAT, number: FMT_NUMBER.BIGINT },
 		],
 		[
-			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
+			'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547e21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
 			{ ...DEFAULT_RETURN_FORMAT, number: FMT_NUMBER.BIGINT },
 		],
 	],
@@ -2066,7 +2072,7 @@ export const tx = {
 	accessList: [],
 	maxFeePerGas: '10000',
 	maxPriorityFeePerGas: '',
-	hash: '0x84f44dffc3cd90a1b66ad0219a97680308e5e7a77299fbf1e2ebb572cf02cc2d',
+	hash: '0x84f44dffc3cd90a1b66ad0219a97680308e5e7a77299fbf1e2ebb572cf02cc2d84f44dffc3cd90a1b66ad0219a97680308e5e7a77299fbf1e2ebb572cf02cc2d',
 	input: '0x',
 	nonce: '61',
 	to: 'Q00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
@@ -2094,7 +2100,8 @@ export const txReceipt: TransactionReceipt = {
 		'0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
 	status: BigInt(1),
 	to: 'Q00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
-	transactionHash: '0x84f44dffc3cd90a1b66ad0219a97680308e5e7a77299fbf1e2ebb572cf02cc2d',
+	transactionHash:
+		'0x84f44dffc3cd90a1b66ad0219a97680308e5e7a77299fbf1e2ebb572cf02cc2d84f44dffc3cd90a1b66ad0219a97680308e5e7a77299fbf1e2ebb572cf02cc2d',
 	transactionIndex: BigInt(0),
 	type: BigInt(2),
 };

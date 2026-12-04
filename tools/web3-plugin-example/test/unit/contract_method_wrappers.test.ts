@@ -87,7 +87,7 @@ describe('ContractMethodWrappersPlugin', () => {
 			const expectedMaxFeePerGas = '0x10c388d00';
 			const expectedMaxPriorityFeePerGas = '0x9502f900';
 			const expectedTransactionHash =
-				'0xc41b9a4f654c44552e135f770945916f57c069b80326f9a5f843e613491ab6b1';
+				'0xc41b9a4f654c44552e135f770945916f57c069b80326f9a5f843e613491ab6b1c41b9a4f654c44552e135f770945916f57c069b80326f9a5f843e613491ab6b1';
 
 			// Mocking getBlockByNumber for getEip1559GasPricing
 			requestManagerSendSpy.mockResolvedValueOnce({ baseFeePerGas: '1000000000' });

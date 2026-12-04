@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Breaking:** Renamed `getEncodedEip712Data` to `getEncodedQRLTypedData`. Typed data must define `QRLTypedDataDomain` instead of `EIP712Domain`, changing its hashes.
+- **Breaking:** `getEncodedQRLTypedData` hashes with Keccak-512, as go-qrl's typed-data signer does. Type hashes, struct hashes, array hashes and the hashes of `string` and `bytes` values are 64 bytes and fill one ABI word (`bytes64`), and the final digest is 64 bytes. Digests and signatures made with the earlier Keccak-256 encoding do not match.
 - **Breaking:** ABI-decoded addresses are checksummed Q addresses. `decodeLog` returns the 32-byte keccak hash for hashed indexed parameters, extracted from the 64-byte QRVM topic.
 - **Breaking:** Bare `uint` and `int` mean `uint512` and `int512`, the full QRVM word, matching Hyperion 0.3.1. Function, event, and error signatures expand these aliases to 512 bits, so `f(uint)` has the selector of `f(uint512)`. Hyperion 0.2.0 read the bare names as 256 bits: write `uint256` or `int256` explicitly for contracts compiled by it.
 

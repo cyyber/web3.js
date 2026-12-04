@@ -38,7 +38,7 @@ describe('ESM - Black Box Unit Tests - web3.qrl.accounts.hashMessage', () => {
 
 	it('should hash provided message', () => {
 		expect(web3.qrl.accounts.hashMessage('Hello World')).toBe(
-			'0xa1de988600a42c4b4ab089b619297c17d53cffae5d5120d82d8a92d0bb3b78f2',
+			'0x9dccf9cea54bdca649b838e315f87a48c87f9544329ec3fa423c7c9aed17b5a2efbe61af49897ba7b52699e34d0c57d97926e6e54aedab2bc10caef75bec2dac',
 		);
 	});
 });

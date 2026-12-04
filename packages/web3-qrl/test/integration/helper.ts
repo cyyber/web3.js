@@ -68,7 +68,7 @@ export const sendFewTxes = async ({
 
 const regexAddress = /^Q[0-9a-fA-F]{128}$/i;
 const regexHex32 = /0[xX][0-9a-fA-F]{64}/i;
-// Block hashes and header trie roots are 64-byte Keccak-512 digests.
+// Block hashes, header trie roots and transaction hashes are 64-byte Keccak-512 digests.
 const regexHex64 = /^0[xX][0-9a-fA-F]{128}$/i;
 
 type ExpectOptions = {
@@ -79,7 +79,7 @@ export const validateTransaction = (
 	expectOptions: ExpectOptions = { type: 2 },
 ) => {
 	expect(tx.nonce).toBeDefined();
-	expect(tx.hash).toMatch(regexHex32);
+	expect(tx.hash).toMatch(regexHex64);
 	expect(Number(tx.type)).toBe(expectOptions.type);
 	expect(tx.blockHash).toMatch(regexHex64);
 	expect(Number(tx.blockNumber)).toBeGreaterThan(0);
@@ -114,7 +114,7 @@ export const validateBlock = (b: Block) => {
 	expect(Array.isArray(b.transactions)).toBe(true);
 };
 export const validateReceipt = (r: TransactionReceipt) => {
-	expect(r.transactionHash).toMatch(regexHex32);
+	expect(r.transactionHash).toMatch(regexHex64);
 	expect(r.transactionIndex).toBeDefined();
 	expect(r.blockHash).toMatch(regexHex64);
 	expect(r.blockNumber).toBeDefined();
@@ -126,7 +126,7 @@ export const validateReceipt = (r: TransactionReceipt) => {
 	expect(r.logs).toBeDefined();
 	expect(r.logsBloom).toBeDefined();
 	expect(r.status).toBeDefined();
-	expect(r.transactionHash).toMatch(regexHex32);
+	expect(r.transactionHash).toMatch(regexHex64);
 	expect(Number(r.gasUsed)).toBeGreaterThan(0);
 };
 

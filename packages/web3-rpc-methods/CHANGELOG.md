@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Breaking:** `getBlockByHash`, `getBlockTransactionCountByHash` and `getTransactionByBlockHashAndIndex` validate the block hash as `bytes64`: go-qrl's block hashes are 64-byte Keccak-512 digests. A 32-byte hash is rejected with a `Web3ValidatorError`.
+- **Breaking:** `getTransactionByHash` and `getTransactionReceipt` validate the transaction hash as `bytes64`: go-qrl's transaction hashes are 64-byte Keccak-512 digests. A 32-byte hash is rejected with a `Web3ValidatorError`.
 
 ### Removed
 

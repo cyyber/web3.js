@@ -139,4 +139,33 @@ describe('caller input that used to escape as a raw TypeError (L-26)', () => {
 			]);
 		});
 	});
+
+	// go-qrl's transaction hashes are 64-byte Keccak-512 digests (`common.Hash512`).
+	describe('transaction hash methods', () => {
+		const transactionHash = `0x${'cd'.repeat(64)}`;
+
+		it.each([
+			['a 32-byte hash', `0x${'cd'.repeat(32)}`],
+			['a 63-byte value', `0x${'cd'.repeat(63)}`],
+			['a 65-byte value', `0x${'cd'.repeat(65)}`],
+			['a non-hex value', 'zz'],
+		])('reject %s as a transaction hash with a Web3ValidatorError', async (_, value) => {
+			await expect(
+				qrlRpcMethods.getTransactionByHash(requestManager, value),
+			).rejects.toBeInstanceOf(Web3ValidatorError);
+			await expect(
+				qrlRpcMethods.getTransactionReceipt(requestManager, value),
+			).rejects.toBeInstanceOf(Web3ValidatorError);
+			expect(sendSpy).not.toHaveBeenCalled();
+		});
+
+		it('send a 64-byte transaction hash', async () => {
+			await qrlRpcMethods.getTransactionByHash(requestManager, transactionHash);
+			await qrlRpcMethods.getTransactionReceipt(requestManager, transactionHash);
+			expect(sendSpy.mock.calls.map(([request]) => request as unknown)).toEqual([
+				{ method: 'qrl_getTransactionByHash', params: [transactionHash] },
+				{ method: 'qrl_getTransactionReceipt', params: [transactionHash] },
+			]);
+		});
+	});
 });

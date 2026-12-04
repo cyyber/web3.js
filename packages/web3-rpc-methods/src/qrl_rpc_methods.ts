@@ -284,9 +284,9 @@ export async function getBlockByNumber(
 
 export async function getTransactionByHash(
 	requestManager: Web3RequestManager,
-	transactionHash: HexString32Bytes,
+	transactionHash: HexString64Bytes,
 ) {
-	validator.validate(['bytes32'], [transactionHash]);
+	validator.validate(['bytes64'], [transactionHash]);
 
 	return requestManager.send({
 		method: 'qrl_getTransactionByHash',
@@ -322,9 +322,9 @@ export async function getTransactionByBlockNumberAndIndex(
 
 export async function getTransactionReceipt(
 	requestManager: Web3RequestManager,
-	transactionHash: HexString32Bytes,
+	transactionHash: HexString64Bytes,
 ) {
-	validator.validate(['bytes32'], [transactionHash]);
+	validator.validate(['bytes64'], [transactionHash]);
 
 	return requestManager.send({
 		method: 'qrl_getTransactionReceipt',

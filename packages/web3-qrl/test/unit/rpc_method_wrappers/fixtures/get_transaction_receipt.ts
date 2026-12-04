@@ -18,7 +18,8 @@ import { TransactionReceipt, Bytes } from '@theqrl/web3-types';
 import { hexToBytes } from '@theqrl/web3-utils';
 
 export const mockRpcResponse: TransactionReceipt = {
-	transactionHash: '0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
+	transactionHash:
+		'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547e21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
 	transactionIndex: '0x41',
 	blockHash:
 		'0x1d59ff54b1eb26b013ce3cb5fc9dab3705b415a67127a003c3e61eb445bb8df21d59ff54b1eb26b013ce3cb5fc9dab3705b415a67127a003c3e61eb445bb8df2',

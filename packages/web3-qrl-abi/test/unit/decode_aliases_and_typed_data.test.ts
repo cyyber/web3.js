@@ -86,7 +86,7 @@ describe('decoded aliases, log names and typed data (pass-5 audit)', () => {
 		},
 	);
 	it.each([true, false])('accepts JSON booleans: %s', value => {
-		expect(getEncodedQRLTypedData(typed('bool', value), true)).toMatch(/^0x[0-9a-f]{64}$/);
+		expect(getEncodedQRLTypedData(typed('bool', value), true)).toMatch(/^0x[0-9a-f]{128}$/);
 	});
 	it('rejects empty and declared-but-empty domains', () => {
 		let input = { ...typed('uint8', 1), domain: {} };

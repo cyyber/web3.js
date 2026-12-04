@@ -16,7 +16,6 @@ along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
 import {
 	Address,
-	HexString32Bytes,
 	HexString64Bytes,
 	Uint,
 	HexStringBytes,
@@ -60,7 +59,7 @@ export interface BaseTransactionAPI {
 	readonly input: HexStringBytes;
 	readonly data?: HexStringBytes;
 	readonly chainId?: Uint;
-	readonly hash?: HexString32Bytes;
+	readonly hash?: HexString64Bytes;
 }
 
 export interface Transaction1559UnsignedAPI extends BaseTransactionAPI {
@@ -87,7 +86,7 @@ export type TransactionInfoAPI = TransactionSignedAPI & {
 	readonly blockHash?: HexString64Bytes;
 	readonly blockNumber?: Uint;
 	readonly from: Address;
-	readonly hash: HexString32Bytes;
+	readonly hash: HexString64Bytes;
 	readonly transactionIndex?: Uint;
 };
 
@@ -112,12 +111,12 @@ export type BlockAPI = BlockBase<
 >;
 
 // https://github.com/ethereum/execution-apis/blob/main/src/schemas/receipt.yaml#L2
-export type LogAPI = LogBase<Uint, HexString32Bytes>;
+export type LogAPI = LogBase<Uint, HexString64Bytes>;
 
 // https://github.com/ethereum/execution-apis/blob/main/src/schemas/receipt.yaml#L36
 export type TransactionReceiptAPI = TransactionReceiptBase<
 	Uint,
-	HexString32Bytes,
+	HexString64Bytes,
 	HexString256Bytes,
 	LogAPI
 >;
@@ -131,9 +130,9 @@ export type SyncingStatusAPI =
 export type FeeHistoryResultAPI = FeeHistoryBase<Uint>;
 
 // https://github.com/ethereum/execution-apis/blob/main/src/schemas/filter.yaml#L2
-// A block filter yields 64-byte block hashes, a pending transaction filter 32-byte
+// A block filter yields 64-byte block hashes, a pending transaction filter 64-byte
 // transaction hashes.
-export type FilterResultsAPI = HexString32Bytes[] | HexString64Bytes[] | LogAPI[];
+export type FilterResultsAPI = HexString64Bytes[] | LogAPI[];
 
 // The reply of `qrl_createAccessList` (go-qrl `internal/qrlapi` `accessListResult`): the
 // access list the call touched, the gas it used with that list, and the revert reason when
@@ -153,7 +152,7 @@ export type QRLExecutionAPI = {
 
 	// https://github.com/ethereum/execution-apis/blob/main/src/eth/transaction.yaml
 	qrl_getTransactionByHash: (
-		transactionHash: HexString32Bytes,
+		transactionHash: HexString64Bytes,
 	) => TransactionInfoAPI | undefined;
 	qrl_getTransactionByBlockHashAndIndex: (
 		blockHash: HexString64Bytes,
@@ -164,7 +163,7 @@ export type QRLExecutionAPI = {
 		transactionIndex: Uint,
 	) => TransactionInfoAPI | undefined;
 	qrl_getTransactionReceipt: (
-		transactionHash: HexString32Bytes,
+		transactionHash: HexString64Bytes,
 	) => TransactionReceiptAPI | undefined;
 
 	// https://github.com/ethereum/execution-apis/blob/main/src/eth/client.yaml
@@ -220,8 +219,8 @@ export type QRLExecutionAPI = {
 	// https://github.com/ethereum/execution-apis/blob/main/src/eth/submit.yaml
 	qrl_sendTransaction: (
 		transaction: TransactionWithSenderAPI | Partial<TransactionWithSenderAPI>,
-	) => HexString32Bytes;
-	qrl_sendRawTransaction: (transaction: HexStringBytes) => HexString32Bytes;
+	) => HexString64Bytes;
+	qrl_sendRawTransaction: (transaction: HexStringBytes) => HexString64Bytes;
 
 	// https://geth.ethereum.org/docs/rpc/pubsub
 	qrl_subscribe: (

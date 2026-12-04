@@ -15,7 +15,7 @@ You should have received a copy of the GNU Lesser General Public License
 along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
 import { Web3Context, Web3PromiEvent } from '@theqrl/web3-core';
-import { format, sha3Raw } from '@theqrl/web3-utils';
+import { format, keccak512 } from '@theqrl/web3-utils';
 import { DEFAULT_RETURN_FORMAT, TransactionReceipt, Web3QRLExecutionAPI } from '@theqrl/web3-types';
 import { qrlRpcMethods } from '@theqrl/web3-rpc-methods';
 import {
@@ -135,7 +135,7 @@ describe('watchTransactionForConfirmations', () => {
 				// (P4-L-13) and `qrl_sendRawTransaction` must answer the local hash (P4-L-9).
 				(qrlRpcMethods.getBlockNumber as jest.Mock).mockResolvedValue('0x1');
 				(qrlRpcMethods.sendRawTransaction as jest.Mock).mockImplementation(
-					(_requestManager: unknown, raw: string) => sha3Raw(raw),
+					(_requestManager: unknown, raw: string) => keccak512(raw),
 				);
 
 				const promiEvent = rpcMethodWrappers.sendSignedTransaction(
@@ -203,7 +203,7 @@ describe('watchTransactionForConfirmations', () => {
 				// (P4-L-13) and `qrl_sendRawTransaction` must answer the local hash (P4-L-9).
 				(qrlRpcMethods.getBlockNumber as jest.Mock).mockResolvedValue('0x1');
 				(qrlRpcMethods.sendRawTransaction as jest.Mock).mockImplementation(
-					(_requestManager: unknown, raw: string) => sha3Raw(raw),
+					(_requestManager: unknown, raw: string) => keccak512(raw),
 				);
 
 				const promiEvent = rpcMethodWrappers.sendSignedTransaction(

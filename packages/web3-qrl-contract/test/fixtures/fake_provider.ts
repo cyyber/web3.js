@@ -55,7 +55,7 @@ export const RECEIPT = {
 	status: '0x1',
 	// eslint-disable-next-line no-null/no-null
 	contractAddress: null,
-	transactionHash: `0x${'33'.repeat(32)}`,
+	transactionHash: `0x${'33'.repeat(64)}`,
 	blockNumber: '0x10',
 	blockHash: `0x${'55'.repeat(64)}`,
 	transactionIndex: '0x0',
@@ -93,7 +93,7 @@ const defaultHandler = (method: string): unknown => {
 			return RECEIPT;
 		case 'qrl_sendTransaction':
 		case 'qrl_sendRawTransaction':
-			return `0x${'33'.repeat(32)}`;
+			return `0x${'33'.repeat(64)}`;
 		case 'qrl_call':
 			return '0x';
 		default:

@@ -15,7 +15,7 @@ You should have received a copy of the GNU Lesser General Public License
 along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
 import { Web3Context } from '@theqrl/web3-core';
-import { format, sha3Raw } from '@theqrl/web3-utils';
+import { format, keccak512 } from '@theqrl/web3-utils';
 import {
 	DataFormat,
 	DEFAULT_RETURN_FORMAT,
@@ -79,7 +79,7 @@ describe('sendTransaction', () => {
 
 	beforeEach(() => {
 		// The send pipeline checks the node's replies: the block number read by the block-timeout
-		// watcher must be a quantity (P4-L-13) and `qrl_sendTransaction` must answer a 32-byte
+		// watcher must be a quantity (P4-L-13) and `qrl_sendTransaction` must answer a 64-byte
 		// hash (P4-L-9), so the automocked `undefined` replies need well-formed defaults.
 		(qrlRpcMethods.getBlockNumber as jest.Mock).mockResolvedValue('0x1');
 		(qrlRpcMethods.sendTransaction as jest.Mock).mockResolvedValue(expectedTransactionHash);
@@ -905,7 +905,8 @@ describe('sendTransaction', () => {
 		it.each([
 			["'abc'", 'abc'],
 			['a 20-byte value', `0x${'ab'.repeat(20)}`],
-			['a signed 32-byte value', `-0x${'ab'.repeat(31)}cd`],
+			['a 32-byte value', `0x${'ab'.repeat(32)}`],
+			['a signed 64-byte value', `-0x${'ab'.repeat(63)}cd`],
 			['null', NULL_REPLY],
 			['an object', {}],
 		])(
@@ -951,7 +952,7 @@ describe('sendTransaction', () => {
 
 			it('rejects a qrl_sendRawTransaction reply that is not the hash of the sent transaction and never waits for its receipt', async () => {
 				(qrlRpcMethods.sendRawTransaction as jest.Mock).mockResolvedValueOnce(
-					`0x${'ee'.repeat(32)}`,
+					`0x${'ee'.repeat(64)}`,
 				);
 
 				await expect(
@@ -964,7 +965,7 @@ describe('sendTransaction', () => {
 			it('accepts the local hash in any letter case, emits it and polls the receipt with it', async () => {
 				(qrlRpcMethods.sendRawTransaction as jest.Mock).mockImplementationOnce(
 					(_requestManager: unknown, raw: string) =>
-						`0x${sha3Raw(raw).slice(2).toUpperCase()}`,
+						`0x${keccak512(raw).slice(2).toUpperCase()}`,
 				);
 				(
 					WaitForTransactionReceipt.waitForTransactionReceipt as jest.Mock
@@ -980,7 +981,7 @@ describe('sendTransaction', () => {
 
 				const raw = (qrlRpcMethods.sendRawTransaction as jest.Mock).mock
 					.calls[0][1] as string;
-				const localHash = sha3Raw(raw);
+				const localHash = keccak512(raw);
 				expect(emittedHashes).toStrictEqual([localHash]);
 				expect(WaitForTransactionReceipt.waitForTransactionReceipt).toHaveBeenCalledWith(
 					web3QRL,

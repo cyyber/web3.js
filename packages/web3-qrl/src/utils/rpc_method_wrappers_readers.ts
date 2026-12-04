@@ -124,7 +124,7 @@ export async function getTransactionReceipt<ReturnFormat extends DataFormat>(
 	returnFormat: ReturnFormat,
 ) {
 	const transactionHashFormatted = format(
-		{ format: 'bytes32' },
+		{ format: 'bytes64' },
 		transactionHash,
 		DEFAULT_RETURN_FORMAT,
 	);
