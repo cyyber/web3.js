@@ -36,22 +36,22 @@ const eventTopic = event.signature;
 const address = `Q${'44'.repeat(64)}`;
 const contractOptions = { address, jsonInterface: [event] };
 
-// Indexed external functions hash the compact 68-byte address + selector.
-// The 32-byte digest is left-aligned in a 64-byte topic.
+// Indexed external functions hash the compact 68-byte address + selector with Keccak-512.
+// The 64-byte digest is the whole topic.
 const callbacks = [
 	{
 		value: `0x${'11'.repeat(64)}12345678`,
-		hash: '0x86a3e834e5d213b1eeb4fadff1536c63572a1f8be922564a87eda67a22774de7',
+		hash: '0xe741ed42935f92331b39c77ba93e26ff3ce99c1f55ec1c9d80ae0db836dfbc34bb2bf5f7cb1c03d4d6233b05e56480dab6185b7dc5ff34b1cc39bbe35b6c3beb',
 	},
 	{
 		value: `0x${'11'.repeat(64)}87654321`,
-		hash: '0x6c3beeafd0004c8401963cd821774dcb5e4a33fc27968982d78e56e4afb08fac',
+		hash: '0x19bb3599e9bbe422ae46abdf0f03261c7871a022690250b8faf1693218000aa9202d1a21de87fcd7d0be46aa03e22b65f13dbe42290a3607d3e84216ef581ab8',
 	},
 	{
 		value: `0x${'22'.repeat(64)}12345678`,
-		hash: '0x3492dd344173e0d9d1ee1e69ec070fa8b99fd5333a5cfb5b7f47695e94e38633',
+		hash: '0x5a3d51b2bdad93d7d7cc0727e49ca429ac6a690bdf85a1dee563bb1b666eab70eb91df274e9b2475566b18b9fe032b235ea634319985eef6d422b0e99fad05d4',
 	},
-].map(callback => ({ ...callback, topic: `${callback.hash}${'00'.repeat(32)}` }));
+].map(callback => ({ ...callback, topic: callback.hash }));
 
 const filters = [
 	{

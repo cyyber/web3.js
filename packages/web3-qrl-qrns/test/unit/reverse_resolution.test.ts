@@ -16,7 +16,7 @@ along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
 
 import { InvalidAddressError } from '@theqrl/web3-errors';
-import { sha3Raw, utf8ToHex } from '@theqrl/web3-utils';
+import { keccak512, utf8ToHex } from '@theqrl/web3-utils';
 import { QRNS } from '../../src/qrns';
 import { namehash } from '../../src/utils';
 import {
@@ -30,7 +30,7 @@ import {
 	calledSelector,
 } from '../fixtures/fake_provider';
 
-const sel = (signature: string) => sha3Raw(signature).slice(0, 10);
+const sel = (signature: string) => keccak512(signature).slice(0, 10);
 /** ABI encoding of a single `string` return value. */
 const stringReturn = (text: string) => bytesReturn(utf8ToHex(text).slice(2));
 const ZERO_ADDRESS = `Q${'0'.repeat(128)}`;

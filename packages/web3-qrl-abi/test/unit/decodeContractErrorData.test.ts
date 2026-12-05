@@ -75,7 +75,7 @@ describe('decodeContractErrorData', () => {
 			return err;
 		};
 
-		it.each(['0x', '0x08c3', '0x08c379a', '0x08c379ag'])(
+		it.each(['0x', '0x2b24', '0x2b24bd4', '0x2b24bd4g'])(
 			'leaves a bare or truncated revert (%s) undecoded instead of attributing it to the first ABI error',
 			data => {
 				const err = decode(data);
@@ -88,7 +88,7 @@ describe('decodeContractErrorData', () => {
 
 		it('leaves non-string data undecoded without logging', () => {
 			const consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => 'error');
-			for (const data of [{ a: 1 }, 123, ['0x08c379a0'], true]) {
+			for (const data of [{ a: 1 }, 123, ['0x2b24bd42'], true]) {
 				const err = decode(data);
 				expect(err.errorName).toBeUndefined();
 				expect(err.errorArgs).toBeUndefined();
@@ -98,12 +98,12 @@ describe('decodeContractErrorData', () => {
 
 		it('matches the full selector only', () => {
 			// A selector that merely shares a prefix with Error(string) is not Error(string).
-			const err = decode(`0x08c379a1${boom}`);
+			const err = decode(`0x2b24bd43${boom}`);
 			expect(err.errorName).toBeUndefined();
 		});
 
 		it('matches the selector case-insensitively', () => {
-			const err = decode(`0X08C379A0${boom.toUpperCase()}`);
+			const err = decode(`0X2B24BD42${boom.toUpperCase()}`);
 			expect(err.errorName).toBe('Error');
 			expect(err.errorSignature).toBe('Error(string)');
 			expect(err.errorArgs?.message).toBe('boom');
@@ -134,9 +134,21 @@ describe('decodeContractErrorData', () => {
 			expect(err.errorArgs?.x).toBe(BigInt(5));
 		});
 
-		it('decodes the builtin Error(string) and Panic(uint256) without an ABI', () => {
-			expect(decode(`0x08c379a0${boom}`, []).errorArgs?.message).toBe('boom');
-			expect(decode(`0x4e487b71${word(0x11)}`, []).errorArgs?.code).toBe(BigInt(0x11));
+		it('decodes the builtin Error(string) and Panic(uint512) without an ABI', () => {
+			expect(decode(`0x2b24bd42${boom}`, []).errorArgs?.message).toBe('boom');
+			expect(decode(`0x137f82bd${word(0x11)}`, []).errorArgs?.code).toBe(BigInt(0x11));
+		});
+
+		it.each([
+			['Error(string) of Hyperion 0.3.1 and earlier', `0x08c379a0${boom}`],
+			['Panic(uint512) of Hyperion 0.3.1', `0xdf75fb3b${word(0x11)}`],
+			['Panic(uint256) of Hyperion 0.2.0', `0x4e487b71${word(0x11)}`],
+		])('leaves the Keccak-256 selector of %s undecoded', (_title, data) => {
+			const err = decode(data, []);
+			expect(err.errorName).toBeUndefined();
+			expect(err.errorSignature).toBeUndefined();
+			expect(err.errorArgs).toBeUndefined();
+			expect(err.data).toBe(data);
 		});
 	});
 });

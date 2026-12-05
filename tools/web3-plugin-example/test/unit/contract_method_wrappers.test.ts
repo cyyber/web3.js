@@ -75,7 +75,7 @@ describe('ContractMethodWrappersPlugin', () => {
 				method: 'qrl_call',
 				params: [
 					expect.objectContaining({
-						input: `0x70a08231${sender.slice(1)}`,
+						input: `0xc8dde194${sender.slice(1)}`,
 						to: checksumContractAddress,
 					}),
 					'latest',
@@ -113,7 +113,7 @@ describe('ContractMethodWrappersPlugin', () => {
 				method: 'qrl_sendTransaction',
 				params: [
 					expect.objectContaining({
-						input: `0xa9059cbb${recipient.slice(1)}${'0'.repeat(126)}2a`,
+						input: `0xc230b8c8${recipient.slice(1)}${'0'.repeat(126)}2a`,
 						from: sender,
 						maxFeePerGas: expectedMaxFeePerGas,
 						maxPriorityFeePerGas: expectedMaxPriorityFeePerGas,

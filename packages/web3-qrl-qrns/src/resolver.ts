@@ -24,7 +24,7 @@ import {
 } from '@theqrl/web3-errors';
 import { Contract } from '@theqrl/web3-qrl-contract';
 import { Address, PayableCallOptions } from '@theqrl/web3-types';
-import { isNullish, sha3, toChecksumAddress } from '@theqrl/web3-utils';
+import { isNullish, keccak512, toChecksumAddress } from '@theqrl/web3-utils';
 import { isAddressString, isHexStrict } from '@theqrl/web3-validator';
 import { PublicResolverAbi } from './abi/qrns/PublicResolver.js';
 import { interfaceIds, methodsInInterface, QRL_ZERO_ADDRESS } from './config.js';
@@ -100,7 +100,9 @@ export class Resolver {
 		if (!isHexStrict(interfaceIdParam)) {
 			if (interfaceId === '') throw new Web3ContractError('Invalid interface Id');
 
-			interfaceIdParam = (sha3(interfaceId) ?? '').slice(0, 10);
+			// A function signature stands for its selector: the first 4 bytes of its
+			// Keccak-512 hash.
+			interfaceIdParam = keccak512(interfaceId).slice(0, 10);
 		}
 
 		return resolverContract.methods.supportsInterface(interfaceIdParam).call();
@@ -108,10 +110,10 @@ export class Resolver {
 
 	/**
 	 * Resolves the address record of a name. Coin type 60 (the default) is the QRL address:
-	 * the resolver must implement `addr(bytes32)` (interface `0x3b3b57de`) and a checksummed
+	 * the resolver must implement `addr(bytes32)` (interface `0x7714d97b`) and a checksummed
 	 * `Q` address is returned; an unset record (the zero address) is rejected with a
 	 * `Web3ContractError` instead of being returned as an address. Any other coin type
-	 * goes through `addr(bytes32,uint256)` (interface `0xf1cb7e06`) and returns the raw
+	 * goes through `addr(bytes32,uint256)` (interface `0x1295d416`) and returns the raw
 	 * address bytes as hex (L-63).
 	 */
 	public async getAddress(QRNSName: string, coinType = QRL_COIN_TYPE): Promise<string> {

@@ -123,9 +123,9 @@ describe('Web3BatchRequest typed entry errors', () => {
 			],
 			[
 				'a code 3 revert reply',
-				{ code: 3, message: 'execution reverted: nope', data: '0x08c379a0' },
+				{ code: 3, message: 'execution reverted: nope', data: '0x2b24bd42' },
 				ContractExecutionError,
-				{ innerError: expect.objectContaining({ data: '0x08c379a0' }) },
+				{ innerError: expect.objectContaining({ data: '0x2b24bd42' }) },
 			],
 			[
 				'an EIP-1193 user-rejected reply',

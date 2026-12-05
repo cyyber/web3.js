@@ -34,7 +34,7 @@ describe('decodeEventABI with unannotated public ABI fragments', () => {
 	it.each([false, true])('decodes a raw named fragment with registry=%s', withRegistry => {
 		const decoded = decodeEventABI(event, log, withRegistry ? [event] : []);
 		expect(decoded.returnValues.value).toBe('hello');
-		expect(decoded.signature).toBe(signature.slice(0, 66));
+		expect(decoded.signature).toBe(signature);
 		expect(event).not.toHaveProperty('signature');
 	});
 

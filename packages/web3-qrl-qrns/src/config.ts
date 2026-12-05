@@ -21,15 +21,22 @@ along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
  *
  * `addr` is `addr(bytes32)` (the QRL address of a name), `multicoinAddr` is
  * `addr(bytes32,uint256)` (the address bytes of a name for any coin type).
+ *
+ * Each resolver interface declares one function, so its id (`type(I).interfaceId` in
+ * Hyperion) is the selector of that function: the first 4 bytes of the Keccak-512 hash of
+ * `addr(bytes32)`, `addr(bytes32,uint256)`, `name(bytes32)`, `ABI(bytes32,uint256)`,
+ * `pubkey(bytes32)`, `text(bytes32,string)` and `contenthash(bytes32)`. A resolver compiled
+ * by a Hyperion version that derived selectors with Keccak-256 (0.3.1 and earlier) reports
+ * other ids and is not recognized.
  */
 export const interfaceIds: { [T: string]: string } = {
-	addr: '0x3b3b57de',
-	multicoinAddr: '0xf1cb7e06',
-	name: '0x691f3431',
-	abi: '0x2203ab56',
-	pubkey: '0xc8690233',
-	text: '0x59d1d43c',
-	contenthash: '0xbc1c58d1',
+	addr: '0x7714d97b',
+	multicoinAddr: '0x1295d416',
+	name: '0x0119ae68',
+	abi: '0x880797b4',
+	pubkey: '0xc5e91046',
+	text: '0xf457c9ba',
+	contenthash: '0x10cb9795',
 };
 
 /**

@@ -33,7 +33,6 @@ import {
 	Address,
 	Bytes,
 	ContractAbi,
-	HexString32Bytes,
 	HexString64Bytes,
 	Uint,
 	Filter,
@@ -58,8 +57,8 @@ export interface EventLog {
 	readonly data: HexString;
 	readonly raw?: { data: string; topics: unknown[] };
 	readonly returnValues: Record<string, unknown>;
-	/** The canonical 32-byte event signature hash. */
-	readonly signature?: HexString32Bytes;
+	/** The event signature hash: the 64-byte Keccak-512 hash that is the first topic of the log. */
+	readonly signature?: HexString64Bytes;
 }
 
 export interface ContractEventOptions {
@@ -240,10 +239,10 @@ export interface NonPayableMethodObject<Inputs = unknown[], Outputs = unknown[]>
 	 *               },
 	 *               raw: {
 	 *                   data: '0x7f9fade1c0d57a7af66ab4ead79fade1c0d57a7af66ab4ead7c2c2eb7b11a91385',
-	 *                   topics: ['0xfd43ade1c09fade1c0d57a7af66ab4ead7c2c2eb7b11a91ffdd57a7af66ab4ea0000000000000000000000000000000000000000000000000000000000000000', '0x7f9fade1c0d57a7af66ab4ead79fade1c0d57a7af66ab4ead7c2c2eb7b11a9130000000000000000000000000000000000000000000000000000000000000000']
+	 *                   topics: ['0xfd43ade1c09fade1c0d57a7af66ab4ead7c2c2eb7b11a91ffdd57a7af66ab4eac0d57a7af66ab4ead7c2c2eb7b11a91ffdd57a7af66ab4eafd43ade1c09fade1', '0x7f9fade1c0d57a7af66ab4ead79fade1c0d57a7af66ab4ead7c2c2eb7b11a9130000000000000000000000000000000000000000000000000000000000000000']
 	 *               },
 	 *               event: 'MyEvent',
-	 *               signature: '0xfd43ade1c09fade1c0d57a7af66ab4ead7c2c2eb7b11a91ffdd57a7af66ab4ea',
+	 *               signature: '0xfd43ade1c09fade1c0d57a7af66ab4ead7c2c2eb7b11a91ffdd57a7af66ab4eac0d57a7af66ab4ead7c2c2eb7b11a91ffdd57a7af66ab4eafd43ade1c09fade1',
 	 *               logIndex: 0,
 	 *               transactionIndex: 0,
 	 *               transactionHash: '0x7f9fade1c0d57a7af66ab4ead79fade1c0d57a7af66ab4ead7c2c2eb7b11a91385',
@@ -429,10 +428,10 @@ export interface PayableMethodObject<Inputs = unknown[], Outputs = unknown[]> {
 	 *               },
 	 *               raw: {
 	 *                   data: '0x7f9fade1c0d57a7af66ab4ead79fade1c0d57a7af66ab4ead7c2c2eb7b11a91385',
-	 *                   topics: ['0xfd43ade1c09fade1c0d57a7af66ab4ead7c2c2eb7b11a91ffdd57a7af66ab4ea0000000000000000000000000000000000000000000000000000000000000000', '0x7f9fade1c0d57a7af66ab4ead79fade1c0d57a7af66ab4ead7c2c2eb7b11a9130000000000000000000000000000000000000000000000000000000000000000']
+	 *                   topics: ['0xfd43ade1c09fade1c0d57a7af66ab4ead7c2c2eb7b11a91ffdd57a7af66ab4eac0d57a7af66ab4ead7c2c2eb7b11a91ffdd57a7af66ab4eafd43ade1c09fade1', '0x7f9fade1c0d57a7af66ab4ead79fade1c0d57a7af66ab4ead7c2c2eb7b11a9130000000000000000000000000000000000000000000000000000000000000000']
 	 *               },
 	 *               event: 'MyEvent',
-	 *               signature: '0xfd43ade1c09fade1c0d57a7af66ab4ead7c2c2eb7b11a91ffdd57a7af66ab4ea',
+	 *               signature: '0xfd43ade1c09fade1c0d57a7af66ab4ead7c2c2eb7b11a91ffdd57a7af66ab4eac0d57a7af66ab4ead7c2c2eb7b11a91ffdd57a7af66ab4eafd43ade1c09fade1',
 	 *               logIndex: 0,
 	 *               transactionIndex: 0,
 	 *               transactionHash: '0x7f9fade1c0d57a7af66ab4ead79fade1c0d57a7af66ab4ead7c2c2eb7b11a91385',

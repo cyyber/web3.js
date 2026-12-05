@@ -89,14 +89,14 @@ describe('SimpleOverloaded', () => {
 
 	it('should send multicall with one arg', async () => {
 		const transactionReceipt = await contractDeployed.methods
-			.multicall(['0x5b9fdc30', '0x5b9fdc30', '0x5b9fdc30'])
+			.multicall(['0x7e1aa977', '0x7e1aa977', '0x7e1aa977'])
 			.send({ from: mainAcc.address /* gas: '10000000' */ });
 		expect(transactionReceipt.status).toBe(BigInt(1));
 	});
 
 	it('should send multicall with two args', async () => {
 		const transactionReceipt = await contractDeployed.methods
-			.multicall(99999999999, ['0x5b9fdc30', '0x5b9fdc30', '0x5b9fdc30'])
+			.multicall(99999999999, ['0x7e1aa977', '0x7e1aa977', '0x7e1aa977'])
 			.send({ from: mainAcc.address /* gas: '10000000' */ });
 		expect(transactionReceipt.status).toBe(BigInt(1));
 	});

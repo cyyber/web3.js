@@ -16,7 +16,7 @@ along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
 
 import { AbiError } from '@theqrl/web3-errors';
-import { sha3Raw } from '@theqrl/web3-utils';
+import { keccak512 } from '@theqrl/web3-utils';
 import { AbiFunctionFragment } from '@theqrl/web3-types';
 import {
 	canonicalizeSignature,
@@ -27,7 +27,10 @@ import { encodeParameters } from './parameters_api.js';
 
 // todo Add link to JSON interface documentation
 /**
- * Encodes the function name to its ABI representation, which are the first 4 bytes of the sha3 of the function name including  types.
+ * Encodes the function name to its ABI representation: the selector, which is the first 4 bytes of
+ * the Keccak-512 hash of the canonical function signature (name and input types). Hyperion and
+ * go-qrl derive selectors the same way; a contract compiled by a Hyperion version that derived
+ * them with Keccak-256 (0.3.1 and earlier) does not answer to them.
  * @param functionName - The function name to encode or the `JSON interface` object of the function.
  * If the passed parameter is a string, it has to be in the form of `functionName(param1Type,param2Type,...)`. eg: myFunction(uint256,uint32[],bytes10,bytes)
  * @returns - The ABI signature of the function.
@@ -48,15 +51,15 @@ import { encodeParameters } from './parameters_api.js';
  *   ],
  * });
  * console.log(signature);
- * > 0x24ee0097
+ * > 0x777e56d3
  *
  * const signature = web3.qrl.abi.encodeFunctionSignature('myMethod(uint256,string)')
  * console.log(signature);
- * > 0x24ee0097
+ * > 0x777e56d3
  *
  * const signature = web3.qrl.abi.encodeFunctionSignature('safeTransferFrom(address,address,uint256,bytes)');
  * console.log(signature);
- * > 0xb88d4fde
+ * > 0xd6cff8b2
  * ```
  */
 export const encodeFunctionSignature = (functionName: string | AbiFunctionFragment): string => {
@@ -72,7 +75,7 @@ export const encodeFunctionSignature = (functionName: string | AbiFunctionFragme
 		name = jsonInterfaceMethodToString(functionName);
 	}
 
-	return sha3Raw(name).slice(0, 10);
+	return keccak512(name).slice(0, 10);
 };
 
 // todo Add link to JSON interface documentation
@@ -101,7 +104,7 @@ export const encodeFunctionSignature = (functionName: string | AbiFunctionFragme
  *   ["2345675643", "Hello!%"]
  * );
  * console.log(sig);
- * > 0x24ee00970000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008bd02b7b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000748656c6c6f2125000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+ * > 0x777e56d30000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008bd02b7b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000748656c6c6f2125000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
  *
  *
  *
@@ -127,7 +130,7 @@ export const encodeFunctionSignature = (functionName: string | AbiFunctionFragme
  * );
  *
  * console.log(sig);
- * > 0x70a08231d5812f6cf4a0f645aa620cd57319a0ed649dd8f5519a9dde7770ae5b0e49e547985f35eb972a2a07041561aa39c65a3991478f9b1e6749e05277dcf58a9a8b72
+ * > 0xc8dde194d5812f6cf4a0f645aa620cd57319a0ed649dd8f5519a9dde7770ae5b0e49e547985f35eb972a2a07041561aa39c65a3991478f9b1e6749e05277dcf58a9a8b72
  * ```
  */
 export const encodeFunctionCall = (

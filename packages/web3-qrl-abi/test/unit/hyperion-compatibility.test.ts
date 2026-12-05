@@ -22,7 +22,7 @@ import {
 	AbiFunctionFragment,
 	AbiParameter,
 } from '@theqrl/web3-types';
-import fixture from '../../../../fixtures/abi/hyperion-0.3.1.json';
+import fixture from '../../../../fixtures/abi/hyperion-0.4.0.json';
 import { decodeParameters, encodeParameters } from '../../src/api/parameters_api';
 import { encodeFunctionCall, encodeFunctionSignature } from '../../src/api/functions_api';
 import { decodeLog } from '../../src/api/logs_api';
@@ -86,7 +86,7 @@ describe('Hyperion compiler ABI compatibility', () => {
 	it.each(fixture.cases.filter(test => test.panic))(
 		'decodes $name without a builtin error entry in the ABI',
 		({ encoded, code }) => {
-			expect(encoded.slice(0, 10)).toBe('0xdf75fb3b');
+			expect(encoded.slice(0, 10)).toBe('0x137f82bd');
 			expect(encoded).toHaveLength(2 + (4 + 64) * 2);
 			const error = new Eip838ExecutionError({ code: 3, message: 'reverted', data: encoded });
 			decodeContractErrorData([], error);
@@ -96,14 +96,18 @@ describe('Hyperion compiler ABI compatibility', () => {
 		},
 	);
 
-	it('still decodes the Panic(uint256) of contracts compiled by Hyperion 0.2.0', () => {
-		// The revert payload of `assert(false)` in the Hyperion 0.2.0 fixture, executed in go-qrl.
-		const data = `0x4e487b71${'00'.repeat(63)}01`;
+	// The revert payloads of `assert(false)` in the Hyperion 0.3.1 and 0.2.0 fixtures, executed in
+	// go-qrl. Their selectors were derived with Keccak-256.
+	it.each([
+		['Panic(uint512) of Hyperion 0.3.1', `0xdf75fb3b${'00'.repeat(63)}01`],
+		['Panic(uint256) of Hyperion 0.2.0', `0x4e487b71${'00'.repeat(63)}01`],
+	])('does not decode the %s, whose selector is a Keccak-256 one', (_title, data) => {
 		const error = new Eip838ExecutionError({ code: 3, message: 'reverted', data });
 		decodeContractErrorData([], error);
-		expect(error.errorName).toBe('Panic');
-		expect(error.errorSignature).toBe('Panic(uint256)');
-		expect(error.errorArgs?.code).toBe(BigInt(1));
+		expect(error.errorName).toBeUndefined();
+		expect(error.errorSignature).toBeUndefined();
+		expect(error.errorArgs).toBeUndefined();
+		expect(error.data).toBe(data);
 	});
 
 	it.each(Object.entries(fixture.methodIdentifiers))(
@@ -181,7 +185,7 @@ describe('Hyperion compiler ABI compatibility', () => {
 		const error = new Eip838ExecutionError({
 			code: 3,
 			message: 'reverted',
-			data: `0x08c379a0${encodeParameters(['string'], ['reason']).slice(2)}`,
+			data: `0x2b24bd42${encodeParameters(['string'], ['reason']).slice(2)}`,
 		});
 		decodeContractErrorData([], error);
 		expect(error.errorSignature).toBe('Error(string)');
@@ -191,17 +195,17 @@ describe('Hyperion compiler ABI compatibility', () => {
 	it('gives an explicit error ABI precedence over the builtin fallback', () => {
 		const abi: AbiErrorFragment = {
 			type: 'error',
-			name: 'Panic',
-			inputs: [{ type: 'uint256', name: 'customCode' }],
+			name: 'Error',
+			inputs: [{ type: 'string', name: 'customMessage' }],
 		};
 		const error = new Eip838ExecutionError({
 			code: 3,
 			message: 'reverted',
-			data: `0x4e487b71${encodeParameters(['uint256'], [1]).slice(2)}`,
+			data: `0x2b24bd42${encodeParameters(['string'], ['reason']).slice(2)}`,
 		});
 		decodeContractErrorData([abi], error);
-		expect(error.errorArgs?.customCode).toBe(BigInt(1));
-		expect(error.errorArgs?.code).toBeUndefined();
+		expect(error.errorArgs?.customMessage).toBe('reason');
+		expect(error.errorArgs?.message).toBeUndefined();
 	});
 
 	it('gives an explicit Panic(uint512) error ABI precedence over the builtin fallback', () => {
@@ -213,7 +217,7 @@ describe('Hyperion compiler ABI compatibility', () => {
 		const error = new Eip838ExecutionError({
 			code: 3,
 			message: 'reverted',
-			data: `0xdf75fb3b${encodeParameters(['uint512'], [1]).slice(2)}`,
+			data: `0x137f82bd${encodeParameters(['uint512'], [1]).slice(2)}`,
 		});
 		decodeContractErrorData([abi], error);
 		expect(error.errorSignature).toBe('Panic(uint512)');

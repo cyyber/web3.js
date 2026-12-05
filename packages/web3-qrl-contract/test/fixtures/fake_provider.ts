@@ -16,7 +16,7 @@ along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
 
 import { Filter, SupportedProviders } from '@theqrl/web3-types';
-import { rightPad, sha3Raw, toChecksumAddress } from '@theqrl/web3-utils';
+import { keccak512, toChecksumAddress } from '@theqrl/web3-utils';
 import { Contract, NonPayableMethodObject } from '../../src';
 
 export const ADDR = toChecksumAddress(`Q${'ab'.repeat(64)}`);
@@ -29,8 +29,8 @@ export const word = (hex: string): string => hex.padStart(128, '0');
 export const uintWord = (value: number | bigint): string => word(BigInt(value).toString(16));
 export const addrWord = (address: string): string => word(address.slice(1).toLowerCase());
 export const boolWord = (value: boolean): string => uintWord(value ? 1 : 0);
-/** The 64-byte topic of an event signature: the keccak256 in the high half. */
-export const topicOf = (signature: string): string => rightPad(sha3Raw(signature), 128);
+/** The 64-byte topic of an event signature: its Keccak-512 hash. */
+export const topicOf = (signature: string): string => keccak512(signature);
 
 const BLOCK = {
 	number: '0x10',

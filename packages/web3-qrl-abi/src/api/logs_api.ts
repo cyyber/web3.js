@@ -153,7 +153,8 @@ export const decodeLog = <ReturnType extends DecodedParams>(
 				}")`,
 			);
 		}
-		return isIndexedHash(input.type) ? topic.slice(0, 66) : decodeParameter(input.type, topic);
+		// The topic of such an input is the Keccak-512 hash of its value: all 64 bytes of it.
+		return isIndexedHash(input.type) ? topic : decodeParameter(input.type, topic);
 	});
 
 	const returnValues: DecodedParams = { __length__: 0 };

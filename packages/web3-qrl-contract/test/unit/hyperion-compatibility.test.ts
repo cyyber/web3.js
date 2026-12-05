@@ -17,7 +17,7 @@ along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 
 import { expectTypeOf, typecheck } from '@humeris/espresso-shot';
 import { Bytes, MatchPrimitiveType } from '@theqrl/web3-types';
-import fixture from '../../../../fixtures/abi/hyperion-0.3.1.json';
+import fixture from '../../../../fixtures/abi/hyperion-0.4.0.json';
 import { Contract } from '../../src/contract';
 import { decodeMethodReturn } from '../../src/encoding';
 

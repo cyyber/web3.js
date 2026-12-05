@@ -16,11 +16,11 @@ along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
 
 import { arrayify } from '@ethersproject/bytes';
-import * as fixture from '../../../../fixtures/abi/hyperion-0.3.1.json';
+import * as fixture from '../../../../fixtures/abi/hyperion-0.4.0.json';
 import { defaultAbiCoder } from '../../src/abi-coder';
 import { ErrorFragment, EventFragment, FunctionFragment, ParamType } from '../../src/fragments';
 
-describe('Hyperion 0.3.1 compiler ABI fixtures', () => {
+describe('Hyperion compiler ABI fixtures', () => {
 	it.each(fixture.cases.filter(test => !test.packed && !test.panic))(
 		'$name matches compiler output and decodes back to the same values',
 		({ inputs, values, encoded }) => {

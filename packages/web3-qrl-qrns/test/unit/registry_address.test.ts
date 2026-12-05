@@ -20,7 +20,7 @@ import {
 	QRNSUnsupportedNetworkError,
 	Web3ContractError,
 } from '@theqrl/web3-errors';
-import { sha3Raw } from '@theqrl/web3-utils';
+import { keccak512 } from '@theqrl/web3-utils';
 import { isAddressString } from '@theqrl/web3-validator';
 import { registryAddresses } from '../../src/config';
 import { QRNS } from '../../src/qrns';
@@ -37,7 +37,7 @@ import {
 	uintWord,
 } from '../fixtures/fake_provider';
 
-const sel = (signature: string) => sha3Raw(signature).slice(0, 10);
+const sel = (signature: string) => keccak512(signature).slice(0, 10);
 
 const networkProvider = (netVersion: string) =>
 	new FakeProvider(method => {
@@ -161,7 +161,7 @@ describe('QRNS.getAddress through the resolver (L-63)', () => {
 			.callsTo('qrl_call')
 			.find(call => calledSelector(call) === sel('supportsInterface(bytes4)'));
 		expect((interfaceCheck?.params[0] as { input: string }).input.slice(10, 18)).toBe(
-			'3b3b57de',
+			'7714d97b',
 		);
 	});
 
@@ -183,7 +183,7 @@ describe('QRNS.getAddress through the resolver (L-63)', () => {
 		await expect(qrns.getAddress('alice.qrl')).rejects.toThrow(/zero address/);
 	});
 
-	it('returns the raw bytes for another coin type after checking 0xf1cb7e06 (L-63)', async () => {
+	it('returns the raw bytes for another coin type after checking 0x1295d416 (L-63)', async () => {
 		const provider = resolverProvider('ab'.repeat(20));
 		const qrns = new QRNS(CUSTOM_REGISTRY, provider.asProvider());
 
@@ -194,7 +194,7 @@ describe('QRNS.getAddress through the resolver (L-63)', () => {
 			.callsTo('qrl_call')
 			.find(call => calledSelector(call) === sel('supportsInterface(bytes4)'));
 		expect((interfaceCheck?.params[0] as { input: string }).input.slice(10, 18)).toBe(
-			'f1cb7e06',
+			'1295d416',
 		);
 		expect(provider.callsTo('qrl_call').map(calledSelector)).toContain(
 			sel('addr(bytes32,uint256)'),

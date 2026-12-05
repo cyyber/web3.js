@@ -22,7 +22,7 @@ import {
 	Web3ContractError,
 } from '@theqrl/web3-errors';
 import { Contract, NonPayableMethodObject } from '@theqrl/web3-qrl-contract';
-import { sha3, toChecksumAddress } from '@theqrl/web3-utils';
+import { keccak512, toChecksumAddress } from '@theqrl/web3-utils';
 import { isAddressString } from '@theqrl/web3-validator';
 import { PublicResolverAbi } from '../../src/abi/qrns/PublicResolver';
 import { interfaceIds, methodsInInterface } from '../../src/config';
@@ -172,7 +172,7 @@ describe('resolver', () => {
 			expect(supportsInterfaceMock).toHaveBeenCalledWith(
 				interfaceIds[methodsInInterface.addr],
 			);
-			expect(supportsInterfaceMock).toHaveBeenCalledWith('0x3b3b57de');
+			expect(supportsInterfaceMock).toHaveBeenCalledWith('0x7714d97b');
 			expect(addrMock).toHaveBeenCalledWith(namehash(QRNS_NAME));
 			expect(address).toBe(recordAddress);
 			expect(isAddressString(address)).toBe(true);
@@ -196,8 +196,8 @@ describe('resolver', () => {
 			});
 
 			const bytes = await resolver.getAddress(QRNS_NAME, 0);
-			expect(supportsInterfaceMock).toHaveBeenCalledWith('0xf1cb7e06');
-			expect(supportsInterfaceMock).not.toHaveBeenCalledWith('0x3b3b57de');
+			expect(supportsInterfaceMock).toHaveBeenCalledWith('0x1295d416');
+			expect(supportsInterfaceMock).not.toHaveBeenCalledWith('0x7714d97b');
 			expect(addrMock).toHaveBeenCalledWith(namehash(QRNS_NAME), 0);
 			expect(bytes).toBe('0x00112233');
 		});
@@ -234,7 +234,7 @@ describe('resolver', () => {
 			});
 
 			await resolver.getAddress(QRNS_NAME, '2' as unknown as number);
-			expect(supportsInterfaceMock).toHaveBeenCalledWith('0xf1cb7e06');
+			expect(supportsInterfaceMock).toHaveBeenCalledWith('0x1295d416');
 		});
 	});
 
@@ -403,6 +403,32 @@ describe('resolver', () => {
 		);
 	});
 
+	describe('interface ids', () => {
+		// The selectors `hypc --hashes` prints for the one function of each resolver interface of
+		// fixtures/contracts/PublicResolver.hyp, with a compiler that derives selectors with
+		// Keccak-512. `type(I).interfaceId` of such an interface is that selector.
+		const expectedIds: [string, string, string][] = [
+			['addr', 'addr(bytes32)', '0x7714d97b'],
+			['multicoinAddr', 'addr(bytes32,uint256)', '0x1295d416'],
+			['name', 'name(bytes32)', '0x0119ae68'],
+			['abi', 'ABI(bytes32,uint256)', '0x880797b4'],
+			['pubkey', 'pubkey(bytes32)', '0xc5e91046'],
+			['text', 'text(bytes32,string)', '0xf457c9ba'],
+			['contenthash', 'contenthash(bytes32)', '0x10cb9795'],
+		];
+
+		it.each(expectedIds)('%s is the Keccak-512 selector of %s', (key, signature, id) => {
+			expect(interfaceIds[key]).toBe(id);
+			expect(keccak512(signature).slice(0, 10)).toBe(id);
+		});
+
+		it('has no other interface id', () => {
+			expect(Object.keys(interfaceIds).sort()).toEqual(
+				expectedIds.map(([key]) => key).sort(),
+			);
+		});
+	});
+
 	describe('supportsInterface', () => {
 		it('check supportsInterface for non strict hex id', async () => {
 			const interfaceId = 'setAddr';
@@ -424,7 +450,9 @@ describe('resolver', () => {
 			await expect(resolver.supportsInterface(QRNS_NAME, interfaceId)).resolves.not.toThrow();
 
 			// expect(setContenthashMock).toHaveBeenCalledWith(namehash(QRNS_NAME), hash);
-			expect(supportsInterfaceMock).toHaveBeenCalledWith(sha3(interfaceId)?.substring(0, 10));
+			expect(supportsInterfaceMock).toHaveBeenCalledWith(
+				keccak512(interfaceId).substring(0, 10),
+			);
 			expect(call).toHaveBeenCalled();
 		});
 
@@ -466,7 +494,7 @@ describe('resolver', () => {
 
 				// expect(setContenthashMock).toHaveBeenCalledWith(namehash(QRNS_NAME), hash);
 				expect(supportsInterfaceMock).toHaveBeenCalledWith(
-					sha3(interfaceId)?.substring(0, 10),
+					keccak512(interfaceId).substring(0, 10),
 				);
 				expect(call).toHaveBeenCalled();
 			},

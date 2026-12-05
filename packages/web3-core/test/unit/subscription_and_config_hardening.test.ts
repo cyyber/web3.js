@@ -482,7 +482,7 @@ describe('subscription manager and configuration hardening (pass-4 audit)', () =
 					request: async () => ({
 						jsonrpc: '2.0',
 						id: 'not-the-request-id',
-						error: { message: 'execution reverted', data: '0x08c379a0deadbeef' },
+						error: { message: 'execution reverted', data: '0x2b24bd42deadbeef' },
 					}),
 				}),
 			],
@@ -494,7 +494,7 @@ describe('subscription manager and configuration hardening (pass-4 audit)', () =
 						Promise.resolve({
 							jsonrpc: '2.0',
 							id: 'not-the-request-id',
-							error: { message: 'execution reverted', data: '0x08c379a0deadbeef' },
+							error: { message: 'execution reverted', data: '0x2b24bd42deadbeef' },
 						}),
 				}),
 			],
@@ -506,7 +506,7 @@ describe('subscription manager and configuration hardening (pass-4 audit)', () =
 						Promise.resolve({
 							jsonrpc: '2.0',
 							id: 'not-the-request-id',
-							error: { message: 'execution reverted', data: '0x08c379a0deadbeef' },
+							error: { message: 'execution reverted', data: '0x2b24bd42deadbeef' },
 						}),
 				}),
 			],
@@ -551,7 +551,7 @@ describe('subscription manager and configuration hardening (pass-4 audit)', () =
 				request: async () => ({
 					jsonrpc: '2.0',
 					id: null,
-					error: { code: 3, message: 'execution reverted', data: '0x08c379a0deadbeef' },
+					error: { code: 3, message: 'execution reverted', data: '0x2b24bd42deadbeef' },
 				}),
 			};
 			const requestManager = new Web3RequestManager(provider as unknown as SupportedProviders);
@@ -568,7 +568,7 @@ describe('subscription manager and configuration hardening (pass-4 audit)', () =
 				request: async (payload: { id: unknown }) => ({
 					jsonrpc: '2.0',
 					id: payload.id,
-					error: { code: 3, message: 'execution reverted', data: '0x08c379a0deadbeef' },
+					error: { code: 3, message: 'execution reverted', data: '0x2b24bd42deadbeef' },
 				}),
 			};
 			const requestManager = new Web3RequestManager(

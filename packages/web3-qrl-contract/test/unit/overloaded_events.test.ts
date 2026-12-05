@@ -145,13 +145,18 @@ describe('overloaded events (P4-L-26)', () => {
 		expect(bySignature).toHaveLength(1);
 		expect(bySignature[0].returnValues.data).toBe('0xabcd');
 
-		const hash = transfer4.slice(0, 66) as `0x${string}`;
-		const byHash = await contract.getPastEvents(hash, { fromBlock: 0 });
+		const byHash = await contract.getPastEvents(transfer4 as `0x${string}`, { fromBlock: 0 });
 		expect(byHash).toHaveLength(1);
 
-		const topic = transfer4.toUpperCase().replace('0X', '0x') as `0x${string}`;
-		const byTopic = await contract.getPastEvents(topic, { fromBlock: 0 });
-		expect(byTopic).toHaveLength(1);
+		const upperCase = transfer4.toUpperCase().replace('0X', '0x') as `0x${string}`;
+		const byUpperCase = await contract.getPastEvents(upperCase, { fromBlock: 0 });
+		expect(byUpperCase).toHaveLength(1);
+
+		// The hash is the whole 64-byte topic: its first 32 bytes do not name the event.
+		const half = transfer4.slice(0, 66) as `0x${string}`;
+		await expect(contract.getPastEvents(half, { fromBlock: 0 })).rejects.toThrow(
+			`Event ${half} not found.`,
+		);
 
 		await expect(contract.getPastEvents('Transfer(address)', { fromBlock: 0 })).rejects.toThrow(
 			Web3ContractError,
