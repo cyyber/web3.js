@@ -24,7 +24,7 @@ overrides:
   http-proxy-middleware@>=4.0.0 <4.2.2: 4.2.2
   linkify-it@<5.0.1: 5.0.2
   tmp@<0.2.6: 0.2.7
-  websocket-driver@<0.8.2: 0.8.2
+  websocket-driver@<0.8.3: 0.8.3
   '@babel/plugin-transform-modules-systemjs@<7.29.4': 7.29.4
   qs@>=6.11.1 <6.15.2: 6.15.3
   cookie@<0.7.0: 0.7.2
@@ -9615,8 +9615,8 @@ packages:
       webpack:
         optional: true
 
-  websocket-driver@0.8.2:
-    resolution: {integrity: sha512-ibgpDbtuNYeh1AAm5iJvtGDMKMFGytmQ5wT7Ti6idUI/qbuITYxkyrHVEYNpl58VBbjvlGz3eNFKStiuZGuLNg==}
+  websocket-driver@0.8.3:
+    resolution: {integrity: sha512-p8+UX0d2H+gKfbaHOhr201sNQ/+vmkCULSGqRJp5pOxzOG8KKGnbuzqDuhoPqnKNC/vgM1c0COdMKSTjasDNpA==}
     engines: {node: '>=0.10.0'}
 
   websocket-extensions@0.3.0:
@@ -15494,7 +15494,7 @@ snapshots:
 
   faye-websocket@0.11.4:
     dependencies:
-      websocket-driver: 0.8.2
+      websocket-driver: 0.8.3
 
   fb-watchman@2.0.2:
     dependencies:
@@ -19418,7 +19418,7 @@ snapshots:
     dependencies:
       faye-websocket: 0.11.4
       uuid: 11.1.1
-      websocket-driver: 0.8.2
+      websocket-driver: 0.8.3
 
   sort-css-media-queries@2.2.0: {}
 
@@ -20409,7 +20409,7 @@ snapshots:
     optionalDependencies:
       webpack: 5.112.2(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.18))(html-minifier-terser@7.2.0)(postcss@8.5.18)(webpack-cli@7.3.1)
 
-  websocket-driver@0.8.2:
+  websocket-driver@0.8.3:
     dependencies:
       http-parser-js: 0.5.10
       safe-buffer: 5.2.1
