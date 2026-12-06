@@ -52,7 +52,14 @@ import {
 import { Web3Context, Web3PromiEvent } from '@theqrl/web3-core';
 import { format, hexToBytes, bytesToUint8Array, keccak512 } from '@theqrl/web3-utils';
 import { assertSerializedTransactionSize, TransactionFactory } from '@theqrl/web3-qrl-accounts';
-import { isBlockTag, isHexStrict, isNullish, isObject, isString } from '@theqrl/web3-validator';
+import {
+	isBlockTag,
+	isHexStrict,
+	isNullish,
+	isObject,
+	isString,
+	validator,
+} from '@theqrl/web3-validator';
 import { ContractExecutionError, SignatureError } from '@theqrl/web3-errors';
 import { qrlRpcMethods } from '@theqrl/web3-rpc-methods';
 
@@ -288,12 +295,16 @@ export async function getBlockTransactionCount<ReturnFormat extends DataFormat>(
 /**
  * View additional documentations here: {@link Web3QRL.getTransaction}
  * @param web3Context ({@link Web3Context}) Web3 configuration object that contains things such as the provider, request manager, wallet, etc.
+ * @throws Web3ValidatorError when `transactionHash` is not 64 bytes, before any request.
  */
 export async function getTransaction<ReturnFormat extends DataFormat>(
 	web3Context: Web3Context<QRLExecutionAPI>,
 	transactionHash: Bytes,
 	returnFormat: ReturnFormat,
 ) {
+	// Only a 64-byte value is a transaction hash. `format` left-pads a shorter one to 64 bytes,
+	// which would ask the node for a different transaction, so the input is checked first.
+	validator.validate(['bytes64'], [transactionHash]);
 	const transactionHashFormatted = format(
 		{ format: 'bytes64' },
 		transactionHash,

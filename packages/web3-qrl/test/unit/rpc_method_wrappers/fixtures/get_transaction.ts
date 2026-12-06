@@ -50,23 +50,15 @@ export const mockRpcResponse: TransactionInfo = {
  *     - transactionHash
  */
 type TestData = [string, [Bytes]];
+// A transaction hash is 64 bytes; shorter input is refused (see `block_hash_widths.test.ts`).
+const transactionHash =
+	'0xd5677cf67b5aa051bb40496e68ad359eb97cfbf8d5677cf67b5aa051bb40496e68ad359eb97cfbf8d5677cf67b5aa051bb40496e68ad359eb97cfbf8d5677cf6';
 export const testData: TestData[] = [
 	// transactionHash = Bytes
+	['transactionHash = a 64-byte hex string', [transactionHash]],
 	[
-		'transactionHash = "0xd5677cf67b5aa051bb40496e68ad359eb97cfbf8"',
-		['0xd5677cf67b5aa051bb40496e68ad359eb97cfbf8'],
+		'transactionHash = an upper-case 64-byte hex string',
+		[`0x${transactionHash.slice(2).toUpperCase()}`],
 	],
-	[
-		'transactionHash = hexToBytes("0xd5677cf67b5aa051bb40496e68ad359eb97cfbf8")',
-		[hexToBytes('0xd5677cf67b5aa051bb40496e68ad359eb97cfbf8')],
-	],
-	[
-		'transactionHash = hexToBytes("d5677cf67b5aa051bb40496e68ad359eb97cfbf8")',
-		[
-			new Uint8Array([
-				213, 103, 124, 246, 123, 90, 160, 81, 187, 64, 73, 110, 104, 173, 53, 158, 185, 124,
-				251, 248,
-			]),
-		],
-	],
+	['transactionHash = a 64-byte Uint8Array', [hexToBytes(transactionHash)]],
 ];

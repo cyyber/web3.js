@@ -281,6 +281,46 @@ describe('64-byte block hashes', () => {
 		});
 	});
 
+	describe('getTransaction and getTransactionReceipt', () => {
+		const hash = goQrlReceipt.transactionHash;
+		// `format` left-pads a short value to 64 bytes, so the request would name another
+		// transaction and the reply check would compare against the padded value.
+		const refused: [string, string | Uint8Array][] = [
+			['a 32-byte hex string', HASH_32],
+			['a 32-byte Uint8Array', hexToBytes(HASH_32)],
+			['a 20-byte hex string', `0x${'ab'.repeat(20)}`],
+			['an odd-length hex string', `0x${'a'.repeat(127)}`],
+			['an empty hex string', '0x'],
+			['a 65-byte hex string', `0x${'ab'.repeat(65)}`],
+		];
+
+		it.each(refused)('refuse %s before any request', async (_, value) => {
+			// eslint-disable-next-line no-null/no-null -- the node knows no such transaction
+			const { request, context } = node(null);
+			await expect(rpc.getTransaction(context, value, fmt)).rejects.toBeInstanceOf(
+				Web3ValidatorError,
+			);
+			await expect(rpc.getTransactionReceipt(context, value, fmt)).rejects.toBeInstanceOf(
+				Web3ValidatorError,
+			);
+			expect(request).not.toHaveBeenCalled();
+		});
+
+		it.each([
+			['a hex string', hash],
+			['a Uint8Array', hexToBytes(hash)],
+		])('send a 64-byte hash given as %s unchanged', async (_, value) => {
+			// eslint-disable-next-line no-null/no-null -- the node knows no such transaction
+			const { request, context } = node(null);
+			await expect(rpc.getTransaction(context, value, fmt)).resolves.toBeNull();
+			await expect(rpc.getTransactionReceipt(context, value, fmt)).resolves.toBeNull();
+			expect(requestOf(request)).toEqual([
+				{ method: 'qrl_getTransactionByHash', params: [hash] },
+				{ method: 'qrl_getTransactionReceipt', params: [hash] },
+			]);
+		});
+	});
+
 	describe('newHeads', () => {
 		const subscribe = () => {
 			const manager = new Web3SubscriptionManager({ on: jest.fn() } as never, {});
