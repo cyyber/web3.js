@@ -44,6 +44,18 @@ describe('[Common]: Parameter access for param(), paramByHardfork()', () => {
 
 		// The modexp precompile is priced by EIP-7883, which does not divide by Gquaddivisor.
 		expect(c.param('gasPrices', 'modexpGquaddivisor')).toEqual(BigInt(1));
+
+		// KECCAK512 (0x21) costs twice what KECCAK256 (0x20) does, per operation and per
+		// 64-byte word of data.
+		expect(c.param('gasPrices', 'sha3')).toEqual(BigInt(30));
+		expect(c.param('gasPrices', 'sha3Word')).toEqual(BigInt(6));
+		expect(c.param('gasPrices', 'keccak512')).toEqual(BigInt(60));
+		expect(c.param('gasPrices', 'keccak512Word')).toEqual(BigInt(12));
+
+		// CLZ (0x1e), and MCOPY (0x5e), which also pays the copy fee per 64-byte word.
+		expect(c.param('gasPrices', 'clz')).toEqual(BigInt(5));
+		expect(c.param('gasPrices', 'mcopy')).toEqual(BigInt(3));
+		expect(c.param('gasPrices', 'copy')).toEqual(BigInt(3));
 	});
 
 	it('Error cases for param(), paramByHardfork()', () => {

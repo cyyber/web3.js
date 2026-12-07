@@ -54,6 +54,14 @@ export default {
 			v: 6,
 			d: "Once per word of the SHA3 operation's data",
 		},
+		keccak512: {
+			v: 60,
+			d: 'Base fee of the KECCAK512 opcode',
+		},
+		keccak512Word: {
+			v: 12,
+			d: "Once per 64-byte word of the KECCAK512 operation's data",
+		},
 		sload: {
 			v: 0,
 			d: 'Base fee of the SLOAD opcode',
@@ -438,6 +446,10 @@ export default {
 			v: 3,
 			d: 'Base fee of the SAR opcode',
 		},
+		clz: {
+			v: 5,
+			d: 'Base fee of the CLZ opcode',
+		},
 		extcodehash: {
 			v: 0,
 			d: 'Base fee of the EXTCODEHASH opcode',
@@ -525,6 +537,10 @@ export default {
 		tload: {
 			v: 100,
 			d: 'Base fee of the TLOAD opcode',
+		},
+		mcopy: {
+			v: 3,
+			d: 'Base fee of the MCOPY opcode; the copy fee is added per 64-byte word',
 		},
 	},
 	vm: {
