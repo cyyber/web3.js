@@ -63,7 +63,7 @@ export function watchTransactionForConfirmations<
 		throw new TransactionMissingReceiptOrBlockHashError({
 			receipt: transactionReceipt,
 			blockHash: format({ format: 'bytes64' }, transactionReceipt?.blockHash, returnFormat),
-			transactionHash: format({ format: 'bytes32' }, transactionHash, returnFormat),
+			transactionHash: format({ format: 'bytes64' }, transactionHash, returnFormat),
 		});
 
 	if (isNullish(transactionReceipt.blockNumber))

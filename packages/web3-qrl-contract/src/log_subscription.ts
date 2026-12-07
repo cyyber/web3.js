@@ -25,8 +25,7 @@ import {
 } from '@theqrl/web3-types';
 import { Web3RequestManager, Web3Subscription, Web3SubscriptionManager } from '@theqrl/web3-core';
 import { SubscriptionError } from '@theqrl/web3-errors';
-import { rightPad } from '@theqrl/web3-utils';
-import { ALL_EVENTS, TOPIC_HEX_LENGTH } from './constants.js';
+import { ALL_EVENTS } from './constants.js';
 import { assertRpcResult, logSchema } from '@theqrl/web3-qrl';
 import {
 	decodeEventABI,
@@ -90,10 +89,10 @@ import { isLogOf } from './utils.js';
  *   },
  *   raw: {
  *       data: '0x7f9fade1c0d57a7af66ab4ead79fade1c0d57a7af66ab4ead7c2c2eb7b11a91385',
- *       topics: ['0xfd43ade1c09fade1c0d57a7af66ab4ead7c2c2eb7b11a91ffdd57a7af66ab4ea0000000000000000000000000000000000000000000000000000000000000000', '0x7f9fade1c0d57a7af66ab4ead79fade1c0d57a7af66ab4ead7c2c2eb7b11a9130000000000000000000000000000000000000000000000000000000000000000']
+ *       topics: ['0xfd43ade1c09fade1c0d57a7af66ab4ead7c2c2eb7b11a91ffdd57a7af66ab4eac0d57a7af66ab4ead7c2c2eb7b11a91ffdd57a7af66ab4eafd43ade1c09fade1', '0x7f9fade1c0d57a7af66ab4ead79fade1c0d57a7af66ab4ead7c2c2eb7b11a9130000000000000000000000000000000000000000000000000000000000000000']
  *   },
  *   event: 'MyEvent',
- *   signature: '0xfd43ade1c09fade1c0d57a7af66ab4ead7c2c2eb7b11a91ffdd57a7af66ab4ea',
+ *   signature: '0xfd43ade1c09fade1c0d57a7af66ab4ead7c2c2eb7b11a91ffdd57a7af66ab4eac0d57a7af66ab4ead7c2c2eb7b11a91ffdd57a7af66ab4eafd43ade1c09fade1',
  *   logIndex: 0,
  *   transactionIndex: 0,
  *   transactionHash: '0x7f9fade1c0d57a7af66ab4ead79fade1c0d57a7af66ab4ead7c2c2eb7b11a91385',
@@ -242,7 +241,7 @@ export class LogsSubscription extends Web3Subscription<
 		if (abi.name === ALL_EVENTS || abi.anonymous || !abi.signature) {
 			return undefined;
 		}
-		const signatureTopic = rightPad(abi.signature, TOPIC_HEX_LENGTH).toLowerCase();
+		const signatureTopic = abi.signature.toLowerCase();
 		if (
 			hasExplicitTopics(topics) &&
 			!(typeof topics?.[0] === 'string' && topics[0].toLowerCase() === signatureTopic)

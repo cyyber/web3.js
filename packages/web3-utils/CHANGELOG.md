@@ -53,6 +53,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `keccak512` (`keccak512Wrapper`): Keccak-512 with the input rules of `keccak256`. go-qrl hashes transactions and the digests it signs with it.
 - Packed `function` values use the compact 68-byte address-plus-selector representation. Function array elements occupy two 64-byte words, matching Hyperion.
 
 ### Fixed

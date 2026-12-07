@@ -164,7 +164,7 @@ describe('HttpProvider - error mapping and request hygiene', () => {
 		});
 
 		it('keeps the revert data of a JSON-RPC error body decodable', async () => {
-			const revertData = `0x08c379a0${'00'.repeat(64)}`;
+			const revertData = `0x2b24bd42${'00'.repeat(64)}`;
 			mockFetch.mockResolvedValueOnce(
 				fakeResponse({
 					status: 500,

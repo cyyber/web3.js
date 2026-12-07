@@ -39,7 +39,7 @@ import {
 } from '@theqrl/web3-types';
 import { Web3Context } from '@theqrl/web3-core';
 import { format } from '@theqrl/web3-utils';
-import { isBlockTag, isNullish, isObject } from '@theqrl/web3-validator';
+import { isBlockTag, isNullish, isObject, validator } from '@theqrl/web3-validator';
 import { qrlRpcMethods } from '@theqrl/web3-rpc-methods';
 
 import { blockSchema, transactionReceiptSchema } from '../schemas.js';
@@ -117,14 +117,19 @@ export async function getBlock<ReturnFormat extends DataFormat>(
 /**
  * View additional documentations here: {@link Web3QRL.getTransactionReceipt}
  * @param web3Context ({@link Web3Context}) Web3 configuration object that contains things such as the provider, request manager, wallet, etc.
+ * @throws Web3ValidatorError when `transactionHash` is not 64 bytes, before any request.
  */
 export async function getTransactionReceipt<ReturnFormat extends DataFormat>(
 	web3Context: Web3Context<QRLExecutionAPI>,
 	transactionHash: Bytes,
 	returnFormat: ReturnFormat,
 ) {
+	// Only a 64-byte value is a transaction hash. `format` left-pads a shorter one to 64 bytes,
+	// which would ask the node for the receipt of a different transaction, so the input is
+	// checked first.
+	validator.validate(['bytes64'], [transactionHash]);
 	const transactionHashFormatted = format(
-		{ format: 'bytes32' },
+		{ format: 'bytes64' },
 		transactionHash,
 		DEFAULT_RETURN_FORMAT,
 	);

@@ -237,7 +237,7 @@ they execute on developer and CI machines, so they are remediated the same way.
 | `http-proxy-middleware@>=4.0.0 <4.2.2` | `4.2.2` | CVE-2026-140102 remote gateway crash through an `Upgrade` request (high), 4.x line; devDependency of the WebSocket integration proxy. |
 | `linkify-it@<5.0.1` | `5.0.2` | Patch floor. |
 | `tmp@<0.2.6` | `0.2.7` | Patch floor. |
-| `websocket-driver@<0.8.2` | `0.8.2` | CVE-2026-140000 to CVE-2026-140005 message corruption, handshake and pong-frame crashes and memory exhaustion (critical/high); dev server via `sockjs` and `faye-websocket`. Quarantine-excluded for the security update. |
+| `websocket-driver@<0.8.3` | `0.8.3` | CVE-2026-144302 / CVE-2026-144303 memory exhaustion after a server Close frame and a crash on message data sent with the request headers (high), plus CVE-2026-140000 to CVE-2026-140005 message corruption, handshake and pong-frame crashes and memory exhaustion (critical/high); dev server via `sockjs` and `faye-websocket`. Quarantine-excluded for the security update. |
 | `@babel/plugin-transform-modules-systemjs@<7.29.4` | `7.29.4` | Patch floor; also quarantine-excluded so the fix can land inside the seven-day window. |
 | `@babel/core@<7.29.6` | `7.29.7` | Patch floor. |
 | `qs@>=6.11.1 <6.15.2` | `6.15.3` | Patch floor. |

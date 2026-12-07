@@ -25,7 +25,7 @@ import {
 	isAddressString,
 	ValidInputTypes,
 } from '@theqrl/web3-validator';
-import { isHash32 } from './hex_guards.js';
+import { isHash64 } from './hex_guards.js';
 
 /** Longest excerpt of a malformed reply that is quoted in the error message. */
 const MAX_REPLY_EXCERPT_LENGTH = 128;
@@ -92,9 +92,9 @@ export const expectBytesReply = (method: string, reply: unknown, path = 'result'
 };
 
 /**
- * Returns the transaction hash a send method continues with. The node's reply must be a 32-byte
- * hash and, when the hash is known locally (it is `keccak256` of the raw transaction), equal to
- * it ignoring letter case: go-qrl always answers `keccak256(canonical encoding)`, so any other
+ * Returns the transaction hash a send method continues with. The node's reply must be a 64-byte
+ * hash and, when the hash is known locally (it is `keccak512` of the raw transaction), equal to
+ * it ignoring letter case: go-qrl always answers `keccak512(canonical encoding)`, so any other
  * value means the node is not reporting the transaction that was sent. The LOCAL hash is
  * returned, so the receipt is awaited for the transaction that was actually broadcast (P4-L-9).
  *
@@ -107,8 +107,8 @@ export const expectTransactionHashReply = (
 	reply: unknown,
 	localHash?: HexString,
 ): HexString => {
-	if (!isHash32(reply)) {
-		throw invalidResponseError(method, 'a 32-byte transaction hash', reply);
+	if (!isHash64(reply)) {
+		throw invalidResponseError(method, 'a 64-byte transaction hash', reply);
 	}
 	if (isNullish(localHash)) {
 		return reply;

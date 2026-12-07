@@ -25,7 +25,7 @@ import {
 	FMT_NUMBER,
 	LogsInput,
 } from '@theqrl/web3-types';
-import { keccak256, rightPad } from '@theqrl/web3-utils';
+import { keccak512, rightPad } from '@theqrl/web3-utils';
 import { Contract, EventLog, decodeEventABI } from '../../src';
 import { ADDR, ADDR2, FakeProvider, addrWord, topicOf, uintWord } from '../fixtures/fake_provider';
 
@@ -81,7 +81,7 @@ const abi: ContractAbi = [
 const base = {
 	address: `Q${ADDR.slice(1).toLowerCase()}`,
 	blockNumber: '0x1',
-	transactionHash: `0x${'11'.repeat(32)}`,
+	transactionHash: `0x${'11'.repeat(64)}`,
 	transactionIndex: '0x0',
 	blockHash: `0x${'22'.repeat(64)}`,
 	logIndex: '0x0',
@@ -105,10 +105,7 @@ const functionTopicLog = {
 };
 const namedLog = {
 	...base,
-	topics: [
-		topicOf('Named(string,uint256)'),
-		rightPad(keccak256(new TextEncoder().encode('hello')), 128),
-	],
+	topics: [topicOf('Named(string,uint256)'), keccak512(new TextEncoder().encode('hello'))],
 	data: `0x${uintWord(1)}`,
 };
 
@@ -211,7 +208,7 @@ describe('getPastEvents', () => {
 		).rejects.toThrow('Unknown event filter input: unknownKey');
 	});
 
-	it('matches an indexed string filter through its keccak256 topic (L-61)', async () => {
+	it('matches an indexed string filter through its Keccak-512 topic (L-61)', async () => {
 		logs = [namedLog];
 		await expect(
 			contract.getPastEvents('Named' as never, { fromBlock: 0, filter: { tag: 'hello' } }),
@@ -299,7 +296,7 @@ describe('getPastEvents', () => {
 });
 
 describe('decodeEventABI on malformed logs (L-26)', () => {
-	const transfer = { ...eventOf('Transfer'), signature: transferTopic.slice(0, 66) };
+	const transfer = { ...eventOf('Transfer'), signature: transferTopic };
 
 	it('rejects a log that is not an object', () => {
 		expect(() =>

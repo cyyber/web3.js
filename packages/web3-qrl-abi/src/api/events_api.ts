@@ -15,7 +15,7 @@ You should have received a copy of the GNU Lesser General Public License
 along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-import { rightPad, sha3Raw } from '@theqrl/web3-utils';
+import { keccak512 } from '@theqrl/web3-utils';
 import { AbiError } from '@theqrl/web3-errors';
 import { AbiEventFragment } from '@theqrl/web3-types';
 import {
@@ -24,14 +24,13 @@ import {
 	isAbiEventFragment,
 } from '../utils.js';
 
-/** Length, in hex characters, of a QRVM log topic (64 bytes; go-qrl's `common.LogTopicLength`). */
-const TOPIC_HEX_LENGTH = 128;
-
 /**
- * Encodes the event name to its log topic: the keccak256 hash of the canonical event signature
- * (name and input types) in the high 32 bytes of a 64-byte QRVM topic, the low 32 bytes zero.
- * That is the `topics[0]` Hyperion emits for the event and the form go-qrl's `ParseLogTopic`
- * accepts in a `qrl_getLogs` / `logs` filter; a 32-byte value is rejected by the node.
+ * Encodes the event name to its log topic: the Keccak-512 hash of the canonical event signature
+ * (name and input types). All 64 bytes of the hash are the topic, so it fills a QRVM log topic
+ * (go-qrl's `common.LogTopicLength`) exactly. That is the `topics[0]` Hyperion emits for the
+ * event and the form go-qrl's `ParseLogTopic` accepts in a `qrl_getLogs` / `logs` filter. A
+ * contract compiled by a Hyperion version that derived the topic with Keccak-256 (0.3.1 and
+ * earlier) logs another one: the Keccak-256 hash followed by 32 zero bytes.
  * @param functionName - The event name to encode, or the {@link AbiEventFragment} object of the event. If string, it has to be in the form of `eventName(param1Type,param2Type,...)`. eg: myEvent(uint256,bytes32).
  * @returns - The 64-byte log topic of the event as a hex string.
  *
@@ -52,7 +51,7 @@ const TOPIC_HEX_LENGTH = 128;
  *   ],
  * });
  * console.log(event);
- * > 0xf2eeb729e636a8cb783be044acf6b7b1e2c5863735b60d6daae84c366ee87d970000000000000000000000000000000000000000000000000000000000000000
+ * > 0x8694f410cd7fa54d44d47ce34323b91538c82eac2053b5f31e287496be7eed6b41bbcf67eedaf2500dd5b5695cc52f44c80b8856bad43af493e2fc89dbd08357
  *
  *  const event = web3.qrl.abi.encodeEventSignature({
  *   inputs: [
@@ -76,7 +75,7 @@ const TOPIC_HEX_LENGTH = 128;
  *   type: "event",
  * });
  * console.log(event);
- * > 0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef0000000000000000000000000000000000000000000000000000000000000000
+ * > 0x766f17d7f3585df8241b0d988a1e5492239287630b228ad28614ce01de12edef63548eb62ed02d641c68a3a9b53298b3c98bd6e8882544d1c8c90f73955e11f3
  * ```
  */
 export const encodeEventSignature = (functionName: string | AbiEventFragment): string => {
@@ -92,5 +91,5 @@ export const encodeEventSignature = (functionName: string | AbiEventFragment): s
 		name = jsonInterfaceMethodToString(functionName);
 	}
 
-	return rightPad(sha3Raw(name), TOPIC_HEX_LENGTH);
+	return keccak512(name);
 };

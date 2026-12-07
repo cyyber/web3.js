@@ -355,7 +355,7 @@ If everything is working correctly, you should see the current counter value log
 
 ```sh
 my number value: 1
-Transaction Hash: 0x9825e2a2115896728d0c9c04c2deaf08dfe1f1ff634c4b0e6eeb2f504372f927
+Transaction Hash: 0xec568806dc8421d709e5208067f9ec9d3dfe819344afc6e159049933defe4cae549ef996719e6933dfb3d56cc9cedb967b92926957968e73bb455fd04d204f1d
 my number updated value: 2
 ```
 

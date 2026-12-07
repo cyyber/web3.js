@@ -27,7 +27,7 @@ import {
 describe('Web3QRL.call', () => {
 	const expectedDecodedGreet = 'solyent green is people';
 	const expectedEncodedGreet = encodeParameter('string', expectedDecodedGreet);
-	const greetCallData = '0xcfae3217';
+	const greetCallData = '0xd9932645';
 	const greeterAbiFragment = {
 		inputs: [],
 		name: 'greet',

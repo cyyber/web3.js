@@ -333,7 +333,7 @@ describe('subscription notification shapes (pass-7)', () => {
 		const sub = new NewPendingTransactionsSubscription({}, { subscriptionManager: manager });
 		const data = jest.fn();
 		sub.on('data', data);
-		const hash = `0x${'ab'.repeat(32)}`;
+		const hash = `0x${'ab'.repeat(64)}`;
 		sub._processSubscriptionResult(hash);
 		expect(data).toHaveBeenCalledWith(hash);
 	});

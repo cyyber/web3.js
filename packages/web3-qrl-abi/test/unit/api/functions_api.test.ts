@@ -77,7 +77,7 @@ describe('functions_api', () => {
 			const calldata = (bit: number) => `${selector}${'0'.repeat(127)}${bit}`;
 
 			it('encodes "0" and "0x0" as false in the calldata, like false and 0', () => {
-				expect(selector).toBe('0x3927f6af');
+				expect(selector).toBe('0x0256c0bf');
 				for (const value of [false, 0, '0', '0x0', BigInt(0)]) {
 					expect(encodeFunctionCall(setFlag, [value])).toBe(calldata(0));
 				}

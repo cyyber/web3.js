@@ -36,6 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Breaking:** `isInBloom`, `isTopicInBloom`, `isUserQRLAddressInBloom` and `isContractAddressInBloom` take the three bit positions of a value from the first six bytes of its Keccak-512 hash, as go-qrl's `logsBloom` does. They were taken from its Keccak-256 hash. A bloom is still 256 bytes and `isBloom` is unchanged.
 - **Breaking:** Renamed the validator format `eip712TypedData` to `qrlTypedData`; typed-data schemas must contain `QRLTypedDataDomain` instead of `EIP712Domain`.
 - **Breaking:** Bare `uint`/`int` and the default bounds of `isUInt`/`isInt` use 512 bits, the full QRVM word, matching Hyperion 0.3.1. Pass `bitSize` or a sized type such as `uint256` to check a narrower value.
 

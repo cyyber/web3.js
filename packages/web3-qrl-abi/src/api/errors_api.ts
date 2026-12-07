@@ -15,7 +15,7 @@ You should have received a copy of the GNU Lesser General Public License
 along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-import { sha3Raw } from '@theqrl/web3-utils';
+import { keccak512 } from '@theqrl/web3-utils';
 import { AbiError } from '@theqrl/web3-errors';
 import { AbiErrorFragment } from '@theqrl/web3-types';
 import {
@@ -25,10 +25,9 @@ import {
 } from '../utils.js';
 
 /**
- * Encodes the error name to its ABI signature: the 32-byte keccak256 hash of the canonical error
+ * Encodes the error name to its ABI signature: the 64-byte Keccak-512 hash of the canonical error
  * signature (name and input types). Revert data starts with the first 4 bytes of it, the
- * selector. Unlike an event signature this is not a log topic, so it keeps the 32-byte form
- * (`encodeEventSignature` returns the 64-byte QRVM topic).
+ * selector, which is derived as a function selector is (`encodeFunctionSignature`).
  */
 export const encodeErrorSignature = (functionName: string | AbiErrorFragment): string => {
 	if (typeof functionName !== 'string' && !isAbiErrorFragment(functionName)) {
@@ -43,5 +42,5 @@ export const encodeErrorSignature = (functionName: string | AbiErrorFragment): s
 		name = jsonInterfaceMethodToString(functionName);
 	}
 
-	return sha3Raw(name);
+	return keccak512(name);
 };

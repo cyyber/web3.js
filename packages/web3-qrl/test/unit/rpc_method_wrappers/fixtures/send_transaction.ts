@@ -19,9 +19,10 @@ import { Transaction, TransactionReceipt } from '@theqrl/web3-types';
 import { SendTransactionOptions } from '../../../../src/types';
 
 export const expectedTransactionHash =
-	'0x0016bef3b2913cc883e2993a12f1a2859e7b627c9d71048115232c92fe4e5d2f';
+	'0x0016bef3b2913cc883e2993a12f1a2859e7b627c9d71048115232c92fe4e5d2f0016bef3b2913cc883e2993a12f1a2859e7b627c9d71048115232c92fe4e5d2f';
 export const expectedTransactionReceipt: TransactionReceipt = {
-	transactionHash: '0x0016bef3b2913cc883e2993a12f1a2859e7b627c9d71048115232c92fe4e5d2f',
+	transactionHash:
+		'0x0016bef3b2913cc883e2993a12f1a2859e7b627c9d71048115232c92fe4e5d2f0016bef3b2913cc883e2993a12f1a2859e7b627c9d71048115232c92fe4e5d2f',
 	transactionIndex: '0x41',
 	blockHash:
 		'0x1d59ff54b1eb26b013ce3cb5fc9dab3705b415a67127a003c3e61eb445bb8df21d59ff54b1eb26b013ce3cb5fc9dab3705b415a67127a003c3e61eb445bb8df2',

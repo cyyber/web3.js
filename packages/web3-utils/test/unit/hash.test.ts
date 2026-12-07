@@ -31,6 +31,7 @@ import {
 	hyperionSha3Raw,
 	encodePacked,
 	keccak256 as web3keccak256,
+	keccak512 as web3keccak512,
 	getStorageSlotNumForLongString,
 } from '../../src/hash';
 import {
@@ -45,6 +46,7 @@ import {
 	encodePackData,
 	encodePackedInvalidData,
 	keccak256ValidData,
+	keccak512ValidData,
 	hyperionSha3BigIntValidData,
 } from '../fixtures/hash';
 
@@ -165,6 +167,14 @@ describe('hash', () => {
 		describe('valid cases', () => {
 			it.each(keccak256ValidData)('%s', (input, output) => {
 				expect(web3keccak256(input)).toEqual(output);
+			});
+		});
+	});
+	describe('keccak512', () => {
+		describe('valid cases', () => {
+			it.each(keccak512ValidData)('%s', (input, output) => {
+				expect(web3keccak512(input)).toEqual(output);
+				expect(output).toHaveLength(130);
 			});
 		});
 	});

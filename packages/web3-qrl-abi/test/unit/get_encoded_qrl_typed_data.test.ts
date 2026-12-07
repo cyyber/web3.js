@@ -30,6 +30,38 @@ describe('getEncodedQRLTypedData', () => {
 	});
 });
 
+describe('getEncodedQRLTypedData: Keccak-512 digests, as in go-qrl', () => {
+	// go-qrl signer/core TestTypedDataAndHashGolden: every hash of the encoding is Keccak-512 and
+	// fills one 64-byte word.
+	const golden: QRLTypedData = {
+		types: {
+			QRLTypedDataDomain: [{ name: 'name', type: 'string' }],
+			WideValues: [
+				{ name: 'amount', type: 'uint512' },
+				{ name: 'payload', type: 'bytes64' },
+			],
+		},
+		primaryType: 'WideValues',
+		domain: { name: 'QRL VM64 Golden' },
+		message: {
+			amount: `0x${'fedcba9876543210'.repeat(8)}`,
+			payload: `0x${'0123456789abcdef'.repeat(8)}`,
+		},
+	};
+
+	it('hashes the go-qrl golden typed data to the same 64-byte digest', () => {
+		expect(getEncodedQRLTypedData(golden, true)).toBe(
+			'0x180a5742699d8d2d3bcc738c7f9fc5e21a2da1968dd366d8daf259cf765669b9c104286d211c20252850a7be05c9cdc3102ff023b2f1ed656794bdebd3075cb6',
+		);
+	});
+
+	it('encodes the 0x1901 prefix, a 64-byte domain separator and a 64-byte struct hash', () => {
+		const encoded = getEncodedQRLTypedData(golden);
+		expect(encoded.startsWith('0x1901')).toBe(true);
+		expect(encoded).toHaveLength(2 + 2 * (2 + 64 + 64));
+	});
+});
+
 describe('getEncodedQRLTypedData: malformed payloads are rejected, not hashed (I-10, H-3)', () => {
 	const domainTypes = [
 		{ name: 'name', type: 'string' },
@@ -131,7 +163,7 @@ describe('getEncodedQRLTypedData: malformed payloads are rejected, not hashed (I
 				domain,
 				message: { constructor: 'x' },
 			}),
-		).toMatch(/^0x1901[0-9a-f]{128}$/);
+		).toMatch(/^0x1901[0-9a-f]{256}$/);
 	});
 
 	it('does not resolve a field type through Object.prototype', () => {

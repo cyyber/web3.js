@@ -526,7 +526,7 @@ describe('errors', () => {
 				message: 'execution reverted',
 				name: 'RangeError',
 				stack: 'INJECTED\n    at evil.js:1:1',
-				data: '0x08c379a0',
+				data: '0x2b24bd42',
 			} as never);
 			expect(error.name).toBe('Eip838ExecutionError');
 			expect(error.stack).toEqual(expect.stringContaining('Eip838ExecutionError'));
@@ -611,11 +611,11 @@ describe('errors', () => {
 			const body = new responseErrors.ResponseError({
 				jsonrpc: '2.0',
 				id: 1,
-				error: { code: -32000, message: 'unauthorized', data: '0x08c379a0' },
+				error: { code: -32000, message: 'unauthorized', data: '0x2b24bd42' },
 			});
 			const error = new connectionErrors.HttpStatusError(429, 'Too Many Requests', 30, body);
-			expect(error.data).toBe('0x08c379a0');
-			expect(error.toJSON()).toMatchObject({ data: '0x08c379a0' });
+			expect(error.data).toBe('0x2b24bd42');
+			expect(error.toJSON()).toMatchObject({ data: '0x2b24bd42' });
 			expect(error).toBeInstanceOf(connectionErrors.ConnectionError);
 			expect(error.code).toBe(ERR_CONN_HTTP_STATUS);
 			expect(error.status).toBe(429);

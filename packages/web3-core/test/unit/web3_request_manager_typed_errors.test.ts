@@ -184,7 +184,7 @@ describe('Web3RequestManager typed errors', () => {
 
 			it('maps a code 3 reply to ContractExecutionError even without "revert" in the message (I-14)', async () => {
 				const outcome = send(
-					replying.web3(errorReply({ code: 3, message: 'boom', data: '0x08c379a0' })),
+					replying.web3(errorReply({ code: 3, message: 'boom', data: '0x2b24bd42' })),
 					specification,
 				);
 				await expect(outcome).rejects.toBeInstanceOf(ContractExecutionError);

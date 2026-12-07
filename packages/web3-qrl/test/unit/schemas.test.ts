@@ -28,8 +28,7 @@ import {
 import { formatTransaction } from '../../src/utils/format_transaction';
 
 const Q_ADDRESS = `Q${'00'.repeat(64)}`;
-const B32 = `0x${'11'.repeat(32)}`;
-// Block hashes and header trie roots are 64 bytes.
+// Block hashes, header trie roots and transaction hashes are 64 bytes.
 const B64 = `0x${'11'.repeat(64)}`;
 
 describe('schemas keep every go-qrl reply field (L-73)', () => {
@@ -54,7 +53,7 @@ describe('schemas keep every go-qrl reply field (L-73)', () => {
 
 	it('transactionInfoSchema keeps the gasPrice of a mined transaction', () => {
 		const transaction = formatTransaction(
-			{ hash: B32, gasPrice: '0x3b9aca00', value: '0x1' } as never,
+			{ hash: B64, gasPrice: '0x3b9aca00', value: '0x1' } as never,
 			DEFAULT_RETURN_FORMAT,
 			{ fillInputAndData: true },
 		) as unknown as { gasPrice: bigint };

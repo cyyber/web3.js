@@ -17,7 +17,7 @@ along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 import { AbiError } from '@theqrl/web3-errors';
 import { encodeEventSignature } from '@theqrl/web3-qrl-abi';
 import { AbiEventFragment, Filter } from '@theqrl/web3-types';
-import { keccak256, rightPad } from '@theqrl/web3-utils';
+import { keccak512 } from '@theqrl/web3-utils';
 import { ContractOptions, encodeEventABI } from '../../src';
 
 const word = (value: number): string => value.toString(16).padStart(128, '0');
@@ -49,7 +49,7 @@ const abiEventFragment: AbiEventFragment & { signature: string } = {
 	],
 	name: 'MultiValueIndexedEventWithStringIndexed',
 	type: 'event',
-	signature: '0x5b5730af07e266d8b4845f404beb3b193085c686b0edd8e8e20cd4b3fc2b6cd5',
+	signature: '0x43de9092c9083b283471720e3ca42f24644007932cba3bf2459e95abbb948523e51e88ea9fee8dd21f7a7d90c6bfcf7af68fc62dbad88ef11906cdb23313f377',
 };
 
 describe('encodeEventAbi', () => {
@@ -78,13 +78,13 @@ describe('encodeEventAbi', () => {
 	it('should set topics array for filter to given topics array', () => {
 		const encodedEventFilter = encodeEventABI(contractOptions, abiEventFragment, {
 			topics: [
-				'0x3f6d5d7b72c0059e2ecac56fd4adeefb2cff23aa41d13170f78ea6bf81e6e0ca0000000000000000000000000000000000000000000000000000000000000000',
+				'0x5923273bba41116f255d22fb987186aae9b1c146d0cb64face9ecc7f99895db3a3f4be987564b975bd157cdd8a69485f7127662c483baf9c9bf4c6de546849d8',
 			],
 		});
 
 		expect(encodedEventFilter).toMatchObject({
 			topics: [
-				'0x3f6d5d7b72c0059e2ecac56fd4adeefb2cff23aa41d13170f78ea6bf81e6e0ca0000000000000000000000000000000000000000000000000000000000000000',
+				'0x5923273bba41116f255d22fb987186aae9b1c146d0cb64face9ecc7f99895db3a3f4be987564b975bd157cdd8a69485f7127662c483baf9c9bf4c6de546849d8',
 			],
 			address: 'Qcfec0cbee560cbd6ed89580204af71448f1fb8c577e60e9afc6e697019e2312cf3b24b98eb763627a1c38c96ecd7e7c20ba9774cb6c0a810b78e8ea529ccdc40',
 		});
@@ -97,7 +97,7 @@ describe('encodeEventAbi', () => {
 				anonymous: false,
 				name: 'ALLEVENTS',
 				type: 'event',
-				signature: '0x5b5730af07e266d8b4845f404beb3b193085c686b0edd8e8e20cd4b3fc2b6cd5',
+				signature: '0x43de9092c9083b283471720e3ca42f24644007932cba3bf2459e95abbb948523e51e88ea9fee8dd21f7a7d90c6bfcf7af68fc62dbad88ef11906cdb23313f377',
 			},
 			{
 				fromBlock: 1000,
@@ -110,7 +110,7 @@ describe('encodeEventAbi', () => {
 		});
 	});
 
-	it('should set the filter topics to the keccak256 hash of the provided filter value (L-71)', () => {
+	it('should set the filter topics to the Keccak-512 hash of the provided filter value (L-71)', () => {
 		const _abiEventFragment: AbiEventFragment & { signature: string } = {
 			anonymous: false,
 			inputs: [
@@ -123,7 +123,7 @@ describe('encodeEventAbi', () => {
 			],
 			name: 'IndexedArrayEvent',
 			type: 'event',
-			signature: '0x71aefd401e4886a78931d42be506247958b9751348fa91aa2f9dbbd557e9208e',
+			signature: '0xab43badb03c839e358e1e9cfb5284a9ff319cdcf862276c747290f1ed2f0980df8e140acbe219a6744de4a0f16d4b87e6c9d344ecf2ed97761bef0ab9b791c3f',
 		};
 
 		const { topics } = encodeEventABI(contractOptions, _abiEventFragment, {
@@ -132,9 +132,9 @@ describe('encodeEventAbi', () => {
 			},
 		});
 
-		// The array value is the value, not a list of alternatives: one topic, the keccak256
-		// of the three 64-byte words in the high half.
-		expect(topics?.[1]).toBe(rightPad(keccak256(`0x${word(1)}${word(2)}${word(3)}`), 128));
+		// The array value is the value, not a list of alternatives: one topic, the Keccak-512 hash
+		// of the three 64-byte words, which is the whole topic.
+		expect(topics?.[1]).toBe(keccak512(`0x${word(1)}${word(2)}${word(3)}`));
 	});
 
 	it('should set the filter topics (L-71)', () => {
@@ -162,7 +162,7 @@ describe('encodeEventAbi', () => {
 			],
 			name: 'IndexedMultiValArrayEvent',
 			type: 'event',
-			signature: '0x9b5a12617e7ca791109ef5e09b8cc23cb4034e0e3dfb4aadac37b55fd28718f6',
+			signature: '0xc78110c53045f414ff6377e9e99699a7db31d1722832ec23c0d194211c405b298bdab89910290d1cfc5a3f23beeede1fdf01e848db59709c1503e05a46f9675a',
 		};
 
 		const { topics } = encodeEventABI(contractOptions, _abiEventFragment, {
@@ -173,13 +173,13 @@ describe('encodeEventAbi', () => {
 			},
 		});
 
-		expect(topics?.[1]).toBe(rightPad(keccak256(`0x${word(1)}${word(2)}${word(3)}`), 128));
+		expect(topics?.[1]).toBe(keccak512(`0x${word(1)}${word(2)}${word(3)}`));
 		// `string` members of an indexed array are laid out in place: the raw bytes, right-padded
 		// to a 64-byte word, no length word.
 		expect(topics?.[2]).toBe(
-			rightPad(keccak256(`0x${'6162'.padEnd(128, '0')}${'63'.padEnd(128, '0')}`), 128),
+			keccak512(`0x${'6162'.padEnd(128, '0')}${'63'.padEnd(128, '0')}`),
 		);
-		expect(topics?.[3]).toBe(rightPad(keccak256(`0x${word(1)}${word(0)}`), 128));
+		expect(topics?.[3]).toBe(keccak512(`0x${word(1)}${word(0)}`));
 	});
 
 	describe('indexed reference types against the Hyperion ground truth (L-71)', () => {
@@ -196,7 +196,6 @@ describe('encodeEventAbi', () => {
 			signature: encodeEventSignature('E(string,uint256[4])'),
 		};
 		const r = String.fromCharCode(...Array.from({ length: 90 }, (_, i) => i));
-		const padding = '0'.repeat(64);
 
 		it('encodes the string and the fixed array topics of event_indexed_string.hyp', () => {
 			const { topics } = encodeEventABI(contractOptions, groundTruth, {
@@ -204,14 +203,14 @@ describe('encodeEventAbi', () => {
 			});
 
 			expect(topics?.[1]).toBe(
-				`0xa7fb06bb999a5eb9aff9e0779953f4e1e4ce58044936c2f51c7fb879b85c08bd${padding}`,
+				'0x13a3819c440c4ef6cfe6b52e51d690b023d9e72fc23a93ab8c456e9909916b5af274bd7c70490f824714dd7b43baa18dcc5f3dd064b601e0a5fc2c8141a09fae',
 			);
 			expect(topics?.[2]).toBe(
-				`0xb3f6caf69de88c92c6f475f5933c65e5c9ed98574d177d8f3a69f705d14b6643${padding}`,
+				'0x38d0eb499fcceb819432c344e1ef6a3459a19be98a5b361cb230820f5ef3704009fcff966c09727fdd091dac7913a922f19a53ccd641657694f20eae69aad4c6',
 			);
 		});
 
-		it('encodes an indexed tuple as the keccak256 of its padded members', () => {
+		it('encodes an indexed tuple as the Keccak-512 hash of its padded members', () => {
 			const tupleEvent: AbiEventFragment & { signature: string } = {
 				anonymous: false,
 				inputs: [
@@ -230,7 +229,7 @@ describe('encodeEventAbi', () => {
 				type: 'event',
 				signature: encodeEventSignature('Tup((uint256,bool),int8)'),
 			};
-			const expected = `0x11490ee46318d5f35f9c5f9f0b15f49bd90dda7194820f0bf983a837176d082f${padding}`;
+			const expected = '0x6222bc480ee38a5a8f5c4384672609b6be5ab54b67728d4a97085c38585b6534a22946bc95880cb8956da184b31b736c3c3616715931ae9ba0b403b0b7a02a11';
 
 			expect(
 				encodeEventABI(contractOptions, tupleEvent, {
@@ -238,7 +237,7 @@ describe('encodeEventAbi', () => {
 				} as unknown as Filter)
 					.topics,
 			).toEqual([
-				rightPad(tupleEvent.signature, 128),
+				tupleEvent.signature,
 				expected,
 				`0x${'f'.repeat(128)}`,
 			]);
@@ -252,7 +251,7 @@ describe('encodeEventAbi', () => {
 				encodeEventABI(contractOptions, tupleEvent, {
 					filter: { t: [{ a: 7, b: true }, { a: 8, b: false }] },
 				} as unknown as Filter).topics?.[1],
-			).toEqual([expected, rightPad(keccak256(`0x${word(8)}${word(0)}`), 128)]);
+			).toEqual([expected, keccak512(`0x${word(8)}${word(0)}`)]);
 		});
 
 		it('flattens nested arrays in place', () => {
@@ -268,11 +267,11 @@ describe('encodeEventAbi', () => {
 				encodeEventABI(contractOptions, nested, {
 					filter: { m: [[1, 2], [3]] },
 				} as unknown as Filter).topics?.[1],
-			).toBe(rightPad(keccak256(`0x${word(1)}${word(2)}${word(3)}`), 128));
+			).toBe(keccak512(`0x${word(1)}${word(2)}${word(3)}`));
 			expect(
 				encodeEventABI(contractOptions, nested, { filter: { m: [] } } as unknown as Filter)
 					.topics?.[1],
-			).toBe(rightPad(keccak256(new Uint8Array(0)), 128));
+			).toBe(keccak512(new Uint8Array(0)));
 		});
 
 		it('rejects shapes that cannot be encoded with a typed error', () => {
@@ -299,7 +298,7 @@ describe('encodeEventAbi', () => {
 		});
 	});
 
-	it('should filter by the keccak256 of the provided indexed string filter', () => {
+	it('should filter by the Keccak-512 hash of the provided indexed string filter', () => {
 		const encodedEventFilter = encodeEventABI(contractOptions, abiEventFragment, {
 			filter: {
 				str: 'str4',
@@ -308,8 +307,8 @@ describe('encodeEventAbi', () => {
 
 		expect(encodedEventFilter).toMatchObject({
 			topics: [
-				'0x5b5730af07e266d8b4845f404beb3b193085c686b0edd8e8e20cd4b3fc2b6cd50000000000000000000000000000000000000000000000000000000000000000',
-				'0x3f6d5d7b72c0059e2ecac56fd4adeefb2cff23aa41d13170f78ea6bf81e6e0ca0000000000000000000000000000000000000000000000000000000000000000',
+				'0x43de9092c9083b283471720e3ca42f24644007932cba3bf2459e95abbb948523e51e88ea9fee8dd21f7a7d90c6bfcf7af68fc62dbad88ef11906cdb23313f377',
+				'0x5923273bba41116f255d22fb987186aae9b1c146d0cb64face9ecc7f99895db3a3f4be987564b975bd157cdd8a69485f7127662c483baf9c9bf4c6de546849d8',
 				// eslint-disable-next-line no-null/no-null
 				null,
 				// eslint-disable-next-line no-null/no-null
@@ -328,7 +327,7 @@ describe('encodeEventAbi', () => {
 
 		expect(encodedEventFilter).toMatchObject({
 			topics: [
-				'0x5b5730af07e266d8b4845f404beb3b193085c686b0edd8e8e20cd4b3fc2b6cd50000000000000000000000000000000000000000000000000000000000000000',
+				'0x43de9092c9083b283471720e3ca42f24644007932cba3bf2459e95abbb948523e51e88ea9fee8dd21f7a7d90c6bfcf7af68fc62dbad88ef11906cdb23313f377',
 				// eslint-disable-next-line no-null/no-null
 				null,
 				// eslint-disable-next-line no-null/no-null
@@ -345,8 +344,8 @@ describe('encodeEventAbi', () => {
 		});
 
 		expect(encodedEventFilter.topics).toStrictEqual([
-			`0x5b5730af07e266d8b4845f404beb3b193085c686b0edd8e8e20cd4b3fc2b6cd5${'0'.repeat(64)}`,
-			`0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470${'0'.repeat(64)}`,
+			'0x43de9092c9083b283471720e3ca42f24644007932cba3bf2459e95abbb948523e51e88ea9fee8dd21f7a7d90c6bfcf7af68fc62dbad88ef11906cdb23313f377',
+			'0x0eab42de4c3ceb9235fc91acffe746b29c29a8c366b7c60e4e67c466f36a4304c00fa9caf9d87976ba469bcbe06713b435f091ef2769fb160cdab33d3670680e',
 			`0x${'0'.repeat(128)}`,
 			`0x${'0'.repeat(128)}`,
 		]);
@@ -361,11 +360,10 @@ describe('encodeEventAbi', () => {
 			],
 			name: 'DynamicIndexed',
 			type: 'event',
-			signature: '0xbac4615f67d03bd638dfc37d5751fe1acbc0d951241a04b0d5e6aa6835d58880',
+			signature: '0x7e9fffbe1a2b5c6e3357549473cb6e69f4d504c77901faed44ab2f06be029783e277cb29bfd2f9f812b36f2cab9f7b8772f62450fcb35cd22cd4cc442e41efeb',
 		};
-		const padding = '0'.repeat(64);
-		const stringTopic = `0x77b446f7f7431b79d3ee0ee3faafefd90f1f8cc91b5c88cf21bac16ac0c8590b${padding}`;
-		const bytesTopic = `0xdbe576b4818846aa77e82f4ed5fa78f92766b141f282d36703886d196df39322${padding}`;
+		const stringTopic = '0x283783983d4a52a3659be613da6d6b898c16d5500d699f4f3aadc314948d6d1bf855e7e05ad622a3d5bc70746259b4da5bec341a7798783f2388e78613da2c98';
+		const bytesTopic = '0x6396d7ff9fff08e45e02e1bfa2ad5711324be71bb6b02a745efae0590830501e758b7863cf4c9174ceea4d2019bb33d28acd41b4011350010a386b6e223db312';
 
 		const topics = encodeEventABI(contractOptions, dynamicEventFragment, {
 			filter: { text: ['0xabcd'], data: ['0xabcd', '0xabc'] },
@@ -374,7 +372,7 @@ describe('encodeEventAbi', () => {
 		expect(topics?.[1]).toStrictEqual([stringTopic]);
 		expect(topics?.[2]).toStrictEqual([
 			bytesTopic,
-			`0xe91cf08aac85935e32397f410e48217a127b6855d41b1e3877eb4179c0904b77${padding}`,
+			'0x7ed486b99e359c5223d8322be4a7924205583a7f31f33b8eb2c69890b9fadc86bc5f5332c3c975f7627178703c515e268afec0132414a0524fb66bfe224c2903',
 		]);
 	});
 });

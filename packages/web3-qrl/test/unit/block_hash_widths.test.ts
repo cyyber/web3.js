@@ -35,7 +35,7 @@ import { NewHeadsSubscription } from '../../src/web3_subscriptions';
 import { goQrlBlock, goQrlReceipt } from '../fixtures/go_qrl_replies';
 
 // go-qrl hashes blocks with Keccak-512: the block hash, the parent hash and the header's trie
-// roots are 64 bytes, while `prevRandao` and transaction hashes stay 32 bytes.
+// roots are 64 bytes, as are transaction hashes and `prevRandao`.
 const BLOCK_HASH_FIELDS = [
 	'hash',
 	'parentHash',
@@ -45,7 +45,6 @@ const BLOCK_HASH_FIELDS = [
 	'withdrawalsRoot',
 ] as const;
 const HASH_32 = `0x${'ab'.repeat(32)}`;
-const HASH_64 = `0x${'ab'.repeat(64)}`;
 
 const node = (reply: unknown) => {
 	const request = jest.fn().mockResolvedValue(reply);
@@ -64,14 +63,14 @@ const {
 } = goQrlBlock;
 
 describe('64-byte block hashes', () => {
-	it('uses go-qrl vectors with 64-byte block hashes and 32-byte transaction hashes', () => {
+	it('uses go-qrl vectors with 64-byte block hashes and 64-byte transaction hashes', () => {
 		for (const field of BLOCK_HASH_FIELDS)
 			expect(hexToBytes(goQrlBlock[field])).toHaveLength(64);
-		expect(hexToBytes(goQrlBlock.prevRandao)).toHaveLength(32);
-		expect(hexToBytes(goQrlBlock.transactions[0])).toHaveLength(32);
+		expect(hexToBytes(goQrlBlock.prevRandao)).toHaveLength(64);
+		expect(hexToBytes(goQrlBlock.transactions[0])).toHaveLength(64);
 		expect(hexToBytes(goQrlReceipt.blockHash)).toHaveLength(64);
 		expect(hexToBytes(goQrlReceipt.logs[0].blockHash)).toHaveLength(64);
-		expect(hexToBytes(goQrlReceipt.transactionHash)).toHaveLength(32);
+		expect(hexToBytes(goQrlReceipt.transactionHash)).toHaveLength(64);
 	});
 
 	describe('getBlock', () => {
@@ -96,7 +95,7 @@ describe('64-byte block hashes', () => {
 			expect(block.transactions).toEqual(goQrlBlock.transactions);
 		});
 
-		it('returns 64-byte block hashes and a 32-byte prevRandao as byte arrays', async () => {
+		it('returns 64-byte block hashes and a 64-byte prevRandao as byte arrays', async () => {
 			const block = await rpc.getBlock(node(goQrlBlock).context, 'latest', false, {
 				number: FMT_NUMBER.BIGINT,
 				bytes: FMT_BYTES.UINT8ARRAY,
@@ -105,7 +104,7 @@ describe('64-byte block hashes', () => {
 				expect(block[field]).toEqual(hexToBytes(goQrlBlock[field]));
 				expect(block[field]).toHaveLength(64);
 			}
-			expect(block.prevRandao).toHaveLength(32);
+			expect(block.prevRandao).toHaveLength(64);
 		});
 
 		it('requests a 32-byte hex string by number, not by hash', async () => {
@@ -135,18 +134,18 @@ describe('64-byte block hashes', () => {
 			);
 		});
 
-		it('rejects a 64-byte prevRandao and 64-byte transaction hashes', async () => {
+		it('rejects a 32-byte prevRandao and 32-byte transaction hashes', async () => {
 			await expect(
 				rpc.getBlock(
-					node({ ...goQrlBlock, prevRandao: HASH_64 }).context,
+					node({ ...goQrlBlock, prevRandao: HASH_32 }).context,
 					'latest',
 					false,
 					fmt,
 				),
-			).rejects.toThrow('result.prevRandao (bytes32)');
+			).rejects.toThrow('result.prevRandao (bytes64)');
 			await expect(
 				rpc.getBlock(
-					node({ ...goQrlBlock, transactions: [HASH_64] }).context,
+					node({ ...goQrlBlock, transactions: [HASH_32] }).context,
 					'latest',
 					false,
 					fmt,
@@ -205,7 +204,7 @@ describe('64-byte block hashes', () => {
 			]);
 		});
 
-		it('reject a transaction whose block hash is 32 bytes or whose own hash is 64', async () => {
+		it('reject a transaction whose block hash or own hash is 32 bytes', async () => {
 			await expect(
 				rpc.getTransactionFromBlock(
 					node({ ...transaction, blockHash: HASH_32 }).context,
@@ -216,12 +215,12 @@ describe('64-byte block hashes', () => {
 			).rejects.toThrow('result.blockHash (bytes64)');
 			await expect(
 				rpc.getTransactionFromBlock(
-					node({ ...transaction, hash: HASH_64 }).context,
+					node({ ...transaction, hash: HASH_32 }).context,
 					'latest',
 					0,
 					fmt,
 				),
-			).rejects.toThrow('result.hash (bytes32)');
+			).rejects.toThrow('result.hash (bytes64)');
 		});
 	});
 
@@ -279,6 +278,46 @@ describe('64-byte block hashes', () => {
 					fmt,
 				),
 			).rejects.toThrow('result.blockHash (bytes64)');
+		});
+	});
+
+	describe('getTransaction and getTransactionReceipt', () => {
+		const hash = goQrlReceipt.transactionHash;
+		// `format` left-pads a short value to 64 bytes, so the request would name another
+		// transaction and the reply check would compare against the padded value.
+		const refused: [string, string | Uint8Array][] = [
+			['a 32-byte hex string', HASH_32],
+			['a 32-byte Uint8Array', hexToBytes(HASH_32)],
+			['a 20-byte hex string', `0x${'ab'.repeat(20)}`],
+			['an odd-length hex string', `0x${'a'.repeat(127)}`],
+			['an empty hex string', '0x'],
+			['a 65-byte hex string', `0x${'ab'.repeat(65)}`],
+		];
+
+		it.each(refused)('refuse %s before any request', async (_, value) => {
+			// eslint-disable-next-line no-null/no-null -- the node knows no such transaction
+			const { request, context } = node(null);
+			await expect(rpc.getTransaction(context, value, fmt)).rejects.toBeInstanceOf(
+				Web3ValidatorError,
+			);
+			await expect(rpc.getTransactionReceipt(context, value, fmt)).rejects.toBeInstanceOf(
+				Web3ValidatorError,
+			);
+			expect(request).not.toHaveBeenCalled();
+		});
+
+		it.each([
+			['a hex string', hash],
+			['a Uint8Array', hexToBytes(hash)],
+		])('send a 64-byte hash given as %s unchanged', async (_, value) => {
+			// eslint-disable-next-line no-null/no-null -- the node knows no such transaction
+			const { request, context } = node(null);
+			await expect(rpc.getTransaction(context, value, fmt)).resolves.toBeNull();
+			await expect(rpc.getTransactionReceipt(context, value, fmt)).resolves.toBeNull();
+			expect(requestOf(request)).toEqual([
+				{ method: 'qrl_getTransactionByHash', params: [hash] },
+				{ method: 'qrl_getTransactionReceipt', params: [hash] },
+			]);
 		});
 	});
 

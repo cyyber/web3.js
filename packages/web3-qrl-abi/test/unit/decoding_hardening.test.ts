@@ -106,17 +106,18 @@ describe('decoded result shape (pass-4 informational, round 2)', () => {
 });
 
 describe('event topics are 64-byte QRVM topics (pass-4 informational, round 2)', () => {
-	it('encodeEventSignature returns the keccak in the high 32 bytes of a 64-byte topic', () => {
+	it('encodeEventSignature returns the Keccak-512 hash, which fills the 64-byte topic', () => {
 		const topic = encodeEventSignature('Transfer(address,address,uint256)');
 		expect(topic).toHaveLength(130);
-		expect(topic.slice(0, 66)).toBe(
-			'0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef',
+		expect(topic).toBe(
+			'0x766f17d7f3585df8241b0d988a1e5492239287630b228ad28614ce01de12edef63548eb62ed02d641c68a3a9b53298b3c98bd6e8882544d1c8c90f73955e11f3',
 		);
-		expect(topic.slice(66)).toBe('0'.repeat(64));
 	});
 
-	it('encodeErrorSignature keeps the 32-byte form whose first 4 bytes are the selector', () => {
-		expect(encodeErrorSignature('Error(string)')).toHaveLength(66);
-		expect(encodeErrorSignature('Error(string)').slice(0, 10)).toBe('0x08c379a0');
+	it('encodeErrorSignature returns the 64-byte Keccak-512 hash whose first 4 bytes are the selector', () => {
+		expect(encodeErrorSignature('Error(string)')).toBe(
+			'0x2b24bd4299e1c6d044716ee55c39413022f88985c43168ecc50bedf294175547ce663a0eb6ee86547a0389af0cfdac74423e70e186c07be41ff1567f35c53824',
+		);
+		expect(encodeErrorSignature('Error(string)').slice(0, 10)).toBe('0x2b24bd42');
 	});
 });

@@ -15,7 +15,7 @@ You should have received a copy of the GNU Lesser General Public License
 along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-import { keccak256 } from '@theqrl/qrl-cryptography/keccak.js';
+import { keccak256, keccak512 } from '@theqrl/qrl-cryptography/keccak.js';
 import { utf8ToBytes } from '@theqrl/qrl-cryptography/utils.js';
 import {
 	InvalidAddressError,
@@ -127,6 +127,23 @@ export const sha3Raw = (data: Bytes): string => {
 };
 
 /**
+ * The bytes {@link keccak256Wrapper} and {@link keccak512Wrapper} hash for an input: numbers and
+ * bigints as their decimal text, strings by the {@link sha3} rule, everything else as bytes.
+ */
+const hashInputToBytes = (data: Bytes | Numbers | string | ReadonlyArray<number>): Uint8Array => {
+	if (typeof data === 'bigint' || typeof data === 'number') {
+		return utf8ToBytes(data.toString());
+	}
+	if (Array.isArray(data)) {
+		return new Uint8Array(data);
+	}
+	if (typeof data === 'string' && !isHexBytesInput(data)) {
+		return utf8ToBytes(data);
+	}
+	return bytesToUint8Array(data as Bytes);
+};
+
+/**
  * A wrapper for qrl-cryptography/keccak256 to allow hashing a `string` and a `bigint` in addition to `UInt8Array`
  *
  * Numbers and bigints are hashed as their decimal text. Strings follow the {@link sha3} rule:
@@ -147,23 +164,33 @@ export const sha3Raw = (data: Bytes): string => {
  * > 0x358640fd4719fa923525d74ab5ae80a594301aba5543e3492b052bf4598b794c
  * ```
  */
-export const keccak256Wrapper = (
-	data: Bytes | Numbers | string | ReadonlyArray<number>,
-): string => {
-	let processedData;
-	if (typeof data === 'bigint' || typeof data === 'number') {
-		processedData = utf8ToBytes(data.toString());
-	} else if (Array.isArray(data)) {
-		processedData = new Uint8Array(data);
-	} else if (typeof data === 'string' && !isHexBytesInput(data)) {
-		processedData = utf8ToBytes(data);
-	} else {
-		processedData = bytesToUint8Array(data as Bytes);
-	}
-	return bytesToHex(keccak256(processedData));
-};
+export const keccak256Wrapper = (data: Bytes | Numbers | string | ReadonlyArray<number>): string =>
+	bytesToHex(keccak256(hashInputToBytes(data)));
 
 export { keccak256Wrapper as keccak256 };
+
+/**
+ * A wrapper for qrl-cryptography/keccak512 with the input rules of {@link keccak256Wrapper}.
+ *
+ * Keccak-512 is the digest go-qrl uses for block hashes, transaction hashes and the digests it
+ * signs (transactions, `qrl_sign` messages and typed data).
+ *
+ * @param data - the input to hash
+ * @returns - the 64-byte Keccak-512 hash of the input
+ *
+ * @example
+ * ```ts
+ * console.log(web3.utils.keccak512Wrapper('web3.js'));
+ * > 0xaa126a0d006bad0ea4de133adf4e080dd4488307767a8a449b3e432e85aac90914c5376b6ae5e76aeee37e124b8c2b4af55d5723c60df8b4150eba1476af9373
+ *
+ * console.log(web3.utils.keccak512Wrapper(1));
+ * > 0x00197a4f5f1ff8c356a78f6921b5a6bfbf71df8dbd313fbc5095a55de756bfa1ea7240695005149294f2a2e419ae251fe2f7dbb67c3bb647c2ac1be05eec7ef9
+ * ```
+ */
+export const keccak512Wrapper = (data: Bytes | Numbers | string | ReadonlyArray<number>): string =>
+	bytesToHex(keccak512(hashInputToBytes(data)));
+
+export { keccak512Wrapper as keccak512 };
 
 /**
  * returns type and value

@@ -1,18 +1,31 @@
 # Hyperion ABI compatibility fixtures
 
-`hyperion-0.3.1.json` holds ABI conformance vectors for Hyperion 0.3.1. It
-replaces `hyperion-0.2.0.json`, which go-qrl still carries as
-`accounts/abi/testdata/hyperion-0.2.0.json`. The `cases` array keeps the shape go-qrl's
-`TestHyperionABICompatibility` reads. go-qrl can adopt this file once that test
-expects the `Panic(uint512)` selector `0xdf75fb3b` and `abi.UnpackRevert`
-decodes it; every other case already passes there.
+`hyperion-0.4.0.json` holds ABI conformance vectors for a Hyperion that derives
+function selectors, error selectors and event topics with Keccak-512 (Hyperion
+commit `0d9926a6`): a selector is the first 4 bytes of the hash of the signature
+and an event topic is the whole 64-byte hash. It replaces `hyperion-0.3.1.json`,
+whose selectors and topics were Keccak-256 ones.
+
+The file is a copy of go-qrl's `accounts/abi/testdata/hyperion-0.4.0.json` at
+commit `ae7ac66b2d914c9a2d6b1b4fa7a6af4f0cccdbc6`, where
+`TestHyperionABICompatibility` and `TestHyperionSelectorCompatibility` read it.
+Keep the two copies identical.
 
 The fixture was compiled from `AbiCompatibility.hyp` using
-`0.3.1+commit.f8af5b22.Emscripten.clang` with optimization enabled (200 runs).
-The complete compiler input, the compiler's ABI, the deployed bytecode and the
-method selectors are stored in the JSON. Every expected byte was obtained by
-executing that bytecode in go-qrl's VM at the commit named in `vm`
-(`f3864c46b3f94662c514105da1efaf3466394fae`). None comes from an SDK encoder.
+`0.4.0-ci.2026.10.17+commit.c6b6db4b.Linux.g++` with optimization enabled (200
+runs). That is a development build, not a release, as the `compilerNote` field
+of the JSON records. The complete compiler input, the compiler's ABI, the
+deployed bytecode and the method selectors are stored in the JSON. Every
+expected byte was obtained by executing that bytecode in go-qrl's VM at the
+commit named in `vm` (`706988a402959859e099cfe926f8f27c26cef6bd`). None comes
+from an SDK encoder.
+
+The fixture cannot be regenerated with the pinned `@theqrl/hypc` yet. Version
+0.3.1, the latest release, predates the Keccak-512 change, and the source's
+`pragma hyperion >0.3.1` makes it refuse to compile rather than produce
+Keccak-256 selectors. Once a release carries the change, update the pin,
+regenerate, and take the new file to go-qrl as well; the `compilerNote` field
+then goes away.
 
 To regenerate, edit `AbiCompatibility.hyp` or the case list in
 `scripts/abi-fixture/generate.js` and run, with Go and a go-qrl checkout:
@@ -42,7 +55,9 @@ arrays, public getters with full-word indices and wide mapping keys, custom
 errors, `Error(string)`, events with 64-byte topics and the compiler panics
 `0x01`, `0x12` and `0x32`.
 
-Contracts compiled by Hyperion 0.2.0 read bare `uint` and `int` as 256 bits
-and raise `Panic(uint256)` (`0x4e487b71`). web3.js still decodes that panic;
-`packages/web3-qrl-abi/test/unit/hyperion-compatibility.test.ts` holds its
-vector.
+Contracts compiled by Hyperion 0.3.1 or earlier derive selectors and topics
+with Keccak-256. Their `Error(string)` reverts start with `0x08c379a0` and their
+panics with `0xdf75fb3b` (`Panic(uint512)`, 0.3.1) or `0x4e487b71`
+(`Panic(uint256)`, 0.2.0, which also read bare `uint` and `int` as 256 bits).
+web3.js does not decode these, as go-qrl's `abi.UnpackRevert` does not; the unit
+tests of `packages/web3-qrl-abi` hold vectors that check this.

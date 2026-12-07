@@ -51,7 +51,7 @@ const log = {
 	],
 	data: `0x${uintWord(5)}`,
 	blockNumber: '0x1',
-	transactionHash: `0x${'11'.repeat(32)}`,
+	transactionHash: `0x${'11'.repeat(64)}`,
 	transactionIndex: '0x0',
 	blockHash: `0x${'22'.repeat(64)}`,
 	logIndex: '0x0',

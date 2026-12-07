@@ -19,9 +19,10 @@ import { bytesToHex, hexToBytes } from '@theqrl/web3-utils';
 import { FeeMarketEIP1559Transaction } from '@theqrl/web3-qrl-accounts';
 
 export const expectedTransactionHash =
-	'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547';
+	'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547e21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547';
 export const expectedTransactionReceipt: TransactionReceipt = {
-	transactionHash: '0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
+	transactionHash:
+		'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547e21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
 	transactionIndex: '0x41',
 	blockHash:
 		'0x1d59ff54b1eb26b013ce3cb5fc9dab3705b415a67127a003c3e61eb445bb8df21d59ff54b1eb26b013ce3cb5fc9dab3705b415a67127a003c3e61eb445bb8df2',

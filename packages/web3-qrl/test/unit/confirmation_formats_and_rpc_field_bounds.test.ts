@@ -109,7 +109,7 @@ test.each([FMT_BYTES.HEX, FMT_BYTES.UINT8ARRAY])(
 			type: '0x2',
 			blockNumber: '0x11',
 			blockHash: `0x${'ab'.repeat(64)}`,
-			transactionHash: `0x${'cd'.repeat(32)}`,
+			transactionHash: `0x${'cd'.repeat(64)}`,
 			status: '0x1',
 		};
 		const request = jest
@@ -170,7 +170,7 @@ test.each(reorgFormats)(
 		const receipt = {
 			blockNumber: '0x10',
 			blockHash: `0x${'ab'.repeat(64)}`,
-			transactionHash: `0x${'cd'.repeat(32)}`,
+			transactionHash: `0x${'cd'.repeat(64)}`,
 			status: '0x1',
 		} as TransactionReceipt;
 		const moved = {

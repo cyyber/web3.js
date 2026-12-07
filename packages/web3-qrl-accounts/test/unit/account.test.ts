@@ -30,7 +30,7 @@ import {
 	SeedLengthError,
 	TransactionSigningError,
 } from '@theqrl/web3-errors';
-import { keccak256 } from '@theqrl/qrl-cryptography/keccak.js';
+import { keccak512 } from '@theqrl/qrl-cryptography/keccak.js';
 import {
 	create,
 	decrypt,
@@ -551,11 +551,11 @@ describe('accounts', () => {
 	});
 
 	describe('hashMessage hashes the raw UTF-8 bytes (L-14)', () => {
-		// Reference: go-qrl accounts.TextAndHash — keccak256("\x19QRL Signed Message:\n" + len(data) + data)
+		// Reference: go-qrl accounts.TextAndHash — keccak512("\x19QRL Signed Message:\n" + len(data) + data)
 		const goTextHash = (message: string): string => {
 			const bytes = new TextEncoder().encode(message);
 			const preamble = new TextEncoder().encode(`\x19QRL Signed Message:\n${bytes.length}`);
-			return bytesToHex(keccak256(uint8ArrayConcat(preamble, bytes)));
+			return bytesToHex(keccak512(uint8ArrayConcat(preamble, bytes)));
 		};
 
 		it.each(['\u0000abc', 'abc\u0000', '\u0000\u0000abc'])(
@@ -568,18 +568,18 @@ describe('accounts', () => {
 
 		it('matches the go-qrl TextHash vectors', () => {
 			expect(hashMessage('Hello world')).toBe(
-				'0x134c45c81b617d89c51b691341f45f5b75ec9fa825f1d44e8f8b354e734e822c',
+				'0x3bcb0f96557dd1b66eef73b1767290a75a78e8425c733ab6d3af23eb0935fb84a85a15de940b652e1f9417b2f0217ea0b6a894ceb3a8878ee92be87c0015040b',
 			);
 			expect(hashMessage('héllo ✓ 日本')).toBe(
-				'0xf9fa48b78d4c50124b71e7b7867fa7089507d2f2acede83960cc35189fed6aba',
+				'0x12dca2cd22b13e350a7f983a3936c6c118a1222bb146d6adadb71785b9d219071430158da05511828ce62c56ef9719f02a4bfd8afee8623191ae056dd90752d7',
 			);
 			expect(hashMessage('')).toBe(
-				'0xd1e20245c66f2cc8733c0a25cf6136279aab0d4e4d5eb18ede8759cd83b69516',
+				'0xe92fa0c8b4184541c7d85b9e05e945c20bc6d2040a8b06dd4058793e77f552965595d3358ff47853fa6997c2b2a6ffe5ac30770e959c1754e2371736ac712eca',
 			);
 			// A 0x-prefixed hex string is hashed as the bytes it encodes (go-qrl qrl_sign receives
 			// hexutil.Bytes), not as the text "0x1234".
 			expect(hashMessage('0x1234')).toBe(
-				'0x2a0eeed79c5f517afc69e4c075f26b37b8a470e4bba020b76ecfd3fd1fea7364',
+				'0x3efaafc4f682ee2f42957e1e6e4b426a4b64c037635f8898abed57ea321f403b70f2ce54bbf28ddccc95b210d608d14034da2ce6746bcdafee71a25178f7f6a4',
 			);
 		});
 
@@ -591,7 +591,8 @@ describe('accounts', () => {
 		);
 
 		it('hashes a 0x or 0X prefixed hex string as bytes and rejects an odd length (P4-L-43)', () => {
-			const asBytes = '0x2a0eeed79c5f517afc69e4c075f26b37b8a470e4bba020b76ecfd3fd1fea7364';
+			const asBytes =
+				'0x3efaafc4f682ee2f42957e1e6e4b426a4b64c037635f8898abed57ea321f403b70f2ce54bbf28ddccc95b210d608d14034da2ce6746bcdafee71a25178f7f6a4';
 			expect(hashMessage('0x1234')).toBe(asBytes);
 			expect(hashMessage('0X1234')).toBe(asBytes);
 			expect(() => hashMessage('0x123')).toThrow(InvalidBytesError);

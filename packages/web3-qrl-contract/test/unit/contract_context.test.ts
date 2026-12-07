@@ -191,7 +191,7 @@ describe('dataInputFill (L-58)', () => {
 		const tx = provider.lastCall(method)?.params[0] as { data?: string; input?: string };
 		return { data: tx.data?.slice(0, 10), input: tx.input?.slice(0, 10) };
 	};
-	const SELECTOR = '0xb3de648b';
+	const SELECTOR = '0x5a5f2b95';
 
 	it.each(['data', 'input', 'both'] as const)(
 		'honours the %s option for call, estimateGas, createAccessList and send (L-58)',

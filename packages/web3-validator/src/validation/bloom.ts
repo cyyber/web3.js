@@ -15,7 +15,7 @@ You should have received a copy of the GNU Lesser General Public License
 along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-import { keccak256 } from '@theqrl/qrl-cryptography/keccak.js';
+import { keccak512 } from '@theqrl/qrl-cryptography/keccak.js';
 import { ValidInputTypes } from '../types.js';
 import {
 	addressToHex,
@@ -62,7 +62,8 @@ export const isInBloom = (bloom: string, value: string | Uint8Array): boolean =>
 
 	const uint8Array = typeof value === 'string' ? hexToUint8Array(value) : value;
 
-	const hash = uint8ArrayToHexString(keccak256(uint8Array)).slice(2);
+	// The bit positions come from the Keccak-512 hash of the value, as in go-qrl.
+	const hash = uint8ArrayToHexString(keccak512(uint8Array)).slice(2);
 
 	for (let i = 0; i < 12; i += 4) {
 		// calculate bit position in bloom filter that must be active

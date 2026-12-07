@@ -20,7 +20,7 @@ import {
 	SignedTransactionInfoAPI,
 	TransactionSignedAPI,
 } from '@theqrl/web3-types';
-import { bytesToHex, format, hexToBytes, keccak256 } from '@theqrl/web3-utils';
+import { format, hexToBytes, keccak512 } from '@theqrl/web3-utils';
 import { TransactionFactory, assertSerializedTransactionSize } from '@theqrl/web3-qrl-accounts';
 import { detectRawTransactionType } from './detect_transaction_type.js';
 import { formatTransaction } from './format_transaction.js';
@@ -45,7 +45,7 @@ export function decodeSignedTransaction<ReturnFormat extends DataFormat>(
 		tx: formatTransaction(
 			{
 				...transaction.toJSON(),
-				hash: bytesToHex(keccak256(serialized)),
+				hash: keccak512(serialized),
 				type: detectRawTransactionType(serialized),
 			} as TransactionSignedAPI,
 			returnFormat,

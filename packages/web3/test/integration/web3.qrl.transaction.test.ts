@@ -17,7 +17,7 @@ along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 
 import * as httpProvider from '@theqrl/web3-providers-http';
 import { recoverTransaction, TransactionFactory, Web3Account } from '@theqrl/web3-qrl-accounts';
-import { addressToHex, hexToBytes, keccak256 } from '@theqrl/web3-utils';
+import { addressToHex, hexToBytes, keccak512 } from '@theqrl/web3-utils';
 import Web3, { DEFAULT_RETURN_FORMAT, Transaction } from '../../src';
 // TODO(youtrack/theqrl/web3.js/8)
 import testsData from '../fixtures/transactions.json';
@@ -77,7 +77,7 @@ describe('signTransaction', () => {
 								// "logsBloom": "0xa957d47df264a31badc3ae823e10ac1d444b098d9b73d204c40426e57f47e8c3", // 256 byte bloom filter
 								status: '0x1',
 								to: payload.to,
-								transactionHash: keccak256(sentRawTransaction as string),
+								transactionHash: keccak512(sentRawTransaction as string),
 								transactionIndex: '0x66',
 								// "type": payload.type
 							};
@@ -85,7 +85,7 @@ describe('signTransaction', () => {
 
 						case 'qrl_sendRawTransaction':
 							[sentRawTransaction] = payload.params;
-							response.result = keccak256(sentRawTransaction as string);
+							response.result = keccak512(sentRawTransaction as string);
 							break;
 
 						default:

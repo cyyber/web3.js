@@ -162,7 +162,7 @@ export const transactionInfoSchema = {
 	type: 'object',
 	properties: {
 		...transactionSchema.properties,
-		// A Keccak-512 block hash; the transaction's own `hash` stays 32 bytes.
+		// A Keccak-512 block hash, as is the transaction's own `hash`.
 		blockHash: {
 			nullable: true,
 			format: 'bytes64',
@@ -172,7 +172,7 @@ export const transactionInfoSchema = {
 			format: 'uint',
 		},
 		hash: {
-			format: 'bytes32',
+			format: 'bytes64',
 		},
 		transactionIndex: {
 			nullable: true,
@@ -257,7 +257,7 @@ export const withdrawalsSchema = {
 
 // go-qrl hashes blocks and tries with Keccak-512: the block hash, the parent hash and the
 // header's state, transactions, receipts and withdrawals roots are 64 bytes (`common.Hash512`).
-// `prevRandao` and transaction hashes stay 32 bytes (`common.Hash`).
+// Transaction hashes are Keccak-512 digests as well, and `prevRandao` is 64 bytes too.
 export const blockSchema = {
 	type: 'object',
 	properties: {
@@ -296,7 +296,7 @@ export const blockSchema = {
 			format: 'bytes',
 		},
 		prevRandao: {
-			format: 'bytes32',
+			format: 'bytes64',
 		},
 		baseFeePerGas: {
 			format: 'uint',
@@ -315,7 +315,7 @@ export const blockSchema = {
 				{
 					type: 'array',
 					items: {
-						format: 'bytes32',
+						format: 'bytes64',
 					},
 				},
 			],
@@ -391,12 +391,12 @@ export const blockHeaderSchema = {
 			format: 'uint',
 		},
 		prevRandao: {
-			format: 'bytes32',
+			format: 'bytes64',
 		},
 		transactions: {
 			type: 'array',
 			items: {
-				format: 'bytes32',
+				format: 'bytes64',
 			},
 		},
 		withdrawals: {
@@ -421,7 +421,7 @@ export const logSchema = {
 			format: 'uint',
 		},
 		transactionHash: {
-			format: 'bytes32',
+			format: 'bytes64',
 		},
 		blockHash: {
 			format: 'bytes64',
@@ -510,7 +510,7 @@ export const transactionReceiptSchema = {
 	type: 'object',
 	properties: {
 		transactionHash: {
-			format: 'bytes32',
+			format: 'bytes64',
 		},
 		transactionIndex: {
 			format: 'uint',

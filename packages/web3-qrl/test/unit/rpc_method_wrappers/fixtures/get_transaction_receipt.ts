@@ -18,7 +18,8 @@ import { TransactionReceipt, Bytes } from '@theqrl/web3-types';
 import { hexToBytes } from '@theqrl/web3-utils';
 
 export const mockRpcResponse: TransactionReceipt = {
-	transactionHash: '0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
+	transactionHash:
+		'0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547e21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
 	transactionIndex: '0x41',
 	blockHash:
 		'0x1d59ff54b1eb26b013ce3cb5fc9dab3705b415a67127a003c3e61eb445bb8df21d59ff54b1eb26b013ce3cb5fc9dab3705b415a67127a003c3e61eb445bb8df2',
@@ -27,7 +28,8 @@ export const mockRpcResponse: TransactionReceipt = {
 	to: 'QDd41F80c7261547983dB61532eF6bbCf319ebc94f840491af80709ce214De95a94eceE96615210fD3DE18eBAC3DBD6C369Ab815f1C0546087696AaA17d8CA106',
 	cumulativeGasUsed: '0x33bc', // 13244
 	gasUsed: '0x4dc', // 1244
-	contractAddress: 'QD8F502CC8badCef9404bd264433E127071f782BDb9A6667CbE04e038578886D806C425E62d4Fcdf3819F4fA124c5C3F7e72b7A36558b030B9DD9ff48f2559825',
+	contractAddress:
+		'QD8F502CC8badCef9404bd264433E127071f782BDb9A6667CbE04e038578886D806C425E62d4Fcdf3819F4fA124c5C3F7e72b7A36558b030B9DD9ff48f2559825',
 	logs: [],
 	logsBloom: '0xe21194c9509beb01be7e90c2bcefff2804cd85836ae12134f22ad4acda0fc547',
 	status: '0x1',
@@ -43,23 +45,15 @@ export const mockRpcResponse: TransactionReceipt = {
  * - mockRpcResponse
  */
 type TestData = [string, [Bytes]];
+// A transaction hash is 64 bytes; shorter input is refused (see `block_hash_widths.test.ts`).
+const transactionHash =
+	'0xd5677cf67b5aa051bb40496e68ad359eb97cfbf8d5677cf67b5aa051bb40496e68ad359eb97cfbf8d5677cf67b5aa051bb40496e68ad359eb97cfbf8d5677cf6';
 export const testData: TestData[] = [
 	// transactionHash = Bytes
+	['transactionHash = a 64-byte hex string', [transactionHash]],
 	[
-		'transactionHash = "0xd5677cf67b5aa051bb40496e68ad359eb97cfbf8"',
-		['0xd5677cf67b5aa051bb40496e68ad359eb97cfbf8'],
+		'transactionHash = an upper-case 64-byte hex string',
+		[`0x${transactionHash.slice(2).toUpperCase()}`],
 	],
-	[
-		'transactionHash = hexToBytes("0xd5677cf67b5aa051bb40496e68ad359eb97cfbf8")',
-		[hexToBytes('0xd5677cf67b5aa051bb40496e68ad359eb97cfbf8')],
-	],
-	[
-		'transactionHash = hexToBytes("d5677cf67b5aa051bb40496e68ad359eb97cfbf8")',
-		[
-			new Uint8Array([
-				213, 103, 124, 246, 123, 90, 160, 81, 187, 64, 73, 110, 104, 173, 53, 158, 185, 124,
-				251, 248,
-			]),
-		],
-	],
+	['transactionHash = a 64-byte Uint8Array', [hexToBytes(transactionHash)]],
 ];

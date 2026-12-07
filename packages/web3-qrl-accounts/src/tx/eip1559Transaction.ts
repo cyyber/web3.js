@@ -14,7 +14,7 @@ GNU Lesser General Public License for more details.
 You should have received a copy of the GNU Lesser General Public License
 along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
-import { keccak256 } from '@theqrl/qrl-cryptography/keccak.js';
+import { keccak512 } from '@theqrl/qrl-cryptography/keccak.js';
 import { validateNoLeadingZeroes } from '@theqrl/web3-validator';
 import { RLP } from '@ethereumjs/rlp';
 import { bytesToHex, hexToBytes, uint8ArrayConcat, uint8ArrayEquals } from '@theqrl/web3-utils';
@@ -370,13 +370,13 @@ export class FeeMarketEIP1559Transaction extends BaseTransaction<FeeMarketEIP155
 		base.push(extraParams);
 		const message = uint8ArrayConcat(TRANSACTION_TYPE_UINT8ARRAY, RLP.encode(base));
 		if (hashMessage) {
-			return keccak256(message);
+			return keccak512(message);
 		}
 		return message;
 	}
 
 	/**
-	 * Computes a sha3-256 hash of the serialized tx.
+	 * Computes the Keccak-512 hash of the serialized tx (64 bytes, as go-qrl's `Transaction.Hash`).
 	 *
 	 * This method can only be used for signed txs (it throws otherwise).
 	 * Use {@link FeeMarketEIP1559Transaction.getMessageToSign} to get a tx hash for the purpose of signing.
@@ -389,16 +389,16 @@ export class FeeMarketEIP1559Transaction extends BaseTransaction<FeeMarketEIP155
 
 		if (Object.isFrozen(this)) {
 			if (!this.cache.hash) {
-				this.cache.hash = keccak256(this.serialize());
+				this.cache.hash = keccak512(this.serialize());
 			}
 			return this.cache.hash;
 		}
 
-		return keccak256(this.serialize());
+		return keccak512(this.serialize());
 	}
 
 	/**
-	 * Computes a sha3-256 hash which can be used to verify the signature
+	 * Computes the Keccak-512 hash which can be used to verify the signature
 	 */
 	public getMessageToVerifySignature(): Uint8Array {
 		const descriptor = this.descriptor !== undefined ? this.descriptor : Uint8Array.from([]);

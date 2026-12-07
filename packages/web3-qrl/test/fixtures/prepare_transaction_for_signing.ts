@@ -34,7 +34,8 @@ export const postEip1559Block: Block = {
 	gasUsed: '0x8dc073',
 	timestamp: '0x60dc24ec',
 	extraData: '0x796f75747562652e636f6d2f77617463683f763d6451773477395767586351',
-	prevRandao: '0xa29afb1fa1aea9eeac72ff435a8fc420bbc1fa1be08223eb61f294ee32250bde',
+	prevRandao:
+		'0xa29afb1fa1aea9eeac72ff435a8fc420bbc1fa1be08223eb61f294ee32250bdea29afb1fa1aea9eeac72ff435a8fc420bbc1fa1be08223eb61f294ee32250bde',
 	size: '0x2042',
 	transactions: [],
 	hash: '0x846880b1158f434884f3637802ed09bac77eafc35b5f03b881ac88ce38a54907846880b1158f434884f3637802ed09bac77eafc35b5f03b881ac88ce38a54907',

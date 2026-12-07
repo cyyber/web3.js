@@ -50,9 +50,16 @@ import {
 	SyncOutput,
 } from '@theqrl/web3-types';
 import { Web3Context, Web3PromiEvent } from '@theqrl/web3-core';
-import { format, hexToBytes, bytesToUint8Array, sha3Raw } from '@theqrl/web3-utils';
+import { format, hexToBytes, bytesToUint8Array, keccak512 } from '@theqrl/web3-utils';
 import { assertSerializedTransactionSize, TransactionFactory } from '@theqrl/web3-qrl-accounts';
-import { isBlockTag, isHexStrict, isNullish, isObject, isString } from '@theqrl/web3-validator';
+import {
+	isBlockTag,
+	isHexStrict,
+	isNullish,
+	isObject,
+	isString,
+	validator,
+} from '@theqrl/web3-validator';
 import { ContractExecutionError, SignatureError } from '@theqrl/web3-errors';
 import { qrlRpcMethods } from '@theqrl/web3-rpc-methods';
 
@@ -288,14 +295,18 @@ export async function getBlockTransactionCount<ReturnFormat extends DataFormat>(
 /**
  * View additional documentations here: {@link Web3QRL.getTransaction}
  * @param web3Context ({@link Web3Context}) Web3 configuration object that contains things such as the provider, request manager, wallet, etc.
+ * @throws Web3ValidatorError when `transactionHash` is not 64 bytes, before any request.
  */
 export async function getTransaction<ReturnFormat extends DataFormat>(
 	web3Context: Web3Context<QRLExecutionAPI>,
 	transactionHash: Bytes,
 	returnFormat: ReturnFormat,
 ) {
+	// Only a 64-byte value is a transaction hash. `format` left-pads a shorter one to 64 bytes,
+	// which would ask the node for a different transaction, so the input is checked first.
+	validator.validate(['bytes64'], [transactionHash]);
 	const transactionHashFormatted = format(
-		{ format: 'bytes32' },
+		{ format: 'bytes64' },
 		transactionHash,
 		DEFAULT_RETURN_FORMAT,
 	);
@@ -576,7 +587,7 @@ export function sendTransaction<
 								web3Context,
 							);
 
-							// The hash is known before the node answers: it is `keccak256` of the raw
+							// The hash is known before the node answers: it is `keccak512` of the raw
 							// transaction. The node's reply must be that hash, and the local value is
 							// the one emitted and polled for, so a node cannot hand back the receipt
 							// of a different transaction (P4-L-9).
@@ -609,7 +620,7 @@ export function sendTransaction<
 						}
 
 						const transactionHashFormatted = format(
-							{ format: 'bytes32' },
+							{ format: 'bytes64' },
 							transactionHash as Bytes,
 							returnFormat,
 						);
@@ -830,10 +841,10 @@ export function sendSignedTransaction<
 							promiEvent.emit('sending', signedTransactionFormattedHex);
 						}
 
-						// The hash of a raw transaction is `keccak256` of its bytes and is computed
+						// The hash of a raw transaction is `keccak512` of its bytes and is computed
 						// here; the node's reply must equal it, and the local value is the one
 						// emitted and polled for (P4-L-9).
-						const localTransactionHash = sha3Raw(signedTransactionFormattedHex);
+						const localTransactionHash = keccak512(signedTransactionFormattedHex);
 						const transactionHash = expectTransactionHashReply(
 							'qrl_sendRawTransaction',
 							await trySendTransaction(
@@ -851,7 +862,7 @@ export function sendSignedTransaction<
 						emitAfterBroadcast('sent', signedTransactionFormattedHex);
 
 						const transactionHashFormatted = format(
-							{ format: 'bytes32' },
+							{ format: 'bytes64' },
 							transactionHash as Bytes,
 							returnFormat,
 						);

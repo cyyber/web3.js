@@ -127,7 +127,7 @@ export class NewPendingTransactionsSubscription extends QRLSubscription<{
 	}
 
 	protected formatSubscriptionResult(data: string) {
-		assertRpcResult('qrl_subscription', data, { format: 'bytes32' });
+		assertRpcResult('qrl_subscription', data, { format: 'bytes64' });
 		return format({ format: 'string' }, data, super.returnFormat);
 	}
 }

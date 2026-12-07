@@ -24,14 +24,14 @@ import { validDecodeLogsData } from '../../fixtures/data';
 describe('logs_api', () => {
 	describe('decodeLog', () => {
 		it.each(['string', 'bytes', 'function', 'tuple', 'uint256[]'])(
-			'returns the 32-byte hash for an indexed %s value',
+			'returns the 64-byte hash, the whole topic, for an indexed %s value',
 			type => {
-				const hash = `0x${'ab'.repeat(32)}`;
-				const topic = `${hash}${'00'.repeat(32)}`;
+				// A Keccak-512 hash fills the topic: its low half is not padding.
+				const topic = `0x${'ab'.repeat(32)}${'cd'.repeat(32)}`;
 
 				const decoded = decodeLog([{ name: 'value', type, indexed: true }], '0x', [topic]);
 
-				expect(decoded.value).toBe(hash);
+				expect(decoded.value).toBe(topic);
 			},
 		);
 

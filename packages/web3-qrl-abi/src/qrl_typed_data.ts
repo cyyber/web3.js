@@ -17,7 +17,7 @@ along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 
 import { AbiError } from '@theqrl/web3-errors';
 import { QRLTypedData, QRLTypedDataTypeDetails } from '@theqrl/web3-types';
-import { isNullish, keccak256 } from '@theqrl/web3-utils';
+import { isNullish, keccak512 } from '@theqrl/web3-utils';
 
 import ethersAbiCoder from './ethers_abi_coder.js';
 
@@ -124,7 +124,7 @@ const encodeType = (typedData: QRLTypedData, type: string): string => {
  * Get a type string as hash.
  */
 const getTypeHash = (typedData: QRLTypedData, type: string) =>
-	keccak256(encodeType(typedData, type));
+	keccak512(encodeType(typedData, type));
 
 /**
  * Get encoded data as a hash. The data should be a key -> value object with all the required values. All dependant
@@ -135,7 +135,7 @@ const getStructHash = (
 	type: string,
 	data: Record<string, unknown>,
 	// eslint-disable-next-line  no-use-before-define
-): string => keccak256(encodeData(typedData, type, data));
+): string => keccak512(encodeData(typedData, type, data));
 
 /**
  * Checks the shape of a typed-data payload before anything is hashed (I-10): direct callers are
@@ -184,7 +184,7 @@ const validateTypedData = (typedData: QRLTypedData): void => {
 };
 
 /**
- * Get the QRL typed-data message to sign. If `hash` is enabled, the message will be hashed with Keccak256.
+ * Get the QRL typed-data message to sign. If `hash` is enabled, the message will be hashed with Keccak-512.
  *
  * @throws AbiError - when the payload is malformed (missing `primaryType`, `types.QRLTypedDataDomain`,
  * `domain` or `message`, a field without data, or a value that is not an encoding of its declared type:
@@ -222,7 +222,7 @@ export const getMessage = (typedData: QRLTypedData, hash?: boolean): string => {
 	}
 
 	if (hash) {
-		return keccak256(message);
+		return keccak512(message);
 	}
 
 	return message;
@@ -258,31 +258,31 @@ const encodeValue = (
 		const types = encodedData.map(item => item[0]);
 		const values = encodedData.map(item => item[1]);
 
-		return ['bytes32', keccak256(ethersAbiCoder.encode(types, values))];
+		return ['bytes64', keccak512(ethersAbiCoder.encode(types, values))];
 	}
 
 	if (getStructFields(typedData, type)) {
-		return ['bytes32', getStructHash(typedData, type, data as Record<string, unknown>)];
+		return ['bytes64', getStructHash(typedData, type, data as Record<string, unknown>)];
 	}
 
-	// Strings and arbitrary byte arrays are hashed to bytes32. The value must be an encoding of
-	// the declared type: hashing a number as its decimal text, or a non-hex string as UTF-8
-	// bytes, would sign something the caller never meant (I-10).
+	// Strings and arbitrary byte arrays are hashed to bytes64 with Keccak-512. The value must be an
+	// encoding of the declared type: hashing a number as its decimal text, or a non-hex string as
+	// UTF-8 bytes, would sign something the caller never meant (I-10).
 	if (type === 'string') {
 		if (typeof data !== 'string') {
 			throw new AbiError(`Cannot encode data: expected a string for type 'string'`);
 		}
-		return ['bytes32', keccak256(new TextEncoder().encode(data))];
+		return ['bytes64', keccak512(new TextEncoder().encode(data))];
 	}
 
 	if (type === 'bytes') {
 		if (data instanceof Uint8Array) {
-			return ['bytes32', keccak256(data)];
+			return ['bytes64', keccak512(data)];
 		}
 		if (typeof data !== 'string' || !BYTES_HEX.test(data)) {
 			throw new AbiError(`Cannot encode data: expected a hex string for type 'bytes'`);
 		}
-		return ['bytes32', keccak256(data)];
+		return ['bytes64', keccak512(data)];
 	}
 
 	if (type === 'bool' && typeof data !== 'boolean') {
@@ -338,7 +338,7 @@ const encodeData = (
 				[..._values, encodedValue],
 			];
 		},
-		[['bytes32'], [getTypeHash(typedData, type)]],
+		[['bytes64'], [getTypeHash(typedData, type)]],
 	);
 
 	return ethersAbiCoder.encode(types, values);

@@ -16,7 +16,7 @@ along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
 
 import { Sha3Input } from '@theqrl/web3-types';
-import fixture from '../../../../fixtures/abi/hyperion-0.3.1.json';
+import fixture from '../../../../fixtures/abi/hyperion-0.4.0.json';
 import { encodePacked, hyperionSha3, keccak256 } from '../../src/hash';
 
 describe('Hyperion compiler packed ABI compatibility', () => {

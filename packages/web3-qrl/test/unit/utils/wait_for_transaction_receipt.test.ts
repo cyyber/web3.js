@@ -25,7 +25,7 @@ import { MAX_CONSECUTIVE_POLLING_ERRORS } from '../../../src/constants';
 jest.mock('../../../src/utils/rpc_method_wrappers_readers');
 
 describe('waitForTransactionReceipt', () => {
-	const transactionHash = `0x${'ab'.repeat(32)}`;
+	const transactionHash = `0x${'ab'.repeat(64)}`;
 	let web3Context: Web3Context<QRLExecutionAPI>;
 
 	beforeEach(() => {

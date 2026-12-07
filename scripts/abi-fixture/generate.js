@@ -43,7 +43,7 @@ if (!goQrl) {
 
 const ACCOUNT = '0123456789abcdef'.repeat(8);
 const WIDE = 'fedcba9876543210'.repeat(8);
-const POINTER_SELECTOR = '5c36b186'; // ping()
+const POINTER_SELECTOR = 'd1114ad4'; // ping(): the first 4 bytes of its Keccak-512 hash
 const POINTER = `0x${ACCOUNT}${POINTER_SELECTOR}`;
 const ADDRESS = `Q${ACCOUNT}`;
 const MAX_UINT512 = (1n << 512n) - 1n;

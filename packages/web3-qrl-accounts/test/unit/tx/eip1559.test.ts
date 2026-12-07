@@ -17,7 +17,8 @@ along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 import { runInNewContext } from 'vm';
 import { RLP } from '@ethereumjs/rlp';
 import { TransactionError, TransactionSigningError } from '@theqrl/web3-errors';
-import { hexToBytes, uint8ArrayConcat } from '@theqrl/web3-utils';
+import { bytesToHex, hexToBytes, uint8ArrayConcat } from '@theqrl/web3-utils';
+import { keccak512 } from '@theqrl/qrl-cryptography/keccak.js';
 import { Chain, Common, Hardfork } from '../../../src/common';
 
 import {
@@ -129,11 +130,13 @@ describe('[FeeMarketEIP1559Transaction]', () => {
 		const seed = hexToBytes(data.seed.slice(2));
 		let txn = FeeMarketEIP1559Transaction.fromTxData(data, { common });
 		let signed = txn.sign(seed);
-		expect(signed.hash()).toHaveLength(32);
+		expect(signed.hash()).toHaveLength(64);
 		expect(signed.hash()).toEqual(signed.hash());
+		// The transaction hash is Keccak-512 of the typed transaction encoding, as in go-qrl.
+		expect(signed.hash()).toEqual(keccak512(signed.serialize()));
 		txn = FeeMarketEIP1559Transaction.fromTxData(data, { common, freeze: false });
 		signed = txn.sign(seed);
-		expect(signed.hash()).toHaveLength(32);
+		expect(signed.hash()).toHaveLength(64);
 	});
 
 	it('freeze property propagates from unsigned tx to signed tx', () => {
@@ -178,11 +181,40 @@ describe('[FeeMarketEIP1559Transaction]', () => {
 		const desc = newMLDSA87Descriptor();
 		const extraParams = Uint8Array.from([]);
 		const messageHash = unsignedTx.getMessageToSign(desc.toBytes(), extraParams, true);
-		expect(messageHash).toHaveLength(32);
+		expect(messageHash).toHaveLength(64);
 		expect(messageHash).toEqual(unsignedTx.getMessageToSign(desc.toBytes(), extraParams, true));
 		const message = unsignedTx.getMessageToSign(desc.toBytes(), extraParams, false);
 		expect(message[0]).toBe(2);
 		expect(message.length).toBeGreaterThan(64);
+	});
+
+	it('getMessageToSign() matches the go-qrl signing hash', () => {
+		// go-qrl core/types TestEIP2718TransactionSigHash: keccak512(0x02 || rlp([chainId, nonce,
+		// maxPriorityFeePerGas, maxFeePerGas, gas, to, value, data, accessList, descriptor,
+		// extraParams])) for the default ML-DSA-87 descriptor and no extra parameters.
+		const unsignedTx = FeeMarketEIP1559Transaction.fromTxData(
+			{
+				chainId: 1,
+				nonce: 3,
+				to: hexToBytes(
+					'00000000000000000000000000000000000000000000000000000000b94f5374fce5edbc8e2a8697c15331677e6ebf0b99aabbccddeeff001122334455667788',
+				),
+				value: 10,
+				gasLimit: 25000,
+				maxFeePerGas: 1,
+				maxPriorityFeePerGas: 0,
+				data: hexToBytes('5544'),
+			},
+			{ common: new Common({ chain: 1, hardfork: Hardfork.Zond }) },
+		);
+		const messageHash = unsignedTx.getMessageToSign(
+			newMLDSA87Descriptor().toBytes(),
+			Uint8Array.from([]),
+			true,
+		);
+		expect(bytesToHex(messageHash)).toBe(
+			'0xc1121ef83b48a1e37da1207de8255348a6e8fa04cfe2b354d0ccf6b714ef3bb86f197fb024a4bbfc542e542d1cedeb79c9447529fba4f7647373b6ae2d4f79c6',
+		);
 	});
 
 	it('toJSON()', () => {

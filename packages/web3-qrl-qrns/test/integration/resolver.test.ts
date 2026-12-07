@@ -143,16 +143,16 @@ describe('qrns', () => {
 	});
 
 	it('supports known interfaces', async () => {
-		await expect(qrns.supportsInterface('resolver', '0x3b3b57de')).resolves.toBeTruthy(); // IAddrResolver
-		await expect(qrns.supportsInterface('resolver', '0xf1cb7e06')).resolves.toBeTruthy(); // IAddressResolver
-		await expect(qrns.supportsInterface('resolver', '0x691f3431')).resolves.toBeTruthy(); // INameResolver
-		await expect(qrns.supportsInterface('resolver', '0x2203ab56')).resolves.toBeTruthy(); // IABIResolver
-		await expect(qrns.supportsInterface('resolver', '0xc8690233')).resolves.toBeTruthy(); // IPubkeyResolver
-		await expect(qrns.supportsInterface('resolver', '0x59d1d43c')).resolves.toBeTruthy(); // ITextResolver
-		await expect(qrns.supportsInterface('resolver', '0xbc1c58d1')).resolves.toBeTruthy(); // IContentHashResolver
-		await expect(qrns.supportsInterface('resolver', '0xa8fa5682')).resolves.toBeTruthy(); // IDNSRecordResolver
-		await expect(qrns.supportsInterface('resolver', '0x5c98042b')).resolves.toBeTruthy(); // IDNSZoneResolver
-		await expect(qrns.supportsInterface('resolver', '0x01ffc9a7')).resolves.toBeTruthy(); // IInterfaceResolver
+		await expect(qrns.supportsInterface('resolver', '0x7714d97b')).resolves.toBeTruthy(); // IAddrResolver
+		await expect(qrns.supportsInterface('resolver', '0x1295d416')).resolves.toBeTruthy(); // IAddressResolver
+		await expect(qrns.supportsInterface('resolver', '0x0119ae68')).resolves.toBeTruthy(); // INameResolver
+		await expect(qrns.supportsInterface('resolver', '0x880797b4')).resolves.toBeTruthy(); // IABIResolver
+		await expect(qrns.supportsInterface('resolver', '0xc5e91046')).resolves.toBeTruthy(); // IPubkeyResolver
+		await expect(qrns.supportsInterface('resolver', '0xf457c9ba')).resolves.toBeTruthy(); // ITextResolver
+		await expect(qrns.supportsInterface('resolver', '0x10cb9795')).resolves.toBeTruthy(); // IContentHashResolver
+		await expect(qrns.supportsInterface('resolver', '0x3c76931d')).resolves.toBeTruthy(); // IDNSRecordResolver
+		await expect(qrns.supportsInterface('resolver', '0x35c2a82f')).resolves.toBeTruthy(); // IDNSZoneResolver
+		await expect(qrns.supportsInterface('resolver', '0x423fc3bb')).resolves.toBeTruthy(); // IInterfaceResolver
 	});
 
 	it('does not support a random interface', async () => {

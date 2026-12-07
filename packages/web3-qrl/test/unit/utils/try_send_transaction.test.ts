@@ -19,7 +19,7 @@ import { TransactionSendTimeoutError } from '@theqrl/web3-errors';
 import { trySendTransaction } from '../../../src/utils/try_send_transaction';
 
 describe('broadcast deadline', () => {
-	const hash = `0x${'ab'.repeat(32)}`;
+	const hash = `0x${'ab'.repeat(64)}`;
 	let context: Web3Context;
 	beforeEach(() => {
 		jest.useFakeTimers();

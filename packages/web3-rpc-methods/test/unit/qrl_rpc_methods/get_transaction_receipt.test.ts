@@ -62,7 +62,7 @@ describe('getTransactionReceipt', () => {
 		async (_, inputParameters) => {
 			const validatorSpy = jest.spyOn(validator, 'validate');
 			await qrlRpcMethods.getTransactionReceipt(requestManager, ...inputParameters);
-			expect(validatorSpy).toHaveBeenCalledWith(['bytes32'], inputParameters);
+			expect(validatorSpy).toHaveBeenCalledWith(['bytes64'], inputParameters);
 		},
 	);
 });

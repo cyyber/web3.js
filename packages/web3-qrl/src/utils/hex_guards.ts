@@ -32,14 +32,9 @@ export const isValidUnsignedHexNumber = (value: unknown): value is string | numb
 	return typeof value === 'string' && /^0x[0-9a-fA-F]+$/.test(value);
 };
 
-/** Whether a value is a 32-byte hash as the node encodes it: `0x` followed by exactly 64 hex digits. */
-export const isHash32 = (value: unknown): value is string =>
-	typeof value === 'string' && /^0x[0-9a-fA-F]{64}$/.test(value);
-
 /**
  * Whether a value is a 64-byte hash as the node encodes it: `0x` followed by exactly 128 hex
- * digits. go-qrl's block hashes and header trie roots are Keccak-512 digests; transaction hashes
- * stay 32 bytes ({@link isHash32}).
+ * digits. go-qrl's block hashes, header trie roots and transaction hashes are Keccak-512 digests.
  */
 export const isHash64 = (value: unknown): value is string =>
 	typeof value === 'string' && /^0x[0-9a-fA-F]{128}$/.test(value);

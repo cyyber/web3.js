@@ -327,6 +327,31 @@ export const keccak256ValidData: [string | Uint8Array | bigint, string][] = [
 	[BigInt(3), '0x2a80e1ef1d7842f27f2e6be0972bb708b9a135c38860dbe73c27c3486c34f4de'],
 ];
 
+// Keccak-512 of the same inputs: text as UTF-8, a hex string as the bytes it encodes, a bigint
+// as its decimal text.
+export const keccak512ValidData: [string | Uint8Array | bigint, string][] = [
+	[
+		'my data',
+		'0x0230928ebe626727f23c979d8e4a52577f9a4b02087baa46adcf9f45b9075bf3886d7e0052d6550c72379188b16f6c70385553efa35179cb2756c9c978801c2e',
+	],
+	[
+		new Uint8Array(Buffer.from('my data')),
+		'0x0230928ebe626727f23c979d8e4a52577f9a4b02087baa46adcf9f45b9075bf3886d7e0052d6550c72379188b16f6c70385553efa35179cb2756c9c978801c2e',
+	],
+	[
+		'0x8e0c48154711500d6fa119cc31df4dec339091e8b426cf4109a769fe89baad31',
+		'0xcdb6d761e7e25875c27b899c3cf2044059e46f977d99b0a37400f7a8536da259d1dc6994daff8730fea999e13cc201d1b6d45679a5e576495a7fc57465d64d64',
+	],
+	[
+		BigInt(3),
+		'0xce4fd4068e56eb07a6e79d007aed4bc8257e10827c74ee422d82a29b2ce8cb079fead81d9df0513bb577f3b6c47843b17c964e7ff8f4198f32027533eaf5bcc1',
+	],
+	[
+		'',
+		'0x0eab42de4c3ceb9235fc91acffe746b29c29a8c366b7c60e4e67c466f36a4304c00fa9caf9d87976ba469bcbe06713b435f091ef2769fb160cdab33d3670680e',
+	],
+];
+
 export const elementaryNameValidData: [any, string][] = [
 	['uint128', '128'],
 	['int256', '256'],

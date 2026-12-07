@@ -49,8 +49,8 @@ import { testData as signTypedDataTestData } from './fixtures/sign_typed_data';
 jest.mock('@theqrl/web3-rpc-methods');
 
 const Q_ADDRESS = `Q${'00'.repeat(64)}`;
-const HASH = `0x${'11'.repeat(32)}`;
-// Block hashes are 64 bytes; transaction hashes stay 32.
+const HASH = `0x${'11'.repeat(64)}`;
+// Block hashes and transaction hashes are 64 bytes.
 const BLOCK_HASH = `0x${'22'.repeat(64)}`;
 const BLOCK = { number: '0x10', hash: BLOCK_HASH, baseFeePerGas: '0x3b9aca00' };
 // A `null` result is one of the reply shapes under test.

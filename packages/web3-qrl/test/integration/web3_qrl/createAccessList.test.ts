@@ -55,7 +55,7 @@ describeIf(getSystemTestBackend() === 'gqrl')('Web3QRL.createAccessList', () => 
 		const transaction: TransactionForAccessList = {
 			from: tempAcc.address,
 			to: greeterContractAddress,
-			data: '0xcfae3217', // greet function call data encoded
+			data: '0xd9932645', // greet function call data encoded
 		};
 
 		const response = await web3QRL.createAccessList(transaction);

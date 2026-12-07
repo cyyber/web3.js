@@ -16,12 +16,7 @@ along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
 import { hexToBytes } from '@theqrl/web3-utils';
 
-import {
-	isBlockHash,
-	isHash32,
-	isHash64,
-	isValidUnsignedHexNumber,
-} from '../../../src/utils/hex_guards';
+import { isBlockHash, isHash64, isValidUnsignedHexNumber } from '../../../src/utils/hex_guards';
 
 const HASH = `0x${'ab'.repeat(32)}`;
 const HASH64 = `0x${'ab'.repeat(64)}`;
@@ -53,26 +48,6 @@ describe('hex guards', () => {
 			[[]],
 		])('rejects %p', value => {
 			expect(isValidUnsignedHexNumber(value)).toBe(false);
-		});
-	});
-
-	describe('isHash32', () => {
-		it('accepts exactly 64 hex digits behind 0x, in either letter case', () => {
-			expect(isHash32(HASH)).toBe(true);
-			expect(isHash32(HASH.toUpperCase().replace('0X', '0x'))).toBe(true);
-		});
-
-		it.each([
-			[`0x${'ab'.repeat(31)}`],
-			[`0x${'ab'.repeat(33)}`],
-			[`-0x${'ab'.repeat(31)}cd`],
-			[`0X${'ab'.repeat(32)}`],
-			['ab'.repeat(32)],
-			[hexToBytes(HASH)],
-			[NULL_VALUE],
-			[42],
-		])('rejects %p', value => {
-			expect(isHash32(value)).toBe(false);
 		});
 	});
 

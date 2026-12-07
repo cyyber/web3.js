@@ -51,7 +51,7 @@ import {
 	bytesToHex,
 	hexToBytes,
 	randomBytes,
-	sha3Raw,
+	keccak512,
 	toChecksumAddress,
 	uint8ArrayConcat,
 	uuidV4,
@@ -150,7 +150,7 @@ const isHexBytesInput = (data: string): boolean => /^0x/i.test(data) && isHexStr
 
 /**
  *
- * Hashes the given message. The message is enveloped as "\\x19QRL Signed Message:\\n" + message.length + message and hashed using keccak256,
+ * Hashes the given message. The message is enveloped as "\\x19QRL Signed Message:\\n" + message.length + message and hashed using Keccak-512 (64 bytes),
  * exactly like go-qrl's `accounts.TextHash`.
  *
  * A `0x`/`0X`-prefixed strict hex string is hashed as the bytes it encodes (as `qrl_sign` does), with the same rule as
@@ -164,9 +164,9 @@ const isHexBytesInput = (data: string): boolean => /^0x/i.test(data) && isHexStr
  *
  * ```ts
  * hashMessage("Hello world")
- * > "0x134c45c81b617d89c51b691341f45f5b75ec9fa825f1d44e8f8b354e734e822c"
+ * > "0x3bcb0f96557dd1b66eef73b1767290a75a78e8425c733ab6d3af23eb0935fb84a85a15de940b652e1f9417b2f0217ea0b6a894ceb3a8878ee92be87c0015040b"
  * hashMessage(utf8ToHex("Hello world")) // Will be hex decoded in hashMessage
- * > "0x134c45c81b617d89c51b691341f45f5b75ec9fa825f1d44e8f8b354e734e822c"
+ * > "0x3bcb0f96557dd1b66eef73b1767290a75a78e8425c733ab6d3af23eb0935fb84a85a15de940b652e1f9417b2f0217ea0b6a894ceb3a8878ee92be87c0015040b"
  * ```
  */
 export const hashMessage = (message: string): string => {
@@ -190,7 +190,7 @@ export const hashMessage = (message: string): string => {
 
 	const qrlMessage = uint8ArrayConcat(preamble, messageBytes);
 
-	return sha3Raw(qrlMessage); // using keccak in web3-utils.sha3Raw instead of SHA3 (NIST Standard) as both are different
+	return keccak512(qrlMessage); // Keccak-512 (the original Keccak padding), not SHA3-512 (NIST Standard): the two differ
 };
 
 /**
@@ -208,7 +208,7 @@ export const hashMessage = (message: string): string => {
  * web3.qrl.accounts.sign('Some data', '0x010000034da61fe50c659a3285549dc395571e2bf6891c462c041e3c6b9061fc73eb3687d03f940e5e65d582019ef10ce1327f')
  * > {
  * message: 'Some data',
- * messageHash: '0xd7e167cfdeb44fcd5a0704e7f6de0e9116d8feaf60ea0298cb444048bf0f6716',
+ * messageHash: '0x72428693c5d2b91cb323fb1edf336ef21c2832bcd297f3737e22968d0963c2c9a90bb7cb1466ca9e52a19580382f905bd42d7047405f7b1e8ca3035c74309479',
  * signature: '0x…' // 4627-byte ML-DSA-87 signature (hedged, differs per call)
  * }
  * ```
@@ -255,10 +255,10 @@ export const sign = (data: string, seed: Bytes): SignResult => {
  * });
  * await signTransaction(tx, '0x010000034da61fe50c659a3285549dc395571e2bf6891c462c041e3c6b9061fc73eb3687d03f940e5e65d582019ef10ce1327f');
  * > {
- *  messageHash: '0x…',        // keccak256 of the type-2 signing preimage (32 bytes)
+ *  messageHash: '0x…',        // keccak512 of the type-2 signing preimage (64 bytes)
  *  signature: '0x…',          // 4627-byte ML-DSA-87 signature (hedged, differs per call)
  *  rawTransaction: '0x02f9…', // 0x02 || rlp([chainId, nonce, maxPriorityFeePerGas, maxFeePerGas, gasLimit, to, value, data, accessList, descriptor, extraParams, signature, publicKey])
- *  transactionHash: '0x…'     // keccak256(rawTransaction)
+ *  transactionHash: '0x…'     // keccak512(rawTransaction) (64 bytes)
  * }
  * ```
  */
@@ -283,7 +283,7 @@ export const signTransaction = async (
 	}
 
 	const rawTx = bytesToHex(signedTx.serialize());
-	const txHash = sha3Raw(rawTx); // using keccak in web3-utils.sha3Raw instead of SHA3 (NIST Standard) as both are different
+	const txHash = keccak512(rawTx); // Keccak-512 (the original Keccak padding), not SHA3-512 (NIST Standard): the two differ
 	const extraParams = isNullish(signedTx.extraParams)
 		? Uint8Array.from([])
 		: signedTx.extraParams;

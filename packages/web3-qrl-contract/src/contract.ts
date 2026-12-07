@@ -85,7 +85,7 @@ import {
 	SupportedProviders,
 	Web3ValidationErrorObject,
 } from '@theqrl/web3-types';
-import { format, isDataFormat, rightPad, toChecksumAddress } from '@theqrl/web3-utils';
+import { format, isDataFormat, toChecksumAddress } from '@theqrl/web3-utils';
 import {
 	isAddressString,
 	isNullish,
@@ -94,7 +94,7 @@ import {
 	ValidationSchemaInput,
 	Web3ValidatorError,
 } from '@theqrl/web3-validator';
-import { ALL_EVENTS, ALL_EVENTS_ABI, TOPIC_HEX_LENGTH } from './constants.js';
+import { ALL_EVENTS, ALL_EVENTS_ABI } from './constants.js';
 import {
 	decodeEventABI,
 	selectEventABI,
@@ -553,7 +553,7 @@ export class Contract<Abi extends ContractAbi>
 	 *
 	 * The name: `myContract.methods.myMethod(123)`
 	 * The name with parameters: `myContract.methods['myMethod(uint256)'](123)`
-	 * The signature `myContract.methods['0x58cf5f10'](123)`
+	 * The signature `myContract.methods['0x0d991c3f'](123)`
 	 *
 	 * This allows calling functions with same name but different parameters from the JavaScript contract object.
 	 *
@@ -848,10 +848,10 @@ export class Contract<Abi extends ContractAbi>
 	 *   },
 	 *   raw: {
 	 *       data: '0x7f9fade1c0d57a7af66ab4ead79fade1c0d57a7af66ab4ead7c2c2eb7b11a91385',
-	 *       topics: ['0xfd43ade1c09fade1c0d57a7af66ab4ead7c2c2eb7b11a91ffdd57a7af66ab4ea0000000000000000000000000000000000000000000000000000000000000000', '0x7f9fade1c0d57a7af66ab4ead79fade1c0d57a7af66ab4ead7c2c2eb7b11a9130000000000000000000000000000000000000000000000000000000000000000']
+	 *       topics: ['0xfd43ade1c09fade1c0d57a7af66ab4ead7c2c2eb7b11a91ffdd57a7af66ab4eac0d57a7af66ab4ead7c2c2eb7b11a91ffdd57a7af66ab4eafd43ade1c09fade1', '0x7f9fade1c0d57a7af66ab4ead79fade1c0d57a7af66ab4ead7c2c2eb7b11a9130000000000000000000000000000000000000000000000000000000000000000']
 	 *   },
 	 *   event: 'MyEvent',
-	 *   signature: '0xfd43ade1c09fade1c0d57a7af66ab4ead7c2c2eb7b11a91ffdd57a7af66ab4ea',
+	 *   signature: '0xfd43ade1c09fade1c0d57a7af66ab4ead7c2c2eb7b11a91ffdd57a7af66ab4eac0d57a7af66ab4ead7c2c2eb7b11a91ffdd57a7af66ab4eafd43ade1c09fade1',
 	 *   logIndex: 0,
 	 *   transactionIndex: 0,
 	 *   transactionHash: '0x7f9fade1c0d57a7af66ab4ead79fade1c0d57a7af66ab4ead7c2c2eb7b11a91385',
@@ -868,7 +868,7 @@ export class Contract<Abi extends ContractAbi>
 	 * compared through the ABI type of the input, so `{value: 20}`, `{value: '20'}` and
 	 * `{value: '0x14'}` match the same log, and a nullish filter value is a wildcard, as it is in
 	 * the topics sent to the node; indexed `string`, `bytes`, `function`, array and tuple values
-	 * are compared through their keccak256 topic. A log entry that is not an object, or a reply
+	 * are compared through their Keccak-512 topic. A log entry that is not an object, or a reply
 	 * that is not an array, is reported with a `ResponseError`. The logs are fetched in the node's
 	 * wire format and the decoded events are formatted with `returnFormat`, so
 	 * `FMT_BYTES.UINT8ARRAY` is usable here (P4-L-29).
@@ -928,23 +928,18 @@ export class Contract<Abi extends ContractAbi>
 
 	/**
 	 * The event fragment a `getPastEvents` key names: the event name (the first overload of that
-	 * name, as `contract.events.<name>`), the canonical signature, or the signature hash as the
-	 * 32-byte hash or the 64-byte topic (P4-L-26). Only event fragments qualify: a same-named
-	 * function used to be picked (L-60).
+	 * name, as `contract.events.<name>`), the canonical signature, or the signature hash: the
+	 * 64-byte Keccak-512 hash that is the event's topic (P4-L-26). Only event fragments qualify: a
+	 * same-named function used to be picked (L-60).
 	 */
 	private _findEventAbi(key: string): EventAbiWithSignature | undefined {
 		const events = this._jsonInterface.filter(isAbiEventFragment) as EventAbiWithSignature[];
-		// The hash key is accepted in both spellings: the 32-byte keccak of the signature and the
-		// 64-byte QRVM topic `encodeEventSignature` returns (the keccak right-padded with zeros).
-		const hashKey = /^0x[0-9a-fA-F]{64}$/.test(key)
-			? rightPad(key, TOPIC_HEX_LENGTH).toLowerCase()
-			: key.toLowerCase();
+		// The hash key is the 64-byte topic `encodeEventSignature` returns, in any letter case.
+		const hashKey = key.toLowerCase();
 		return (
 			events.find(event => event.name === key) ??
 			events.find(event => jsonInterfaceMethodToString(event) === key) ??
-			events.find(
-				event => rightPad(event.signature, TOPIC_HEX_LENGTH).toLowerCase() === hashKey,
-			)
+			events.find(event => event.signature.toLowerCase() === hashKey)
 		);
 	}
 
@@ -976,7 +971,7 @@ export class Contract<Abi extends ContractAbi>
 		// The node already filtered by address and signature; a log that does not match is
 		// not this contract's event and must not be labelled as one (I-13).
 		const expectedAddress = typeof address === 'string' ? address.toLowerCase() : undefined;
-		const signatureTopic = rightPad(abi.signature, TOPIC_HEX_LENGTH).toLowerCase();
+		const signatureTopic = abi.signature.toLowerCase();
 		const expectedTopic =
 			abi.name === ALL_EVENTS ||
 			abi.anonymous ||

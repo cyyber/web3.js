@@ -15,7 +15,7 @@ You should have received a copy of the GNU Lesser General Public License
 along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-import { bytesToHex, format, hexToBytes, isNullish, keccak256, rightPad } from '@theqrl/web3-utils';
+import { bytesToHex, format, hexToBytes, isNullish, keccak512 } from '@theqrl/web3-utils';
 import { isAddressString } from '@theqrl/web3-validator';
 
 import {
@@ -53,7 +53,7 @@ import { blockSchema, logSchema } from '@theqrl/web3-qrl';
 
 import { AbiError, ResponseError, Web3ContractError } from '@theqrl/web3-errors';
 
-import { ALL_EVENTS, TOPIC_HEX_LENGTH } from './constants.js';
+import { ALL_EVENTS } from './constants.js';
 import { ContractOptions, EventLog } from './types.js';
 
 type Writeable<T> = { -readonly [P in keyof T]: T[P] };
@@ -61,9 +61,6 @@ type Writeable<T> = { -readonly [P in keyof T]: T[P] };
 /** The QRVM ABI word is 64 bytes: 128 hex characters. */
 const WORD_HEX_LENGTH = 128;
 const ARRAY_SUFFIX = /\[(\d*)\]$/;
-
-/** A 32-byte keccak digest is stored in the HIGH half of the 64-byte topic. */
-const hashToTopic = (hash: string): HexString => rightPad(hash, TOPIC_HEX_LENGTH);
 
 const isPlainObject = (value: unknown): value is Record<string, unknown> =>
 	typeof value === 'object' &&
@@ -73,7 +70,7 @@ const isPlainObject = (value: unknown): value is Record<string, unknown> =>
 
 const encodeIndexedStringTopic = (value: unknown): HexString => {
 	encodeParameter('string', value);
-	return hashToTopic(keccak256(new TextEncoder().encode(value as string)));
+	return keccak512(new TextEncoder().encode(value as string));
 };
 
 const normalizeBytesValue = (value: unknown): Uint8Array => {
@@ -87,12 +84,12 @@ const normalizeBytesValue = (value: unknown): Uint8Array => {
 };
 
 const encodeIndexedBytesTopic = (value: unknown): HexString =>
-	hashToTopic(keccak256(normalizeBytesValue(value)));
+	keccak512(normalizeBytesValue(value));
 
 const encodeIndexedFunctionTopic = (value: unknown): HexString => {
 	encodeParameter('function', value);
 	// Indexed functions hash the compact 64-byte address and 4-byte selector.
-	return hashToTopic(keccak256(value as Bytes));
+	return keccak512(value as Bytes);
 };
 
 /**
@@ -166,7 +163,7 @@ const encodeInPlace = (input: AbiParameter, value: unknown, path: string): strin
 };
 
 /**
- * Whether the topic the QRVM stores for an indexed input of this type is a keccak256 digest
+ * Whether the topic the QRVM stores for an indexed input of this type is a Keccak-512 digest
  * rather than the value itself: `string`, `bytes`, `function`, arrays and tuples.
  */
 export const isIndexedHashType = (type: string): boolean =>
@@ -181,10 +178,10 @@ export const isIndexedHashType = (type: string): boolean =>
  * for it, following the Hyperion compiler:
  *
  * - value types (`uintN`, `intN`, `address`, `bool`, `bytesN`) are their ABI word;
- * - `string` and `bytes` are `keccak256` of the raw bytes, `function` is `keccak256` of the
- *   68-byte address plus selector, arrays and tuples are `keccak256` of their in-place
- *   encoding (64-byte-word packed elements, no offsets, no length words); the 32-byte digest
- *   sits in the high half of the topic (L-71).
+ * - `string` and `bytes` are `keccak512` of the raw bytes, `function` is `keccak512` of the
+ *   68-byte address plus selector, arrays and tuples are `keccak512` of their in-place
+ *   encoding (64-byte-word packed elements, no offsets, no length words); the 64-byte digest
+ *   is the whole topic (L-71).
  *
  * @param input - The event input (its `type`, and `components` for tuples).
  * @param value - The value to encode.
@@ -203,9 +200,7 @@ export const encodeIndexedTopic = (input: AbiParameter, value: unknown): HexStri
 	}
 	if (input.type === 'tuple' || ARRAY_SUFFIX.test(input.type)) {
 		const packed = encodeInPlace(input, value, input.name || input.type);
-		return hashToTopic(
-			keccak256(packed === '' ? new Uint8Array(0) : hexToBytes(`0x${packed}`)),
-		);
+		return keccak512(packed === '' ? new Uint8Array(0) : hexToBytes(`0x${packed}`));
 	}
 	return encodeParameter(input.type, value);
 };
@@ -274,8 +269,7 @@ export const eventFilterNeedsBroadTopics = (
 	const layouts = [event, ...jsonInterface.filter(isAbiEventFragment)].filter(
 		candidate =>
 			Boolean(candidate.anonymous) === Boolean(event.anonymous) &&
-			rightPad(eventSignature(candidate), TOPIC_HEX_LENGTH).toLowerCase() ===
-				rightPad(eventSignature(event), TOPIC_HEX_LENGTH).toLowerCase() &&
+			eventSignature(candidate).toLowerCase() === eventSignature(event).toLowerCase() &&
 			keys.every(key => candidate.inputs?.some(input => input.name === key)),
 	);
 	if (layouts.length < 2) return false;
@@ -308,8 +302,7 @@ export const matchesEventFilter = (
 			if (input.indexed && isIndexedHashType(input.type)) {
 				return (
 					typeof actual === 'string' &&
-					rightPad(actual, TOPIC_HEX_LENGTH).toLowerCase() ===
-						encodeIndexedTopic(input, expected).toLowerCase()
+					actual.toLowerCase() === encodeIndexedTopic(input, expected).toLowerCase()
 				);
 			}
 			const expectedWord = encodeParameter(input, expected);
@@ -352,8 +345,8 @@ export const encodeEventABI = (
 			candidate.name !== ALL_EVENTS &&
 			(event.name === ALL_EVENTS ||
 				(Boolean(candidate.anonymous) === Boolean(event.anonymous) &&
-					rightPad(eventSignature(candidate), TOPIC_HEX_LENGTH).toLowerCase() ===
-						rightPad(eventSignature(event), TOPIC_HEX_LENGTH).toLowerCase())),
+					eventSignature(candidate).toLowerCase() ===
+						eventSignature(event).toLowerCase())),
 	);
 	for (const key of keys) {
 		if (!layouts.some(layout => layout.inputs?.some(input => input.name === key))) {
@@ -383,11 +376,7 @@ export const encodeEventABI = (
 							isNullish(topic) ||
 							(!layout.anonymous &&
 								typeof topic === 'string' &&
-								topic.toLowerCase() ===
-									rightPad(
-										eventSignature(layout),
-										TOPIC_HEX_LENGTH,
-									).toLowerCase()),
+								topic.toLowerCase() === eventSignature(layout).toLowerCase()),
 					)),
 		);
 		for (const layout of filterLayouts) {
@@ -426,12 +415,7 @@ export const encodeEventABI = (
 		opts.topics = [];
 		// add event signature
 		if (event && !event.anonymous && event.name !== ALL_EVENTS) {
-			opts.topics.push(
-				rightPad(
-					event.signature ?? encodeEventSignature(jsonInterfaceMethodToString(event)),
-					TOPIC_HEX_LENGTH,
-				),
-			);
+			opts.topics.push(eventSignature(event));
 		}
 
 		// add event topics (indexed arguments)
@@ -533,7 +517,7 @@ export const selectEventABI = (
 			!j.anonymous &&
 			j.name !== ALL_EVENTS &&
 			topic0 !== undefined &&
-			rightPad(eventSignature(j), TOPIC_HEX_LENGTH).toLowerCase() === topic0,
+			eventSignature(j).toLowerCase() === topic0,
 	) as (AbiEventFragment & { signature?: HexString })[];
 	if (modifiedEvent.anonymous && candidates.length > 0) {
 		throw new EventTopicCountError(
@@ -542,8 +526,7 @@ export const selectEventABI = (
 	}
 	if (
 		modifiedEvent.name === ALL_EVENTS ||
-		(!modifiedEvent.anonymous &&
-			rightPad(eventSignature(modifiedEvent), TOPIC_HEX_LENGTH).toLowerCase() === topic0)
+		(!modifiedEvent.anonymous && eventSignature(modifiedEvent).toLowerCase() === topic0)
 	) {
 		const matched =
 			candidates.find(
@@ -590,7 +573,7 @@ export const decodeEventABI = (
 		signature:
 			modifiedEvent.anonymous || topics.length === 0 || typeof topics[0] !== 'string'
 				? undefined
-				: topics[0].slice(0, 66),
+				: topics[0],
 
 		raw: {
 			data: data.data,
