@@ -2,9 +2,9 @@
 
 `hyperion-0.4.0.json` holds ABI conformance vectors for a Hyperion that derives
 function selectors, error selectors and event topics with Keccak-512 (Hyperion
-commit `0d9926a6`): a selector is the first 4 bytes of the hash of the signature
-and an event topic is the whole 64-byte hash. It replaces `hyperion-0.3.1.json`,
-whose selectors and topics were Keccak-256 ones.
+0.4.0, since commit `0d9926a6`): a selector is the first 4 bytes of the hash of
+the signature and an event topic is the whole 64-byte hash. It replaces
+`hyperion-0.3.1.json`, whose selectors and topics were Keccak-256 ones.
 
 The file is a copy of go-qrl's `accounts/abi/testdata/hyperion-0.4.0.json` at
 commit `ae7ac66b2d914c9a2d6b1b4fa7a6af4f0cccdbc6`, where
@@ -13,19 +13,19 @@ Keep the two copies identical.
 
 The fixture was compiled from `AbiCompatibility.hyp` using
 `0.4.0-ci.2026.10.17+commit.c6b6db4b.Linux.g++` with optimization enabled (200
-runs). That is a development build, not a release, as the `compilerNote` field
-of the JSON records. The complete compiler input, the compiler's ABI, the
-deployed bytecode and the method selectors are stored in the JSON. Every
-expected byte was obtained by executing that bytecode in go-qrl's VM at the
-commit named in `vm` (`706988a402959859e099cfe926f8f27c26cef6bd`). None comes
-from an SDK encoder.
+runs). That is a development build from before the 0.4.0 release, as the
+`compilerNote` field of the JSON records. The complete compiler input, the
+compiler's ABI, the deployed bytecode and the method selectors are stored in
+the JSON. Every expected byte was obtained by executing that bytecode in
+go-qrl's VM at the commit named in `vm`
+(`706988a402959859e099cfe926f8f27c26cef6bd`). None comes from an SDK encoder.
 
-The fixture cannot be regenerated with the pinned `@theqrl/hypc` yet. Version
-0.3.1, the latest release, predates the Keccak-512 change, and the source's
-`pragma hyperion >0.3.1` makes it refuse to compile rather than produce
-Keccak-256 selectors. Once a release carries the change, update the pin,
-regenerate, and take the new file to go-qrl as well; the `compilerNote` field
-then goes away.
+The pinned `@theqrl/hypc` 0.4.0 is the first release with the Keccak-512 change
+and compiles the source. Version 0.3.1 refused it, because of the source's
+`pragma hyperion >0.3.1`, rather than produce Keccak-256 selectors. The
+committed file is still the one from the development build, so that it stays
+identical to go-qrl's copy. Regenerate it together with go-qrl's; the
+`compilerNote` field then goes away.
 
 To regenerate, edit `AbiCompatibility.hyp` or the case list in
 `scripts/abi-fixture/generate.js` and run, with Go and a go-qrl checkout:

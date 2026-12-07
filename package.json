@@ -86,7 +86,7 @@
 		"@semantic-release/github": "12.0.11",
 		"@semantic-release/release-notes-generator": "14.1.1",
 		"@theqrl/eslint-config-base-web3": "workspace:*",
-		"@theqrl/hypc": "0.3.1",
+		"@theqrl/hypc": "0.4.0",
 		"@theqrl/qrl-contracts": "0.2.0",
 		"@types/jest": "30.0.0",
 		"@types/node": "26.6.6",

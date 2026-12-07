@@ -86,11 +86,11 @@ In this step, we will use the Hyperion Compiler (@theqrl/hypc) to compile the Hy
 First, install the `@theqrl/hypc` package using npm.
 
 :::note
-📝 Specify a version for the compiler that is compatible with the version you specified in the .hyp file above (with `pragma hyperion ^0.8.0;`):
+📝 Use Hyperion 0.4.0 or later. This version of web3.js calls functions by their Keccak-512 selectors, which a contract compiled by Hyperion 0.3.1 or earlier does not answer to. The `pragma hyperion >=0.0;` of the .hyp file above accepts any version:
 :::
 
 ```
-npm install @theqrl/hypc@0.8.0
+npm install @theqrl/hypc@0.4.0
 ```
 
 Next, create a new file called `compile.js` in your project directory and add the following code to it:

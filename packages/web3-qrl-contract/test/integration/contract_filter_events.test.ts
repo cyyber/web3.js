@@ -15,7 +15,7 @@ You should have received a copy of the GNU Lesser General Public License
 along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-import { sha3Raw, toBigInt } from '@theqrl/web3-utils';
+import { keccak512, toBigInt } from '@theqrl/web3-utils';
 import { Contract } from '../../src';
 import { SQRCTF1TokenAbi, SQRCTF1TokenBytecode } from '../shared_fixtures/build/SQRCTF1Token';
 import { BasicAbi, BasicBytecode } from '../shared_fixtures/build/Basic';
@@ -276,8 +276,9 @@ describe('contract getPastEvent filter', () => {
 
 			const event = res[0];
 			expect(event).toBeDefined();
+			// The topic of an indexed string is the Keccak-512 hash of its UTF-8 bytes.
 			expect(event.returnValues.str).toBe(
-				'0x3f6d5d7b72c0059e2ecac56fd4adeefb2cff23aa41d13170f78ea6bf81e6e0ca',
+				'0x5923273bba41116f255d22fb987186aae9b1c146d0cb64face9ecc7f99895db3a3f4be987564b975bd157cdd8a69485f7127662c483baf9c9bf4c6de546849d8',
 			);
 			expect(event.returnValues.val).toBe(BigInt(4));
 			expect(event.returnValues.flag).toBeTruthy();
@@ -290,7 +291,7 @@ describe('contract getPastEvent filter', () => {
 			})) as EventLog[];
 
 			expect(events).toHaveLength(1);
-			expect(events[0]?.returnValues.value).toBe(sha3Raw('0x0102'));
+			expect(events[0]?.returnValues.value).toBe(keccak512('0x0102'));
 		});
 
 		it('should filter all events using indexed bytes', async () => {
@@ -301,7 +302,7 @@ describe('contract getPastEvent filter', () => {
 
 			expect(events).toHaveLength(1);
 			expect(events[0]?.event).toBe('IndexedBytesEvent');
-			expect(events[0]?.returnValues.value).toBe(sha3Raw('0x0102'));
+			expect(events[0]?.returnValues.value).toBe(keccak512('0x0102'));
 		});
 	});
 });
