@@ -105,8 +105,8 @@ importers:
         specifier: workspace:*
         version: link:tools/eslint-config-base-web3
       '@theqrl/hypc':
-        specifier: 0.3.1
-        version: 0.3.1
+        specifier: 0.4.0
+        version: 0.4.0
       '@theqrl/qrl-contracts':
         specifier: 0.2.0
         version: 0.2.0
@@ -3506,8 +3506,8 @@ packages:
     resolution: {integrity: sha512-+PmQX0PiAYPMeVYe237LJAYvOMYW1j2rH5YROyS3b4CTVJum34HfRvKvAzozHAQG0TnHNdUfY9nCeUyRAs//cw==}
     engines: {node: '>=14.16'}
 
-  '@theqrl/hypc@0.3.1':
-    resolution: {integrity: sha512-Lru++G93QA77uPFzve3CiiEF+8KZhxOKTaiRZvHxFYMuLS9pEKNnym7lr6mkFjSqsqGVypU6+sX/956ne07zqw==}
+  '@theqrl/hypc@0.4.0':
+    resolution: {integrity: sha512-kfYn3SkCLSEfnuE8LUD2PiBo0aJzN6zKo0/Uln1Lpxm0rhfMWEEr/OHqP+JzJo0LNkDsXJvmm02tWSg2XqybnQ==}
     engines: {node: '>=22.12.0'}
     hasBin: true
 
@@ -6619,8 +6619,8 @@ packages:
   jquery@3.7.1:
     resolution: {integrity: sha512-m4avr8yL8kmFN8psrbFFFmB/If14iN5o9nw/NgnnM+kybDJpRsAynV2BsfpTYrTRysYUdADVD7CkUUizgkpLfg==}
 
-  js-sha3@0.13.0:
-    resolution: {integrity: sha512-v2qy9Guw8XMOYFauObtG1kXLfut7AcSRgBP2rq4R14gVFAO2fW5kjcHcPWkA2IUDbY0cGGZypDMUuP/kkbvNGw==}
+  js-sha3@0.16.0:
+    resolution: {integrity: sha512-JRX4j6MyBd5Tj1wY5shMddApVCkIOrkQsWnX7ytlH+6CyDRB4N7+PR5jJx+HaBVNKD0iCqnbGT0i6gPwSaeb+g==}
 
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
@@ -13290,13 +13290,13 @@ snapshots:
     dependencies:
       defer-to-connect: 2.0.1
 
-  '@theqrl/hypc@0.3.1':
+  '@theqrl/hypc@0.4.0':
     dependencies:
       command-exists: 1.2.9
       commander: 15.1.0
       follow-redirects: 1.16.2
-      js-sha3: 0.13.0
-      semver: 7.8.5
+      js-sha3: 0.16.0
+      semver: 7.8.6
       tmp: 0.2.7
     transitivePeerDependencies:
       - debug
@@ -16893,7 +16893,7 @@ snapshots:
 
   jquery@3.7.1: {}
 
-  js-sha3@0.13.0: {}
+  js-sha3@0.16.0: {}
 
   js-tokens@4.0.0: {}
 
