@@ -37,6 +37,8 @@ export type HexString256Bytes = HexString;
 export type Uint = HexString;
 // Hex encoded unsigned integer 32 bytes
 export type Uint256 = HexString;
+// Hex encoded unsigned integer 64 bytes: a QRVM word, such as a storage slot
+export type Uint512 = HexString;
 // Q-prefixed hex encoded address
 export type Address = QPrefixedHexString;
 
@@ -265,7 +267,8 @@ export interface Filter {
 
 export interface AccessListEntry {
 	readonly address?: Address;
-	readonly storageKeys?: HexString32Bytes[];
+	/** 64-byte storage keys: go-qrl's access-list tuple carries `[]common.Hash512`. */
+	readonly storageKeys?: HexString64Bytes[];
 }
 export type AccessList = AccessListEntry[];
 
@@ -454,15 +457,19 @@ export interface FeeHistoryBase<NumberType> {
 export type FeeHistory = FeeHistoryBase<Numbers>;
 
 export interface StorageProof {
+	/** The 64-byte storage key that was asked for. */
 	readonly key: Bytes;
+	/** The 64-byte word stored under the key. */
 	readonly value: Numbers;
 	readonly proof: Bytes[];
 }
 
 export interface AccountObject {
 	readonly balance: Numbers;
+	/** The Keccak-512 hash of the account's code, 64 bytes. */
 	readonly codeHash: Bytes;
 	readonly nonce: Numbers;
+	/** The root of the account's storage trie, a 64-byte Keccak-512 hash. */
 	readonly storageHash: Bytes;
 	readonly accountProof: Bytes[];
 	readonly storageProof: StorageProof[];

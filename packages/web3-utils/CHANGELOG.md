@@ -49,6 +49,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Breaking:** `ValueTypes` and `toHex(value, true)` report `uint512` / `int512` for numeric inputs instead of `uint256` / `int256`.
 
 - **Breaking:** Packed encoding and `hyperionSha3` treat bare `uint`, `int`, and inferred integers as 512-bit values, matching Hyperion 0.3.1. `hyperionSha3(1)` therefore hashes one 64-byte word. Use explicit `uint256` or `int256` for a 32-byte packed value, as Hyperion 0.2.0 produced for the bare names.
+- **Breaking:** `getStorageSlotNumForLongString` returns `keccak512` of the slot as a 64-byte word: the 64-byte storage key under which a contract compiled by Hyperion 0.4.0 keeps the data of a long `string` or `bytes`. It returned the 32-byte Keccak-256 hash.
 - Packed integer array elements now occupy 64-byte VM words, including sign extension for negative values.
 
 ### Added

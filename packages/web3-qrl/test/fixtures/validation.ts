@@ -50,6 +50,7 @@ export const isBaseTransactionValidData: [BaseTransactionAPI, true][] = [
 	],
 ];
 
+// A storage key is 64 bytes, go-qrl's `common.StorageKey`.
 export const isAccessListEntryValidData: [AccessListEntry, true][] = [
 	[{}, true],
 	[
@@ -61,8 +62,8 @@ export const isAccessListEntryValidData: [AccessListEntry, true][] = [
 	[
 		{
 			storageKeys: [
-				'0x22f30f0608f88c510de0016370f1525b330e5839026bdff93f9ceef24d2275e6',
-				'0x63a01bba0d4f0ad913a241aed52f5c55807be35f554536abd1e451d4e6515b29',
+				'0xf9f9eb9ec7d3702a99c3fc3b833198efecb2b9a79b8767a5be54677c7d792b475c53b915275dd885297f70c1b2786ecfdef744fe4f467412cf13578bdfcf2253',
+				'0x693a68523d1b2c48c6341a6b523847d88a013ea3b6a4f21d5f8d1fa4eccee4faf986dd91808f266970abb5c2b9ab58c27313cd86864037472387b1565b413f51',
 			],
 		},
 		true,
@@ -71,11 +72,22 @@ export const isAccessListEntryValidData: [AccessListEntry, true][] = [
 		{
 			address: 'Q9Fa83f21CE9bd493B02D7460E03d82D44a77B4612d8B6a0Acc94655106Fbb96152d3E16a0ba414C368653BaE2fe868cB109c05727Ca47148114749451afb7Cc1',
 			storageKeys: [
-				'0x22f30f0608f88c510de0016370f1525b330e5839026bdff93f9ceef24d2275e6',
-				'0x63a01bba0d4f0ad913a241aed52f5c55807be35f554536abd1e451d4e6515b29',
+				'0xf9f9eb9ec7d3702a99c3fc3b833198efecb2b9a79b8767a5be54677c7d792b475c53b915275dd885297f70c1b2786ecfdef744fe4f467412cf13578bdfcf2253',
+				'0x693a68523d1b2c48c6341a6b523847d88a013ea3b6a4f21d5f8d1fa4eccee4faf986dd91808f266970abb5c2b9ab58c27313cd86864037472387b1565b413f51',
 			],
 		},
 		true,
+	],
+];
+
+export const isAccessListEntryInvalidData: [string, AccessListEntry][] = [
+	['a 32-byte storage key', { storageKeys: [`0x${'11'.repeat(32)}`] }],
+	['a 63-byte storage key', { storageKeys: [`0x${'11'.repeat(63)}`] }],
+	['a 65-byte storage key', { storageKeys: [`0x${'11'.repeat(65)}`] }],
+	['a storage key without the 0x prefix', { storageKeys: ['11'.repeat(64)] }],
+	[
+		'a short storage key after a valid one',
+		{ storageKeys: [`0x${'11'.repeat(64)}`, `0x${'11'.repeat(32)}`] },
 	],
 ];
 

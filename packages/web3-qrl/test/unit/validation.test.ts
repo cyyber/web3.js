@@ -30,6 +30,7 @@ import {
 	validateFeeMarketGas,
 } from '../../src/validation';
 import {
+	isAccessListEntryInvalidData,
 	isAccessListEntryValidData,
 	isAccessListValidData,
 	isBaseTransactionValidData,
@@ -63,6 +64,11 @@ describe('validation', () => {
 	describe('isAccessListEntry', () => {
 		it.each(isAccessListEntryValidData)('%s', (input, output) => {
 			expect(isAccessListEntry(input)).toEqual(output);
+		});
+
+		it.each(isAccessListEntryInvalidData)('rejects %s', (_, input) => {
+			expect(isAccessListEntry(input)).toBe(false);
+			expect(isAccessList([input])).toBe(false);
 		});
 	});
 	describe('isAccessList', () => {

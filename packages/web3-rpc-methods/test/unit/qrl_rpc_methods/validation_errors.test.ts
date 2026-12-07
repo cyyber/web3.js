@@ -24,7 +24,8 @@ import { qrlRpcMethods } from '../../../src/index';
 // prove that malformed caller input ends in a typed Web3ValidatorError, not a raw TypeError.
 
 const address = `Q${'00'.repeat(64)}`;
-const storageKey = `0x${'ab'.repeat(32)}`;
+// A storage key is 64 bytes, go-qrl's `common.StorageKey`.
+const storageKey = `0x${'ab'.repeat(64)}`;
 
 describe('caller input that used to escape as a raw TypeError (L-26)', () => {
 	let requestManager: Web3RequestManager;
@@ -85,7 +86,8 @@ describe('caller input that used to escape as a raw TypeError (L-26)', () => {
 	describe('getProof', () => {
 		it.each([
 			['a 4-byte key', ['0xabababab']],
-			['a 33-byte key', [`0x${'ab'.repeat(33)}`]],
+			['a 32-byte key', [`0x${'ab'.repeat(32)}`]],
+			['a 65-byte key', [`0x${'ab'.repeat(65)}`]],
 			['a valid key next to a short key', [storageKey, '0x12']],
 			['a non-hex key', ['zz']],
 		])('rejects %s in storageKeys with a Web3ValidatorError (L-26)', async (_, storageKeys) => {

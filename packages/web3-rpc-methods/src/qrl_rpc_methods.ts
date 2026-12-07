@@ -19,14 +19,13 @@ import {
 	Address,
 	BlockNumberOrTag,
 	Filter,
-	HexString32Bytes,
 	HexString64Bytes,
 	HexStringBytes,
 	QRLTypedData,
 	TransactionCallAPI,
 	TransactionWithSenderAPI,
 	Uint,
-	Uint256,
+	Uint512,
 	Web3QRLExecutionAPI,
 } from '@theqrl/web3-types';
 import { validator, Web3ValidatorError } from '@theqrl/web3-validator';
@@ -82,7 +81,7 @@ export async function getBalance(
 export async function getStorageAt(
 	requestManager: Web3RequestManager,
 	address: Address,
-	storageSlot: Uint256,
+	storageSlot: Uint512,
 	blockNumber: BlockNumberOrTag,
 ) {
 	validator.validate(['address', 'hex', 'blockNumberOrTag'], [address, storageSlot, blockNumber]);
@@ -453,23 +452,23 @@ export async function getChainId(requestManager: Web3RequestManager<Web3QRLExecu
 /**
  * Requests the account and storage proofs for `address`.
  *
- * Every storage key must be a 32-byte hex string: the `bytes32[]` schema only checks the array
- * shape, so each element is validated on its own and a short or long key throws a
- * {@link Web3ValidatorError} (L-26).
+ * Every storage key must be a 64-byte hex string, go-qrl's `common.StorageKey`: the `bytes64[]`
+ * schema only checks the array shape, so each element is validated on its own and a short or
+ * long key throws a {@link Web3ValidatorError} (L-26).
  */
 export async function getProof(
 	requestManager: Web3RequestManager<Web3QRLExecutionAPI>,
 	address: Address,
-	storageKeys: HexString32Bytes[],
+	storageKeys: HexString64Bytes[],
 	blockNumber: BlockNumberOrTag,
 ) {
 	validator.validate(
-		['address', 'bytes32[]', 'blockNumberOrTag'],
+		['address', 'bytes64[]', 'blockNumberOrTag'],
 		[address, storageKeys, blockNumber],
 	);
 
 	for (const storageKey of storageKeys) {
-		validator.validate(['bytes32'], [storageKey]);
+		validator.validate(['bytes64'], [storageKey]);
 	}
 
 	return requestManager.send({

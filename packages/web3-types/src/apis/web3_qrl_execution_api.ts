@@ -21,7 +21,7 @@ import {
 	BlockNumberOrTag,
 	QRLTypedData,
 	HexString256Bytes,
-	HexString32Bytes,
+	HexString64Bytes,
 	TransactionInfo,
 	Uint,
 } from '../qrl_types.js';
@@ -40,7 +40,7 @@ export type Web3QRLExecutionAPI = QRLExecutionAPI & {
 	// https://github.com/ethereum/EIPs/blob/master/EIPS/eip-1186.md
 	qrl_getProof: (
 		address: Address,
-		storageKeys: HexString32Bytes[],
+		storageKeys: HexString64Bytes[],
 		blockNumber: BlockNumberOrTag,
 	) => AccountObject;
 

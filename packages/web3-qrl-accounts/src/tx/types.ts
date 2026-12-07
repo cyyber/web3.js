@@ -62,11 +62,13 @@ export interface TxOptions {
 
 export type AccessListItem = {
 	address: QPrefixedHexString;
+	/** 64-byte storage keys, as `0x`-prefixed hex strings. */
 	storageKeys: PrefixedHexString[];
 };
 
 /*
- * An Access List as a tuple of [address: Uint8Array, storageKeys: Uint8Array[]]
+ * An Access List as a tuple of [address: Uint8Array, storageKeys: Uint8Array[]]; every storage
+ * key is 64 bytes.
  */
 export type AccessListUint8ArrayItem = [Uint8Array, Uint8Array[]];
 export type AccessListUint8Array = AccessListUint8ArrayItem[];

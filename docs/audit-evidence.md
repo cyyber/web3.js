@@ -245,14 +245,17 @@ verified after IPC testing. No package was published during this verification.
 
 ### VM64 storage-key width
 
-Access-list keys remain **32 bytes**. go-qrl's
-[`AccessTuple.StorageKeys`](https://github.com/theQRL/go-qrl/blob/f3864c46b3f94662c514105da1efaf3466394fae/core/types/tx_dynamic_fee.go)
-is `[]common.Hash`, and
-[`common.HashLength`](https://github.com/theQRL/go-qrl/blob/f3864c46b3f94662c514105da1efaf3466394fae/common/types.go)
-is 32. `getStorageSlotNumForLongString` hashes a 64-byte VM word but returns a
-32-byte keccak digest. Storage **values**, addresses, and log topics are 64 bytes;
-their widths do not change the access-list key format. The contract access-list
-integration suite checks the RPC path against a node.
+Access-list keys are **64 bytes**. They were 32 bytes up to go-qrl 0.3.3
+(commit `f3864c46`), the revision this section first described. go-qrl moved
+to 512-bit storage keys and Keccak-512 state hashes in commit `8d15acf`:
+[`AccessTuple.StorageKeys`](https://github.com/theQRL/go-qrl/blob/62b85c79694680b6f5458471dd5af247047b8d0b/core/types/tx_dynamic_fee.go)
+is `[]common.Hash512`, and
+[`common.StorageKey`](https://github.com/theQRL/go-qrl/blob/62b85c79694680b6f5458471dd5af247047b8d0b/common/hash512.go)
+is a 64-byte `common.Hash512`. `getStorageSlotNumForLongString` hashes a 64-byte
+VM word with Keccak-512 and returns the whole 64-byte digest, as Hyperion 0.4.0
+does for the data of a long `string`. The code hash and the storage root that
+`qrl_getProof` returns are 64 bytes as well. The access-list and `getProof`
+integration suites check the RPC path against a node.
 
 ## Pass 6 remediation (2026-10-24)
 

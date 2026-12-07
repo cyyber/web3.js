@@ -132,8 +132,8 @@ describe('validateTransactionForSigning', () => {
 				Web3ValidatorError,
 			],
 			[
-				'accessList with a 33-byte storage key',
-				{ accessList: [{ address: valid.to, storageKeys: [`0x${'11'.repeat(33)}`] }] },
+				'accessList with a 65-byte storage key',
+				{ accessList: [{ address: valid.to, storageKeys: [`0x${'11'.repeat(65)}`] }] },
 				Web3ValidatorError,
 			],
 			[
@@ -156,7 +156,7 @@ describe('validateTransactionForSigning', () => {
 				validateTransactionForSigning(
 					withFields({
 						value: '0x',
-						accessList: [{ address: valid.to, storageKeys: [`0x${'11'.repeat(32)}`] }],
+						accessList: [{ address: valid.to, storageKeys: [`0x${'11'.repeat(64)}`] }],
 					}),
 				),
 			).toBeUndefined();

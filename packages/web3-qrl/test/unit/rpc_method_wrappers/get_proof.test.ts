@@ -101,6 +101,37 @@ describe('getProof', () => {
 			expect(result.storageProof[0].value).toBe(value);
 		},
 	);
+	// go-qrl hashes state with Keccak-512: the code hash and the storage root are 64 bytes.
+	it.each(['codeHash', 'storageHash'] as const)('rejects a 32-byte %s', async field => {
+		(qrlRpcMethods.getProof as jest.Mock).mockResolvedValue({
+			...mockRpcResponse,
+			[field]: `0x${'ab'.repeat(32)}`,
+		});
+		await expect(
+			getProof(web3Context, ...testData[0][1], DEFAULT_RETURN_FORMAT),
+		).rejects.toThrow(`expected a valid result.${field} (bytes64)`);
+	});
+	// A key that was asked for with fewer than 64 bytes comes back as a quantity.
+	it.each(['0x1', `0x${'ff'.repeat(63)}`, `0x${'ff'.repeat(64)}`])(
+		'accepts the storage key %s',
+		async key => {
+			(qrlRpcMethods.getProof as jest.Mock).mockResolvedValue({
+				...mockRpcResponse,
+				storageProof: [{ ...mockRpcResponse.storageProof[0], key }],
+			});
+			const result = await getProof(web3Context, ...testData[0][1], DEFAULT_RETURN_FORMAT);
+			expect(result.storageProof[0].key).toBe(key);
+		},
+	);
+	it('rejects a storage key beyond 64 bytes', async () => {
+		(qrlRpcMethods.getProof as jest.Mock).mockResolvedValue({
+			...mockRpcResponse,
+			storageProof: [{ ...mockRpcResponse.storageProof[0], key: `0x${'ff'.repeat(65)}` }],
+		});
+		await expect(
+			getProof(web3Context, ...testData[0][1], DEFAULT_RETURN_FORMAT),
+		).rejects.toThrow('expected a valid result.storageProof[].key');
+	});
 	it('rejects a storage quantity beyond 512 bits', async () => {
 		(qrlRpcMethods.getProof as jest.Mock).mockResolvedValue({
 			...mockRpcResponse,
