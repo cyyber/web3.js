@@ -85,7 +85,7 @@ This release is a major version. Every item below is described in detail further
 
 ### Added
 
-- A digest-pinned standalone go-qrl execution testnet launcher with Clef, hash archive state, HTTP/WS/IPC endpoints, and a shared two-CPU limit (`scripts/local_testnet/README.md`).
+- A standalone go-qrl execution testnet launcher, built from a pinned go-qrl commit, with Clef, hash archive state, HTTP/WS/IPC endpoints, and a shared two-CPU limit (`scripts/local_testnet/README.md`).
 - QRNS: `getText(name, key)`, `getName(address)` (reverse resolution, forward-verified) and `setAddress(name, address, txConfig)`.
 - `web3-errors`: `NodeChainIdMismatchError` (code 441), thrown when a supplied chain id does not match the connected node's.
 - `web3-qrl-accounts`: the `zond` hardfork gas table lists three more opcodes of go-qrl: `keccak512` at 60 gas and `keccak512Word` at 12 gas per 64-byte word for `KECCAK512` (`0x21`), `clz` at 5 gas for `CLZ` (`0x1e`), and `mcopy` at 3 gas for `MCOPY` (`0x5e`), which also pays `copy` per word. `common.param('gasPrices', name)` returned 0 for these names.

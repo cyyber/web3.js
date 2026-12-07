@@ -67,7 +67,7 @@ describe('contract', () => {
 						],
 					},
 				],
-				// Hyperion 0.4.0 fixture on go-qrl 0.4.0.
+				// Hyperion 0.4.0 fixture on go-qrl 62b85c79, the scripts/local_testnet build.
 				gasUsed: '0x8bea',
 			};
 
@@ -94,7 +94,7 @@ describe('contract', () => {
 						],
 					},
 				],
-				// Hyperion 0.4.0 fixture on go-qrl 0.4.0.
+				// Hyperion 0.4.0 fixture on go-qrl 62b85c79, the scripts/local_testnet build.
 				gasUsed: '0x67ea',
 			};
 

@@ -3,13 +3,33 @@
 ## Execution API checks with a two-CPU limit
 
 For Web3 integration checks, a standalone execution node can run without the
-beacon and validator services. It uses the published go-qrl 0.3.3 binaries at
-commit `f3864c46`, a digest-pinned image, the ten public accounts in
-`scripts/accounts.json`, and Clef signing rules restricted to those accounts.
+beacon and validator services. It runs go-qrl at commit
+[`62b85c79`](https://github.com/theQRL/go-qrl/commit/62b85c79694680b6f5458471dd5af247047b8d0b),
+with the ten public accounts in `scripts/accounts.json` and Clef signing rules
+restricted to those accounts.
 Hash-based archive storage retains historical state for `earliest` block queries.
 An Engine API driver produces blocks and advances finalized fork choice every
 32 blocks. This exercises the real execution client; consensus-client and
 validator behavior still requires the Kurtosis network below.
+
+That commit is on go-qrl `main`, after the 0.3.3 release, and still reports its
+version as `0.3.3-stable`. It has the Keccak-512 hashes and the 512-bit storage
+keys that the SDK follows. The published images stop at 0.3.3, which has
+neither: it answers `qrl_createAccessList` with 32-byte storage keys. The
+launcher therefore builds go-qrl's `Dockerfile.alltools` from the pinned commit
+on its first start and reuses the image, `web3-go-qrl:62b85c796946`, afterwards.
+The build:
+
+- runs on the launcher's two CPUs, with Docker's classic builder, because
+  BuildKit does not apply a CPU set to a build;
+- needs `git` and access to GitHub and Docker Hub;
+- took about five minutes on one CPU with the base images and Go modules already
+  in Docker's cache, and about half an hour without them;
+- leaves the untagged build stage, about 1.7 GB, in the local image store.
+
+To run another build, set `GO_QRL_IMAGE` to an image that contains `gqrl` and
+`clef`: one built from a local go-qrl checkout, or a published all-tools image
+once go-qrl releases one with 512-bit storage keys.
 
 On Linux AMD64, with Docker and the repository's Node/pnpm toolchain available,
 start it in a separate terminal:
@@ -18,7 +38,8 @@ start it in a separate terminal:
 bash scripts/local_testnet/start_execution_testnet.sh
 ```
 
-Wait for the `Ready:` message. The launcher and its container share CPUs 0 and 1,
+Wait for the `Ready:` message, which names the node's version and commit. The
+launcher and its container share CPUs 0 and 1,
 the container has a two-CPU quota, and `GOMAXPROCS=2` limits the Go clients. The
 HTTP, WS, and authenticated Engine API ports bind only to `127.0.0.1`. The
 launcher prints the temporary state directory, including its node/signer logs
@@ -64,6 +85,10 @@ The default network requires a Linux AMD64 Docker host. The go-qrl and genesis-g
 in this set are AMD64-only.
 
 `network_params.yaml` selects clients and helpers using published image tags.
+As of December 2026 the go-qrl tags below are release 0.3.3, which the SDK does
+not support: it answers 32-byte block hashes and storage keys. Until go-qrl
+publishes a newer image under those tags, run the integration suites against the
+standalone launcher above.
 
 | Service                               | Image                                         |
 | ------------------------------------- | --------------------------------------------- |

@@ -111,9 +111,9 @@ and `pnpm run pos:stop` afterwards) with the funded accounts from
 `scripts/accounts.json` available. Record the node version and the exact
 `WEB3_SYSTEM_TEST_*` values with the evidence.
 
-For execution-API checks without a consensus client, use the digest-pinned
-standalone backend in
-[`scripts/local_testnet/README.md`](../scripts/local_testnet/README.md#execution-api-checks-with-a-two-cpu-limit).
+For execution-API checks without a consensus client, use the standalone backend in
+[`scripts/local_testnet/README.md`](../scripts/local_testnet/README.md#execution-api-checks-with-a-two-cpu-limit),
+which builds go-qrl from a pinned commit.
 It provides the same public fixture accounts through Clef, real go-qrl HTTP/WS/IPC
 endpoints, and Engine API block production. Pin both the launcher and Jest to
 CPUs 0 and 1, use `--concurrency=1` for Turbo and `--runInBand` for Jest, and
