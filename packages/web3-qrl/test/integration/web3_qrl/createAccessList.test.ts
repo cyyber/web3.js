@@ -65,18 +65,18 @@ describeIf(getSystemTestBackend() === 'gqrl')('Web3QRL.createAccessList', () => 
 				{
 					address: greeterContractAddress,
 					storageKeys: [
-						'0x0000000000000000000000000000000000000000000000000000000000000001',
+						'0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001',
 					],
 				},
 			],
-			// Hyperion 0.2.0 fixture on go-qrl 0.3.3.
-			gasUsed: '0x71fe',
+			// Hyperion 0.4.0 fixture on go-qrl 62b85c79, the scripts/local_testnet build.
+			gasUsed: '0x67ea',
 		};
 
 		expect(response).toStrictEqual(expectedResponse);
 	});
 
-	test('accepts the node-generated 32-byte keys for a long string in VM64 storage', async () => {
+	test('accepts the node-generated 64-byte keys for a long string in VM64 storage', async () => {
 		const transaction: TransactionForAccessList = {
 			from: tempAcc.address,
 			to: greeterContractAddress,
@@ -93,7 +93,7 @@ describeIf(getSystemTestBackend() === 'gqrl')('Web3QRL.createAccessList', () => 
 		expect(result.accessList).toBeDefined();
 		const keys = result.accessList!.flatMap(entry => entry.storageKeys);
 		expect(keys).toContain(getStorageSlotNumForLongString(1));
-		for (const key of keys) expect(key).toMatch(/^0x[0-9a-f]{64}$/i);
+		for (const key of keys) expect(key).toMatch(/^0x[0-9a-f]{128}$/i);
 		const receipt = await web3QRL.sendTransaction({
 			...transaction,
 			type: 2,

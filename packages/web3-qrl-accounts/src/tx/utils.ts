@@ -19,7 +19,7 @@ import { bytesToHex, toHex } from '@theqrl/web3-utils';
 import { setLengthLeft, toUint8Array } from '../common/utils.js';
 import type { AccessList, AccessListUint8Array, AccessListItem } from './types.js';
 import { isAccessList } from './types.js';
-import { ADDRESS_BYTES } from './constants.js';
+import { ADDRESS_BYTES, STORAGE_KEY_BYTES } from './constants.js';
 
 import type { Common } from '../common/common.js';
 
@@ -127,9 +127,9 @@ export const verifyAccessList = (accessList: AccessListUint8Array) => {
 		}
 		// eslint-disable-next-line @typescript-eslint/prefer-for-of
 		for (let storageSlot = 0; storageSlot < storageSlots.length; storageSlot += 1) {
-			if (storageSlots[storageSlot].length !== 32) {
+			if (storageSlots[storageSlot].length !== STORAGE_KEY_BYTES) {
 				throw new Error(
-					'Invalid EIP-2930 transaction: storage slot length should be 32 bytes',
+					`Invalid EIP-2930 transaction: storage slot length should be ${STORAGE_KEY_BYTES} bytes`,
 				);
 			}
 		}
@@ -156,7 +156,7 @@ export const getAccessListJSON = (
 		// eslint-disable-next-line @typescript-eslint/prefer-for-of
 		for (let slot = 0; slot < storageSlots.length; slot += 1) {
 			const storageSlot = storageSlots[slot];
-			JSONItem.storageKeys.push(bytesToHex(setLengthLeft(storageSlot, 32)));
+			JSONItem.storageKeys.push(bytesToHex(setLengthLeft(storageSlot, STORAGE_KEY_BYTES)));
 		}
 		accessListJSON.push(JSONItem);
 	}

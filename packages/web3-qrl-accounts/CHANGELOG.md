@@ -24,6 +24,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Pre-scan serialized EIP-1559 RLP without recursion or payload copies before decoding. Limit serialized transactions to 16 MiB, four nested list levels (including storage-key lists), and 65,536 RLP items; reject violations with TransactionError. Recovery checks string size before hex conversion (P10-QRL-1).
 
+### Added
+
+- The `zond` hardfork gas table lists three more opcodes of go-qrl: `keccak512` at 60 gas and `keccak512Word` at 12 gas per 64-byte word for `KECCAK512` (`0x21`), `clz` at 5 gas for `CLZ` (`0x1e`), and `mcopy` at 3 gas for `MCOPY` (`0x5e`), which also pays `copy` per word. `common.param('gasPrices', name)` returned 0 for these names.
+
 ### Fixed
 
 - Calculate contract creation's initcode gas surcharge using 64-byte words, matching go-qrl. This avoids overcharging intrinsic gas and rejecting deployments with a valid gas limit.
@@ -34,6 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Breaking:** The `zond` hardfork gas table changes `depositroot` from 19,992 to 18,000 gas, adds `mldsa87Verify` at 125,000 gas, and raises `initialBaseFee` from 1 gwei to 100 gwei (`100000000000`).
 - **Breaking:** Transaction hashes and signing digests are Keccak-512, as in go-qrl. A transaction's `hash()` and `getMessageToSign()` return 64 bytes, `signTransaction` returns a 64-byte `messageHash` and `transactionHash`, and `hashMessage` and the `messageHash` of `sign` are `keccak512` of the `"\x19QRL Signed Message:\n"` envelope. Signatures over the earlier 32-byte digests do not verify.
 - **Breaking:** The `zond` hardfork gas table changes `modexpGquaddivisor` from 3 to 1: go-qrl prices the modexp precompile by EIP-7883, which has no divisor, since commit `6392e39`; earlier revisions, including release v0.3.3, divide by 3. The table adds `tstore` and `tload` at 100 gas (EIP-1153), `shake256` at 240 and `shake256Word` at 48 gas for the SHAKE256 precompile (`0x06`), and `xmssVerifyHash` at 96 gas for the XMSS verification precompile (`0x07`).
+- **Breaking:** An access-list storage key is 64 bytes, as in go-qrl, whose access-list tuple carries `[]common.Hash512`. `FeeMarketEIP1559Transaction` throws `storage slot length should be 64 bytes` for a key of any other length, 32 bytes included.
 
 ### Removed
 

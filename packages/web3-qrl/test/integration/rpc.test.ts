@@ -27,6 +27,7 @@ import { Contract, decodeEventABI } from '@theqrl/web3-qrl-contract';
 import {
 	hexToNumber,
 	hexToString,
+	keccak512,
 	numberToHex,
 	getStorageSlotNumForLongString,
 } from '@theqrl/web3-utils';
@@ -205,6 +206,42 @@ describe('rpc', () => {
 				.filter(d => d !== '\x00')
 				.join('');
 			expect(stringDataLong).toBe(str);
+		});
+
+		// go-qrl keeps contract storage under 64-byte keys and hashes state with Keccak-512: the
+		// code hash and the storage root of an account are 64 bytes.
+		it('getProof', async () => {
+			const address = contractDeployed.options.address as string;
+			const numberSlot = `0x${'0'.repeat(128)}`;
+			const boolSlot = `0x${'2'.padStart(128, '0')}`;
+
+			const proof = await web3QRL.getProof(address, [numberSlot, boolSlot], undefined, {
+				number: FMT_NUMBER.BIGINT,
+				bytes: FMT_BYTES.HEX,
+			});
+
+			expect(proof.codeHash).toBe(keccak512(await web3QRL.getCode(address)));
+			expect(proof.storageHash).toMatch(/^0x[0-9a-f]{128}$/);
+			expect(proof.accountProof.length).toBeGreaterThan(0);
+			expect(proof.storageProof.map(entry => entry.key)).toEqual([numberSlot, boolSlot]);
+			// The constructor stores 10 in the first slot.
+			expect(proof.storageProof[0].value).toBe(BigInt(10));
+			expect(proof.storageProof.map(entry => entry.value)).toEqual([
+				BigInt(await web3QRL.getStorageAt(address, numberSlot)),
+				BigInt(await web3QRL.getStorageAt(address, boolSlot)),
+			]);
+			for (const entry of proof.storageProof) {
+				expect(entry.proof.length).toBeGreaterThan(0);
+			}
+
+			// An account without code or storage: the hash of no code, the root of an empty trie.
+			const emptyAccount = await web3QRL.getProof(tempAcc.address, [], undefined, {
+				number: FMT_NUMBER.BIGINT,
+				bytes: FMT_BYTES.HEX,
+			});
+			expect(emptyAccount.codeHash).toBe(keccak512('0x'));
+			expect(emptyAccount.storageHash).toBe(keccak512('0x80'));
+			expect(emptyAccount.storageProof).toEqual([]);
 		});
 
 		it.each(Object.values(FMT_NUMBER))('getCode', async format => {

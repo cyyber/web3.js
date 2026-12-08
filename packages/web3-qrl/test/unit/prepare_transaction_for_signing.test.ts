@@ -122,6 +122,46 @@ describe('prepareTransactionForSigning', () => {
 			).rejects.toThrow(InvalidNumberError);
 		});
 
+		// A storage key is 64 bytes on QRL. The transaction is formatted before it is checked,
+		// so a shorter key is read as a slot number and left-padded; a longer one is refused.
+		it('left-pads an access-list storage key shorter than 64 bytes', async () => {
+			const qrljsTx = await prepareTransactionForSigning(
+				{
+					...expectedTransaction,
+					accessList: [
+						{
+							address: expectedAddress,
+							storageKeys: ['0x60a7', `0x${'11'.repeat(32)}`],
+						},
+					],
+				},
+				web3Context,
+				expectedSeed,
+				true,
+			);
+
+			expect((qrljsTx as FeeMarketEIP1559Transaction).AccessListJSON[0].storageKeys).toEqual([
+				`0x${'60a7'.padStart(128, '0')}`,
+				`0x${'00'.repeat(32)}${'11'.repeat(32)}`,
+			]);
+		});
+
+		it('rejects an access-list storage key longer than 64 bytes', async () => {
+			await expect(
+				prepareTransactionForSigning(
+					{
+						...expectedTransaction,
+						accessList: [
+							{ address: expectedAddress, storageKeys: [`0x${'11'.repeat(65)}`] },
+						],
+					},
+					web3Context,
+					expectedSeed,
+					true,
+				),
+			).rejects.toThrow('storageKeys: 64-byte hex string[]');
+		});
+
 		it('resolves a wallet index in `from` before checking it against the seed (I-12)', async () => {
 			const context = new Web3QRL({
 				provider: new HttpProvider('http://127.0.0.1'),

@@ -49,7 +49,7 @@ const txTypes = [
 ];
 
 const validAddress = hexToBytes('01'.repeat(64));
-const validSlot = hexToBytes('01'.repeat(32));
+const validSlot = hexToBytes('01'.repeat(64));
 const chainId = BigInt(1);
 
 describe('[FeeMarketEIP1559Transaction] -> EIP-2930 Compatibility', () => {
@@ -222,7 +222,7 @@ describe('[FeeMarketEIP1559Transaction] -> EIP-2930 Compatibility', () => {
 				[
 					validAddress,
 					[
-						hexToBytes('01'.repeat(31)), // Slot of 31 bytes instead of 32
+						hexToBytes('01'.repeat(63)), // Slot of 63 bytes instead of 64
 					],
 				],
 			];
@@ -230,6 +230,19 @@ describe('[FeeMarketEIP1559Transaction] -> EIP-2930 Compatibility', () => {
 			expect(() => {
 				txType.class.fromTxData({ chainId, accessList }, { common });
 			}).toThrow();
+
+			accessList = [
+				[
+					validAddress,
+					[
+						hexToBytes('01'.repeat(32)), // The 32-byte slot of an Ethereum access list
+					],
+				],
+			];
+
+			expect(() => {
+				txType.class.fromTxData({ chainId, accessList }, { common });
+			}).toThrow('storage slot length should be 64 bytes');
 
 			accessList = [[]]; // Address does not exist
 

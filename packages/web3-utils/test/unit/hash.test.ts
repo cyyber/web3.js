@@ -180,21 +180,35 @@ describe('hash', () => {
 	});
 
 	describe('getStorageSlotNumForLongString', () => {
-		it.each([1, '1'])('hashes slot %s as a 64-byte VM word', slot => {
-			expect(getStorageSlotNumForLongString(slot)).toBe(
-				'0xa6eef7e35abe7026729641147f7915573c7e97b47efa546f5f6e3230263bcb49',
-			);
+		// Hyperion 0.4.0 keeps the data of a long string from slot `keccak512(p)` on: the slot is
+		// hashed as a 64-byte word and all 64 bytes of the digest are the storage key.
+		const SLOT_1 =
+			'0xf9f9eb9ec7d3702a99c3fc3b833198efecb2b9a79b8767a5be54677c7d792b475c53b915275dd885297f70c1b2786ecfdef744fe4f467412cf13578bdfcf2253';
+		const SLOT_10 =
+			'0x693a68523d1b2c48c6341a6b523847d88a013ea3b6a4f21d5f8d1fa4eccee4faf986dd91808f266970abb5c2b9ab58c27313cd86864037472387b1565b413f51';
+		const SLOT_255 =
+			'0x4f1e8e2215aa8dac538843134838044aa7a5d05ced0d19e065e970f66794597c0d0180d7551692a327dc1484bc089e1e538efb7d0cc6a43904dd7400970fa437';
+
+		it.each([1, '1', '0x1'])('hashes slot %s as a 64-byte VM word', slot => {
+			expect(getStorageSlotNumForLongString(slot)).toBe(SLOT_1);
 		});
 
 		// Multi-digit numeric slots: the pre-image is hex, so slot 10 must hash 0x0a (not
 		// decimal text "10" read as 0x10). String slots are hex, so 'a' equals numeric 10.
 		it.each([
-			[10, '0x13da86008ba1c6922daee3e07db95305ef49ebced9f5467a0b8613fcc6b343e3'],
-			['a', '0x13da86008ba1c6922daee3e07db95305ef49ebced9f5467a0b8613fcc6b343e3'],
-			[255, '0x03d616f3758432b4d7452e2e9011612152589bfc903ce751686613c478b2af5f'],
-			['ff', '0x03d616f3758432b4d7452e2e9011612152589bfc903ce751686613c478b2af5f'],
+			[10, SLOT_10],
+			['a', SLOT_10],
+			[255, SLOT_255],
+			['ff', SLOT_255],
 		])('hashes multi-digit slot %s from a hex pre-image', (slot, expected) => {
 			expect(getStorageSlotNumForLongString(slot)).toBe(expected);
+		});
+
+		it('returns the Keccak-512 digest of the padded word, a 64-byte storage key', () => {
+			const key = getStorageSlotNumForLongString(1);
+
+			expect(key).toMatch(/^0x[0-9a-f]{128}$/);
+			expect(key).toBe(web3keccak512(`0x${'1'.padStart(128, '0')}`));
 		});
 	});
 

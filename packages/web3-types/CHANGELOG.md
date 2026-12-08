@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Breaking:** Block hashes are typed `HexString64Bytes`, following go-qrl's Keccak-512 block hashes: `BlockAPI`, `BlockHeaderOutput`, `BlockOutput.parentHash`, `TransactionInfoAPI.blockHash`, `LogsOutput.blockHash`, `Filter.blockHash` and the by-hash methods of `QRLExecutionAPI`. `FilterResultsAPI` admits 64-byte block hashes.
 - **Breaking:** `BlockHeaderOutput.prevRandao` is typed `HexString64Bytes`, following go-qrl's 64-byte `prevRandao`.
 - **Breaking:** Transaction hashes are typed `HexString64Bytes`, following go-qrl's Keccak-512 transaction hashes: `BaseTransactionAPI.hash`, `TransactionInfoAPI.hash`, `LogAPI`, `TransactionReceiptAPI`, `LogsOutput.transactionHash` and the transaction methods of `QRLExecutionAPI`. `FilterResultsAPI` no longer lists 32-byte hashes.
+- **Breaking:** Storage keys are typed `HexString64Bytes`, following go-qrl's 512-bit storage keys: `AccessListEntry.storageKeys` and the storage keys of `qrl_getProof`. The slot of `qrl_getStorageAt` is typed with the new `Uint512`.
 
 ### Removed
 

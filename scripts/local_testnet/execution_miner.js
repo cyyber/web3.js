@@ -18,7 +18,7 @@ along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 /* eslint-disable no-await-in-loop -- Payload production and fork choice must run sequentially. */
 /* eslint-disable no-null/no-null -- Engine API uses an explicit null payload-attributes parameter. */
 
-// Drive the published go-qrl Engine API with simulated fork choice (no consensus client).
+// Drive the go-qrl Engine API with simulated fork choice (no consensus client).
 const { createHmac, randomBytes } = require('node:crypto');
 const { readFileSync } = require('node:fs');
 const { setTimeout: sleep } = require('node:timers/promises');
@@ -95,7 +95,8 @@ async function main() {
 				state,
 				{
 					timestamp: '0x' + timestamp.toString(16),
-					prevRandao: '0x' + randomBytes(32).toString('hex'),
+					// 64 bytes: the Engine API of go-qrl takes prevRandao as a common.Hash512.
+					prevRandao: '0x' + randomBytes(64).toString('hex'),
 					suggestedFeeRecipient: accounts[0],
 					withdrawals: [],
 				},

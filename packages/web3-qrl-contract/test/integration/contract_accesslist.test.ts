@@ -63,11 +63,12 @@ describe('contract', () => {
 					{
 						address: deployedContract.options.address,
 						storageKeys: [
-							'0x0000000000000000000000000000000000000000000000000000000000000001',
+							'0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001',
 						],
 					},
 				],
-				gasUsed: '0xa5bf',
+				// Hyperion 0.4.0 fixture on go-qrl 62b85c79, the scripts/local_testnet build.
+				gasUsed: '0x8bea',
 			};
 
 			expect(accessList).toStrictEqual(accessListResult);
@@ -89,11 +90,12 @@ describe('contract', () => {
 					{
 						address: deployedContract.options.address,
 						storageKeys: [
-							'0x0000000000000000000000000000000000000000000000000000000000000001',
+							'0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001',
 						],
 					},
 				],
-				gasUsed: '0x74b3',
+				// Hyperion 0.4.0 fixture on go-qrl 62b85c79, the scripts/local_testnet build.
+				gasUsed: '0x67ea',
 			};
 
 			expect(accessList).toStrictEqual(accessListResult);

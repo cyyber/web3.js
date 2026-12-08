@@ -39,7 +39,7 @@ common._chainParams.chainId = 4;
 const TWO_POW256 = BigInt('0x10000000000000000000000000000000000000000000000000000000000000000');
 
 const validAddress = hexToBytes('01'.repeat(64));
-const validSlot = hexToBytes('01'.repeat(32));
+const validSlot = hexToBytes('01'.repeat(64));
 const chainId = BigInt(4);
 
 describe('[FeeMarketEIP1559Transaction]', () => {

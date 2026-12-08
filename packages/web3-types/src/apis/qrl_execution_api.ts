@@ -22,7 +22,7 @@ import {
 	HexStringSingleByte,
 	HexString256Bytes,
 	FeeHistoryBase,
-	Uint256,
+	Uint512,
 	BlockNumberOrTag,
 	Filter,
 	AccessList,
@@ -210,7 +210,7 @@ export type QRLExecutionAPI = {
 	qrl_getBalance: (address: Address, blockNumber: BlockNumberOrTag) => Uint;
 	qrl_getStorageAt: (
 		address: Address,
-		storageSlot: Uint256,
+		storageSlot: Uint512,
 		blockNumber: BlockNumberOrTag,
 	) => HexStringBytes;
 	qrl_getTransactionCount: (address: Address, blockNumber: BlockNumberOrTag) => Uint;

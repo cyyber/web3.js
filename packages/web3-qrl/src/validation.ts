@@ -29,7 +29,6 @@ import {
 import {
 	isAddressString,
 	isHexStrict,
-	isHexString32Bytes,
 	isNullish,
 	isObject,
 	isUInt,
@@ -56,6 +55,7 @@ import {
 	MissingGasError,
 } from '@theqrl/web3-errors';
 import { formatTransaction } from './utils/format_transaction.js';
+import { isHash64 } from './utils/hex_guards.js';
 import { chainSchema, hardforkSchema } from './schemas.js';
 import { InternalTransaction } from './types.js';
 
@@ -91,11 +91,8 @@ export function isBaseTransaction(value: BaseTransactionAPI): boolean {
 
 export function isAccessListEntry(value: AccessListEntry): boolean {
 	if (!isNullish(value.address) && !isAddressString(value.address)) return false;
-	if (
-		!isNullish(value.storageKeys) &&
-		!value.storageKeys.every(storageKey => isHexString32Bytes(storageKey))
-	)
-		return false;
+	// A storage key is 64 bytes, go-qrl's `common.StorageKey`.
+	if (!isNullish(value.storageKeys) && !value.storageKeys.every(isHash64)) return false;
 
 	return true;
 }
@@ -289,9 +286,7 @@ const isSigningAccessList = (accessList: unknown): boolean =>
 			typeof entry.address === 'string' &&
 			isAddressString(entry.address) &&
 			Array.isArray(entry.storageKeys) &&
-			entry.storageKeys.every(
-				(key: unknown) => typeof key === 'string' && isHexString32Bytes(key),
-			),
+			entry.storageKeys.every(isHash64),
 	);
 
 /**
@@ -330,7 +325,7 @@ export const validateSigningFieldEncodings = (transaction: InternalTransaction) 
 				schemaPath: '#/properties/accessList',
 				params: {},
 				message:
-					'must be an array of { address: QRL address, storageKeys: 32-byte hex string[] } entries',
+					'must be an array of { address: QRL address, storageKeys: 64-byte hex string[] } entries',
 			},
 		]);
 	}

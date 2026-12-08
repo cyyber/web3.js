@@ -30,3 +30,6 @@ export const MAX_INTEGER = BigInt(
 export const SEED_BYTES = 51;
 
 export const ADDRESS_BYTES = 64;
+
+/** The length of a storage key: go-qrl's `common.StorageKey` is a 64-byte `common.Hash512`. */
+export const STORAGE_KEY_BYTES = 64;

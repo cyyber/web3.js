@@ -483,14 +483,23 @@ export const hyperionSha3Raw = (...values: TypedObject[] | TypedObjectAbbreviate
 	sha3Raw(encodePacked(...values));
 
 /**
- * Get slot number for storage long string in contract. Basically for getStorage method
- * returns slotNumber where will data placed
- * @param mainSlotNumber - the slot number where will be stored hash of long string
- * @returns - the slot number where will be stored long string
+ * Get the storage slot that holds the data of a long `string` or `bytes` (64 bytes or more) in a
+ * contract, for use with `getStorageAt`. Hyperion keeps the length in the main slot and the data
+ * from slot `keccak512(mainSlotNumber)` on, where the main slot is hashed as a 64-byte word and
+ * all 64 bytes of the hash are the slot. A shorter value is kept in the main slot itself.
+ * @param mainSlotNumber - the slot number of the string, as a number or a hex string
+ * @returns - the 64-byte storage key of the first slot of the string's data
+ *
+ * @example
+ * ```ts
+ * console.log(web3.utils.getStorageSlotNumForLongString(1));
+ * > 0xf9f9eb9ec7d3702a99c3fc3b833198efecb2b9a79b8767a5be54677c7d792b475c53b915275dd885297f70c1b2786ecfdef744fe4f467412cf13578bdfcf2253
+ * ```
  */
 export const getStorageSlotNumForLongString = (mainSlotNumber: number | string) => {
-	// The pre-image is the slot as a hex 64-byte VM word, matching hyperion's `keccak256(0, VMWordBytes=64)`;
-	// the 32-byte keccak output is the storage key. Numeric slots must be hex-formatted (`toString(16)`).
+	// The pre-image is the slot as a hex 64-byte VM word, matching Hyperion's
+	// `keccak512(0, VMWordBytes=64)`; the whole 64-byte digest is the storage key (go-qrl's
+	// `common.StorageKey`). Numeric slots must be hex-formatted (`toString(16)`).
 	let slotHex: string;
 
 	if (typeof mainSlotNumber === 'number') {
@@ -509,5 +518,5 @@ export const getStorageSlotNumForLongString = (mainSlotNumber: number | string) 
 		throw new InvalidNumberError(mainSlotNumber);
 	}
 
-	return sha3(`0x${slotHex.padStart(128, '0')}`);
+	return keccak512Wrapper(`0x${slotHex.padStart(128, '0')}`);
 };

@@ -15,7 +15,13 @@ You should have received a copy of the GNU Lesser General Public License
 along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
 import { Web3Context } from '@theqrl/web3-core';
-import { Web3QRLExecutionAPI, QRL_DATA_FORMAT, FMT_BYTES, FMT_NUMBER } from '@theqrl/web3-types';
+import {
+	Web3QRLExecutionAPI,
+	DEFAULT_RETURN_FORMAT,
+	QRL_DATA_FORMAT,
+	FMT_BYTES,
+	FMT_NUMBER,
+} from '@theqrl/web3-types';
 import { isNullish } from '@theqrl/web3-validator';
 import { format } from '@theqrl/web3-utils';
 import { qrlRpcMethods } from '@theqrl/web3-rpc-methods';
@@ -85,4 +91,26 @@ describe('createAccessList', () => {
 			expect(result).toStrictEqual(expectedFormattedResult);
 		},
 	);
+
+	// go-qrl's access-list tuple carries `[]common.Hash512`: a 32-byte key can only come from a
+	// node that predates the 512-bit state format.
+	it.each([
+		['a 32-byte storage key', `0x${'00'.repeat(32)}`],
+		['a 63-byte storage key', `0x${'00'.repeat(63)}`],
+		['a 65-byte storage key', `0x${'00'.repeat(65)}`],
+	])('rejects a reply with %s', async (_, storageKey) => {
+		(qrlRpcMethods.createAccessList as jest.Mock).mockResolvedValueOnce({
+			...mockRpcResponse,
+			accessList: [{ ...mockRpcResponse.accessList[0], storageKeys: [storageKey] }],
+		});
+
+		await expect(
+			createAccessList(
+				web3Context,
+				testData[0][1][0],
+				testData[0][1][1],
+				DEFAULT_RETURN_FORMAT,
+			),
+		).rejects.toThrow('expected a valid result.accessList[].storageKeys[] (bytes64)');
+	});
 });

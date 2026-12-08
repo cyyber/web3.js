@@ -20,13 +20,13 @@ export const accessListItemSchema = {
 		address: {
 			format: 'address',
 		},
-		// Storage keys stay 32 bytes on QRL: go-qrl's `common.HashLength` is 32 and an access-list
-		// tuple carries `[]common.Hash` (`getStorageSlotNumForLongString` hashes a 64-byte word
-		// but returns the 32-byte keccak that is the key).
+		// Storage keys are 64 bytes on QRL: go-qrl's `common.StorageKey` is a `common.Hash512` and
+		// an access-list tuple carries `[]common.Hash512` (`getStorageSlotNumForLongString` hashes
+		// a 64-byte word with Keccak-512 and the whole digest is the key).
 		storageKeys: {
 			type: 'array',
 			items: {
-				format: 'bytes32',
+				format: 'bytes64',
 			},
 		},
 	},
@@ -603,11 +603,13 @@ export const feeHistorySchema = {
 	},
 };
 
+// go-qrl returns a storage key as it was asked for when that was a 64-byte key, and as a
+// quantity of up to 512 bits otherwise (`internal/qrlapi` `GetProof`).
 export const storageProofSchema = {
 	type: 'object',
 	properties: {
 		key: {
-			oneOf: [{ format: 'uint' }, { format: 'bytes32' }],
+			oneOf: [{ format: 'uint512' }, { format: 'bytes64' }],
 		},
 		value: {
 			format: 'uint512',
@@ -621,6 +623,8 @@ export const storageProofSchema = {
 	},
 };
 
+// The code hash and the storage root are Keccak-512 digests (`common.Hash512`), like every
+// other state hash on QRL.
 export const accountSchema = {
 	type: 'object',
 	properties: {
@@ -631,13 +635,13 @@ export const accountSchema = {
 			format: 'uint',
 		},
 		codeHash: {
-			format: 'bytes32',
+			format: 'bytes64',
 		},
 		nonce: {
 			format: 'uint',
 		},
 		storageHash: {
-			format: 'bytes32',
+			format: 'bytes64',
 		},
 		accountProof: {
 			type: 'array',
