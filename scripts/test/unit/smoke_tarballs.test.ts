@@ -20,6 +20,7 @@ import {
 	existsSync,
 	mkdirSync,
 	mkdtempSync,
+	realpathSync,
 	readFileSync,
 	rmSync,
 	writeFileSync,
@@ -124,7 +125,8 @@ describe('release smoke test (P4-M-10)', () => {
 
 	beforeEach(() => {
 		missing = '';
-		directory = mkdtempSync(join(tmpdir(), 'web3-smoke-tarballs-'));
+		// The script sees the resolved path; on macOS the temporary directory is a symlink.
+		directory = realpathSync(mkdtempSync(join(tmpdir(), 'web3-smoke-tarballs-')));
 		mkdirSync(join(directory, 'dist/tarballs'), { recursive: true });
 		logPath = join(directory, 'npm-calls.log');
 		writeFileSync(join(directory, 'npm'), fakeNpm);

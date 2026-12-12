@@ -108,8 +108,8 @@ importers:
         specifier: 0.4.0
         version: 0.4.0
       '@theqrl/qrl-contracts':
-        specifier: 0.2.0
-        version: 0.2.0
+        specifier: 0.3.0
+        version: 0.3.0
       '@types/jest':
         specifier: 30.0.0
         version: 30.0.0
@@ -3515,8 +3515,8 @@ packages:
     resolution: {integrity: sha512-rujMGT6vdMTQbtVyMiOL1Q3e7VxLrNZqP/disR4m20+nen4e+bjR4wvt/av8M5e0qDNVjO7sjGctlzC81/qVgw==}
     engines: {node: '>=20.19.0'}
 
-  '@theqrl/qrl-contracts@0.2.0':
-    resolution: {integrity: sha512-SR2crVKD6WDt3vxwZeZreqf67jwPFoGLynLy2ynyXAi9Ye8swqnqraMWtuHe6szKkaXRSdaQ31BryFfow8MREA==}
+  '@theqrl/qrl-contracts@0.3.0':
+    resolution: {integrity: sha512-FdKIpjPCT0Sg/CZx/+ovAaR7HeGADpoflWtq71k4nzh7CZBN6Y/hCqFJJPKa3VzroQzLes0hdwpK87N8E5/NjA==}
 
   '@theqrl/qrl-cryptography@0.3.3':
     resolution: {integrity: sha512-jdfGQrvrlkjz/YFf15aDEwb/2X436XaTlA+JYFcuKHDjpouHHKv8sbkPtPUpjB/b0y+VX2XoMZBwHhZt0UFwkQ==}
@@ -13305,7 +13305,7 @@ snapshots:
     dependencies:
       '@noble/hashes': 2.4.0
 
-  '@theqrl/qrl-contracts@0.2.0': {}
+  '@theqrl/qrl-contracts@0.3.0': {}
 
   '@theqrl/qrl-cryptography@0.3.3':
     dependencies:

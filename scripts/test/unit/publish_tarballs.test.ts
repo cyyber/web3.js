@@ -21,6 +21,7 @@ import {
 	existsSync,
 	mkdirSync,
 	mkdtempSync,
+	realpathSync,
 	readFileSync,
 	rmSync,
 	writeFileSync,
@@ -105,7 +106,8 @@ describe('release publish loop (L-68, P4-M-9)', () => {
 		existsSync(logPath) ? readFileSync(logPath, 'utf8').trim().split('\n') : [];
 
 	beforeEach(() => {
-		directory = mkdtempSync(join(tmpdir(), 'web3-publish-tarballs-'));
+		// The script sees the resolved path; on macOS the temporary directory is a symlink.
+		directory = realpathSync(mkdtempSync(join(tmpdir(), 'web3-publish-tarballs-')));
 		mkdirSync(join(directory, 'dist/tarballs'), { recursive: true });
 		logPath = join(directory, 'npm-calls.log');
 		writeFileSync(join(directory, 'npm'), fakeNpm);
