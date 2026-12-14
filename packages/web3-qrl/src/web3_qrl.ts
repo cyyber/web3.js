@@ -383,7 +383,7 @@ export class Web3QRL extends Web3Context<Web3QRLExecutionAPI, RegisteredSubscrip
 	 *
 	 * @param block The {@link BlockNumberOrTag} (defaults to {@link Web3QRL.defaultBlock}) or block hash of the desired block.
 	 * @param hydrated If specified `true`, the returned block will contain all transactions as objects. If `false` it will only contain transaction hashes.
-	 * @param returnFormat ({@link DataFormat} defaults to {@link DEFAULT_RETURN_FORMAT}) Specifies how the return data should be formatted (does not format transaction objects or hashes).
+	 * @param returnFormat ({@link DataFormat} defaults to {@link DEFAULT_RETURN_FORMAT}) Specifies how the return data should be formatted, including the transaction objects of a hydrated block. __Note:__ `FMT_NUMBER.NUMBER` throws a `FormatterError` for any value outside the safe integer range, so a hydrated block whose transactions carry a `value` of 2^53 planck or more (about 0.009 quanta) cannot be returned in that format. Use `FMT_NUMBER.BIGINT`, `FMT_NUMBER.STR` or `FMT_NUMBER.HEX` for hydrated blocks.
 	 * @returns A {@link Block} object matching the provided block number or block hash.
 	 *
 	 * ```ts
@@ -494,21 +494,21 @@ export class Web3QRL extends Web3Context<Web3QRLExecutionAPI, RegisteredSubscrip
 	 *
 	 * web3.qrl.getTransaction(
 	 *     web3.utils.hexToBytes("0x3a2b…"),
-	 *     { number: FMT_NUMBER.NUMBER , bytes: FMT_BYTES.HEX }
+	 *     { number: FMT_NUMBER.STR , bytes: FMT_BYTES.HEX }
 	 * ).then(console.log);
 	 * {
 	 *    hash: '0x23d963faf495665b263aa2b9261cff33a1fb5b80b8ffb34f1f732182bf669effaf12586a9f356b2a4a727ffc92b4b7a606604f2aff4db7bfe6c36f6ea724c0ee',
-	 *    type: 2,
-	 *    nonce: 0,
+	 *    type: '2',
+	 *    nonce: '0',
 	 *    blockHash: '0x2fe7fc81557ec653e16827513b7ee755a1fbb326bdf26ae081224b4015bf5c60510a88278f8f381ae1ab73513f005e5b70e7dc42409aa0c4d234b0af9202c8d8',
-	 *    blockNumber: 1,
-	 *    transactionIndex: 0,
+	 *    blockNumber: '1',
+	 *    transactionIndex: '0',
 	 *    from: 'Q9Fa83f21CE9bd493B02D7460E03d82D44a77B4612d8B6a0Acc94655106Fbb96152d3E16a0ba414C368653BaE2fe868cB109c05727Ca47148114749451afb7Cc1',
 	 *    to: 'Q32bC304efeA6eeDA861cf8949EBb480da50B91dA5F7f8d5918779865C88e16C790935cB72a27613327126Ad142b767616784022611b0A345fF346F4E81fA1499',
-	 *    value: 1,
-	 *    gas: 90000,
-	 *    maxFeePerGas: 2000000000,
-	 *    maxPriorityFeePerGas: 0,
+	 *    value: '1',
+	 *    gas: '90000',
+	 *    maxFeePerGas: '2000000000',
+	 *    maxPriorityFeePerGas: '0',
 	 *    input: '0x',
 	 *    descriptor: '0x010000',
 	 *    extraParams: '0x',
@@ -579,21 +579,21 @@ export class Web3QRL extends Web3Context<Web3QRLExecutionAPI, RegisteredSubscrip
 	 *      }
 	 *   ]
 	 *
-	 * * web3.qrl.getPendingTransactions({ number: FMT_NUMBER.NUMBER , bytes: FMT_BYTES.HEX }).then(console.log);
+	 * * web3.qrl.getPendingTransactions({ number: FMT_NUMBER.STR , bytes: FMT_BYTES.HEX }).then(console.log);
 	 * > [
 	 *      {
 	 *          hash: '0x23d963faf495665b263aa2b9261cff33a1fb5b80b8ffb34f1f732182bf669effaf12586a9f356b2a4a727ffc92b4b7a606604f2aff4db7bfe6c36f6ea724c0ee',
-	 *          type: 2,
-	 *          nonce: 0,
+	 *          type: '2',
+	 *          nonce: '0',
 	 *          blockHash: '0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
 	 *          blockNumber: null,
-	 *          transactionIndex: 0,
+	 *          transactionIndex: '0',
 	 *          from: 'Q9Fa83f21CE9bd493B02D7460E03d82D44a77B4612d8B6a0Acc94655106Fbb96152d3E16a0ba414C368653BaE2fe868cB109c05727Ca47148114749451afb7Cc1',
 	 *          to: 'Q32bC304efeA6eeDA861cf8949EBb480da50B91dA5F7f8d5918779865C88e16C790935cB72a27613327126Ad142b767616784022611b0A345fF346F4E81fA1499',
-	 *          value: 1,
-	 *          gas: 90000,
-	 *          maxFeePerGas: 2000000000,
-	 *          maxPriorityFeePerGas: 0,
+	 *          value: '1',
+	 *          gas: '90000',
+	 *          maxFeePerGas: '2000000000',
+	 *          maxPriorityFeePerGas: '0',
 	 *          input: '0x',
 	 *          descriptor: '0x010000',
 	 *          extraParams: '0x',
@@ -602,17 +602,17 @@ export class Web3QRL extends Web3Context<Web3QRLExecutionAPI, RegisteredSubscrip
 	 *      },
 	 *      {
 	 *          hash: '0xe13782787d16fce48deec20d57d462f2943a23acca7714b6de9022d174ff7c903d8ae555c8bd4b7407ac262bfee9c405c93d67183c28bc59b59d1e702d43d463',
-	 *          type: 2,
-	 *          nonce: 1,
+	 *          type: '2',
+	 *          nonce: '1',
 	 *          blockHash: '0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
 	 *          blockNumber: null,
-	 *          transactionIndex: 0,
+	 *          transactionIndex: '0',
 	 *          from: 'Q9Fa83f21CE9bd493B02D7460E03d82D44a77B4612d8B6a0Acc94655106Fbb96152d3E16a0ba414C368653BaE2fe868cB109c05727Ca47148114749451afb7Cc1',
 	 *          to: 'Q32bC304efeA6eeDA861cf8949EBb480da50B91dA5F7f8d5918779865C88e16C790935cB72a27613327126Ad142b767616784022611b0A345fF346F4E81fA1499',
-	 *          value: 1,
-	 *          gas: 90000,
-	 *          maxFeePerGas: 2000000000,
-	 *			maxPriorityFeePerGas: 0,
+	 *          value: '1',
+	 *          gas: '90000',
+	 *          maxFeePerGas: '2000000000',
+	 *			maxPriorityFeePerGas: '0',
 	 *          input: '0x',
 	 *          descriptor: '0x010000',
 	 *          extraParams: '0x',
@@ -659,21 +659,21 @@ export class Web3QRL extends Web3Context<Web3QRLExecutionAPI, RegisteredSubscrip
 	 * web3.qrl.getTransactionFromBlock(
 	 *     hexToBytes("0x3a2b…"),
 	 *     0,
-	 *     { number: FMT_NUMBER.NUMBER , bytes: FMT_BYTES.HEX }
+	 *     { number: FMT_NUMBER.STR , bytes: FMT_BYTES.HEX }
 	 * ).then(console.log);
 	 * {
 	 *    hash: '0x23d963faf495665b263aa2b9261cff33a1fb5b80b8ffb34f1f732182bf669effaf12586a9f356b2a4a727ffc92b4b7a606604f2aff4db7bfe6c36f6ea724c0ee',
-	 *    type: 2,
-	 *    nonce: 0,
+	 *    type: '2',
+	 *    nonce: '0',
 	 *    blockHash: '0x2fe7fc81557ec653e16827513b7ee755a1fbb326bdf26ae081224b4015bf5c60510a88278f8f381ae1ab73513f005e5b70e7dc42409aa0c4d234b0af9202c8d8',
-	 *    blockNumber: 1,
-	 *    transactionIndex: 0,
+	 *    blockNumber: '1',
+	 *    transactionIndex: '0',
 	 *    from: 'Q9Fa83f21CE9bd493B02D7460E03d82D44a77B4612d8B6a0Acc94655106Fbb96152d3E16a0ba414C368653BaE2fe868cB109c05727Ca47148114749451afb7Cc1',
 	 *    to: 'Q32bC304efeA6eeDA861cf8949EBb480da50B91dA5F7f8d5918779865C88e16C790935cB72a27613327126Ad142b767616784022611b0A345fF346F4E81fA1499',
-	 *    value: 1,
-	 *    gas: 90000,
-	 *    maxFeePerGas: 2000000000,
-	 *    maxPriorityFeePerGas: 0,
+	 *    value: '1',
+	 *    gas: '90000',
+	 *    maxFeePerGas: '2000000000',
+	 *    maxPriorityFeePerGas: '0',
 	 *    input: '0x',
 	 *    descriptor: '0x010000',
 	 *    extraParams: '0x',
@@ -1077,16 +1077,16 @@ export class Web3QRL extends Web3Context<Web3QRLExecutionAPI, RegisteredSubscrip
 	 *   }
 	 * }
 	 *
-	 * web3.qrl.signTransaction(transaction, { number: FMT_NUMBER.NUMBER , bytes: FMT_BYTES.HEX }).then(console.log);
+	 * web3.qrl.signTransaction(transaction, { number: FMT_NUMBER.STR , bytes: FMT_BYTES.HEX }).then(console.log);
 	 * > {
 	 *   raw: '0x02f9…',
 	 *   tx: {
-	 *      type: 2,
-	 *      nonce: 1,
-	 *      maxFeePerGas: 1000000001,
-	 * 	    maxPriorityFeePerGas: 0,
-	 *      gas: 21000,
-	 *      value: 1,
+	 *      type: '2',
+	 *      nonce: '1',
+	 *      maxFeePerGas: '1000000001',
+	 * 	    maxPriorityFeePerGas: '0',
+	 *      gas: '21000',
+	 *      value: '1',
 	 *      descriptor: '0x010000',
 	 *      extraParams: '0x',
 	 *      signature: '0x27d37d736e9bcf00121f78b2d10e4404fa5c45856d62b746574345f5cd278097',
@@ -1301,7 +1301,7 @@ export class Web3QRL extends Web3Context<Web3QRLExecutionAPI, RegisteredSubscrip
 	 *     "Qd5812F6Cf4a0f645aa620cd57319a0Ed649dd8f5519A9dde7770ae5b0E49e547985f35eB972A2a07041561aa39c65A3991478f9B1e6749e05277dcf58A9A8B72",
 	 *     ["0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"],
 	 *     undefined,
-	 *     { number: FMT_NUMBER.NUMBER , bytes: FMT_BYTES.HEX }
+	 *     { number: FMT_NUMBER.STR , bytes: FMT_BYTES.HEX }
 	 * ).then(console.log);
 	 * > {
 	 *     "address": "Qd5812F6Cf4a0f645aa620cd57319a0Ed649dd8f5519A9dde7770ae5b0E49e547985f35eB972A2a07041561aa39c65A3991478f9B1e6749e05277dcf58A9A8B72",
@@ -1309,19 +1309,19 @@ export class Web3QRL extends Web3Context<Web3QRLExecutionAPI, RegisteredSubscrip
 	 *         "0xf90421b84001110afd…e2c48280",
 	 *         "0xf8d48080808080b840…80808080"
 	 *     ],
-	 *     "balance": 0,
+	 *     "balance": "0",
 	 *     "codeHash": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-	 *     "nonce": 0,
+	 *     "nonce": "0",
 	 *     "storageHash": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
 	 *     "storageProof": [
 	 *         {
 	 *             "key": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-	 *             "value": 0,
+	 *             "value": "0",
 	 *             "proof": []
 	 *         },
 	 *         {
 	 *             "key": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
-	 *             "value": 0,
+	 *             "value": "0",
 	 *             "proof": []
 	 *         }
 	 *     ]

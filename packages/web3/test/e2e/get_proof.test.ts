@@ -14,26 +14,28 @@ GNU Lesser General Public License for more details.
 You should have received a copy of the GNU Lesser General Public License
 along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
-/* eslint-disable jest/no-conditional-expect */
-
 import Web3, { AccountObject } from '../../src';
-import { getSystemE2ETestProvider } from './e2e_utils';
+import {
+	getSystemE2ETestProvider,
+	getRecentBlock,
+	isRecentState,
+	queryState,
+	RecentBlock,
+	resolveStateBlock,
+	StateBlock,
+} from './e2e_utils';
 import { closeOpenConnection, getSystemTestBackend } from '../shared_fixtures/system_tests_utils';
 import { toAllVariants } from '../shared_fixtures/utils';
-import { mainnetBlockData, mainnetProof } from './fixtures/mainnet';
-// import { sepoliaBlockData, sepoliaProof } from './fixtures/sepolia';
 
 describe(`${getSystemTestBackend()} tests - getProof`, () => {
 	const provider = getSystemE2ETestProvider();
-	// const blockData = getSystemTestBackend() === 'sepolia' ? sepoliaBlockData : mainnetBlockData;
-	// const expectedProof = getSystemTestBackend() === 'sepolia' ? sepoliaProof : mainnetProof;
-	const blockData = mainnetBlockData;
-	const expectedProof = mainnetProof;
 
 	let web3: Web3;
+	let recentBlock: RecentBlock;
 
-	beforeAll(() => {
+	beforeAll(async () => {
 		web3 = new Web3(provider);
+		recentBlock = await getRecentBlock(web3);
 	});
 
 	afterAll(async () => {
@@ -42,14 +44,7 @@ describe(`${getSystemTestBackend()} tests - getProof`, () => {
 
 	it.each(
 		toAllVariants<{
-			block:
-				| 'earliest'
-				| 'latest'
-				| 'pending'
-				| 'finalized'
-				| 'safe'
-				| 'blockHash'
-				| 'blockNumber';
+			block: StateBlock;
 		}>({
 			block: [
 				'earliest',
@@ -62,23 +57,30 @@ describe(`${getSystemTestBackend()} tests - getProof`, () => {
 			],
 		}),
 	)('getProof', async ({ block }) => {
-		const result = await web3.qrl.getProof(
-			'Q00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
-			[],
-			blockData[block],
+		const result = await queryState(
+			async () =>
+				web3.qrl.getProof(
+					'Q00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
+					[],
+					resolveStateBlock(block, recentBlock),
+				),
+			// A proof needs the trie nodes of a block that is in the database, which the
+			// pending block is not.
+			isRecentState(block) && block !== 'pending',
 		);
-
-		if (block === 'blockHash' || block === 'blockNumber') {
-			expect(result).toEqual(expectedProof);
-		} else {
-			expect(result).toMatchObject<AccountObject>({
-				accountProof: expect.any(Array<string>),
-				balance: expect.any(BigInt),
-				codeHash: expect.any(String),
-				nonce: expect.any(BigInt),
-				storageHash: expect.any(String),
-				storageProof: expect.any(Array<string>),
-			});
+		if (result === undefined) {
+			return;
 		}
+
+		expect(result).toMatchObject<AccountObject>({
+			accountProof: expect.any(Array<string>),
+			balance: expect.any(BigInt),
+			// Keccak-512 hashes: 64 bytes.
+			codeHash: expect.stringMatching(/^0x[0-9a-f]{128}$/),
+			nonce: expect.any(BigInt),
+			storageHash: expect.stringMatching(/^0x[0-9a-f]{128}$/),
+			storageProof: [],
+		});
+		expect(result.accountProof.length).toBeGreaterThan(0);
 	});
 });

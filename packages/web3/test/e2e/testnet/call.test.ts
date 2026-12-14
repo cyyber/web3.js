@@ -21,10 +21,13 @@ import {
 	getSystemTestBackend,
 } from '../../shared_fixtures/system_tests_utils';
 import { toAllVariants } from '../../shared_fixtures/utils';
-import { getSystemE2ETestProvider, getE2ETestContractAddress } from '../e2e_utils';
+import { getSystemE2ETestProvider, getE2EFixture } from '../e2e_utils';
 
 describe(`${getSystemTestBackend()} tests - call`, () => {
 	const provider = getSystemE2ETestProvider();
+	// The token contract of the fixture was deployed with a supply of 1000 and cannot mint.
+	// A return value is one 64-byte word.
+	const expectedTotalSupply = `0x${'3e8'.padStart(128, '0')}`;
 
 	let web3: Web3;
 
@@ -42,11 +45,11 @@ describe(`${getSystemTestBackend()} tests - call`, () => {
 		}>({
 			format: Object.values(FMT_BYTES),
 		}),
-	)('should call retrieve method from deployed contract', async ({ format }) => {
+	)('should call totalSupply of the deployed contract', async ({ format }) => {
 		const result = await web3.qrl.call(
 			{
-				to: getE2ETestContractAddress(),
-				input: '0x18160ddd',
+				to: getE2EFixture().contract.address,
+				input: web3.qrl.abi.encodeFunctionSignature('totalSupply()'),
 			},
 			undefined,
 			{
@@ -55,17 +58,6 @@ describe(`${getSystemTestBackend()} tests - call`, () => {
 			},
 		);
 
-		switch (format) {
-			case 'BYTES_HEX':
-				// eslint-disable-next-line jest/no-conditional-expect
-				expect(result).toMatch(/0[xX][0-9a-fA-F]{64}/i);
-				break;
-			case 'BYTES_UINT8ARRAY':
-				// eslint-disable-next-line jest/no-conditional-expect
-				expect(bytesToHex(result)).toMatch(/0[xX][0-9a-fA-F]{64}/i);
-				break;
-			default:
-				throw new Error('Unhandled format');
-		}
+		expect(format === 'BYTES_HEX' ? result : bytesToHex(result)).toBe(expectedTotalSupply);
 	});
 });

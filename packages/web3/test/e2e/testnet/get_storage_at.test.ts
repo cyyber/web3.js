@@ -14,22 +14,37 @@ GNU Lesser General Public License for more details.
 You should have received a copy of the GNU Lesser General Public License
 along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
+/* eslint-disable jest/no-conditional-expect */
+
 import Web3, { Numbers } from '../../../src';
-import { getSystemE2ETestProvider, getE2ETestContractAddress } from '../e2e_utils';
+import {
+	getSystemE2ETestProvider,
+	getE2EFixture,
+	getRecentBlock,
+	isRecentState,
+	queryState,
+	RecentBlock,
+	resolveStateBlock,
+	StateBlock,
+} from '../e2e_utils';
 import {
 	closeOpenConnection,
 	getSystemTestBackend,
 } from '../../shared_fixtures/system_tests_utils';
 import { toAllVariants } from '../../shared_fixtures/utils';
-import { mainnetBlockData } from '../fixtures/mainnet';
 
 describe(`${getSystemTestBackend()} tests - getStorageAt`, () => {
 	const provider = getSystemE2ETestProvider();
+	// Slot 2 of an SQRCTF1 token is `_totalSupply`. The token of the fixture was deployed with a
+	// supply of 1000 and cannot mint. A storage value is one 64-byte word.
+	const expectedTotalSupply = `0x${'3e8'.padStart(128, '0')}`;
 
 	let web3: Web3;
+	let recentBlock: RecentBlock;
 
-	beforeAll(() => {
+	beforeAll(async () => {
 		web3 = new Web3(provider);
+		recentBlock = await getRecentBlock(web3);
 	});
 
 	afterAll(async () => {
@@ -39,16 +54,9 @@ describe(`${getSystemTestBackend()} tests - getStorageAt`, () => {
 	it.each(
 		toAllVariants<{
 			storageSlot: Numbers;
-			block:
-				| 'earliest'
-				| 'latest'
-				| 'pending'
-				| 'finalized'
-				| 'safe'
-				| 'blockHash'
-				| 'blockNumber';
+			block: StateBlock;
 		}>({
-			storageSlot: ['0x1', '1', 1, BigInt(1)],
+			storageSlot: ['0x2', '2', 2, BigInt(2)],
 			block: [
 				'earliest',
 				'latest',
@@ -60,23 +68,26 @@ describe(`${getSystemTestBackend()} tests - getStorageAt`, () => {
 			],
 		}),
 	)('getStorageAt', async ({ storageSlot, block }) => {
-		const result = await web3.qrl.getStorageAt(
-			getE2ETestContractAddress(),
-			storageSlot,
-			mainnetBlockData[block],
+		const result = await queryState(
+			async () =>
+				web3.qrl.getStorageAt(
+					getE2EFixture().contract.address,
+					storageSlot,
+					resolveStateBlock(block, recentBlock),
+				),
+			isRecentState(block),
 		);
+		if (result === undefined) {
+			return;
+		}
 
-		if (mainnetBlockData[block] === 'earliest') {
-			// eslint-disable-next-line jest/no-conditional-expect
-			expect(result).toMatch(/0[xX][0-9a-fA-F]{64}/i);
-		} else if (block === 'blockHash' || block === 'blockNumber') {
-			// eslint-disable-next-line jest/no-conditional-expect
-			expect(result).toBe(
-				'0x000000000000000000000000000000000000000000000000007d5a864f06b2d5',
-			);
+		if (block === 'earliest') {
+			// The contract did not exist at genesis.
+			expect(result).toBe(`0x${'0'.repeat(128)}`);
+		} else if (isRecentState(block)) {
+			expect(result).toBe(expectedTotalSupply);
 		} else {
-			// eslint-disable-next-line jest/no-conditional-expect
-			expect(result).toMatch(/0[xX][0-9a-fA-F]{64}/i);
+			expect(result).toMatch(/^0x[0-9a-f]{128}$/);
 		}
 	});
 });

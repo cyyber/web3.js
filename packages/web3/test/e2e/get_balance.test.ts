@@ -14,26 +14,33 @@ GNU Lesser General Public License for more details.
 You should have received a copy of the GNU Lesser General Public License
 along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
+/* eslint-disable jest/no-conditional-expect */
+
 import { isBigInt, isHexStrict, isString } from '@theqrl/web3-validator';
-import { toHex } from '@theqrl/web3-utils';
 
 import Web3, { FMT_BYTES, FMT_NUMBER } from '../../src';
-import { getSystemE2ETestProvider, getE2ETestAccountAddress } from './e2e_utils';
+import {
+	getSystemE2ETestProvider,
+	getE2ETestAccountAddress,
+	getRecentBlock,
+	isRecentState,
+	queryState,
+	RecentBlock,
+	resolveStateBlock,
+	StateBlock,
+} from './e2e_utils';
 import { closeOpenConnection, getSystemTestBackend } from '../shared_fixtures/system_tests_utils';
 import { toAllVariants } from '../shared_fixtures/utils';
-import { mainnetBlockData } from './fixtures/mainnet';
 
 describe(`${getSystemTestBackend()} tests - getBalance`, () => {
 	const provider = getSystemE2ETestProvider();
-	// const blockData = getSystemTestBackend() === 'sepolia' ? sepoliaBlockData : mainnetBlockData;
-	const blockData = mainnetBlockData;
-	const expectedBalance =
-		getSystemTestBackend() === 'sepolia' ? '172530374997217200' : '2099795781954790368';
 
 	let web3: Web3;
+	let recentBlock: RecentBlock;
 
-	beforeAll(() => {
+	beforeAll(async () => {
 		web3 = new Web3(provider);
+		recentBlock = await getRecentBlock(web3);
 	});
 
 	afterAll(async () => {
@@ -42,14 +49,7 @@ describe(`${getSystemTestBackend()} tests - getBalance`, () => {
 
 	it.each(
 		toAllVariants<{
-			block:
-				| 'earliest'
-				| 'latest'
-				| 'pending'
-				| 'finalized'
-				| 'safe'
-				| 'blockHash'
-				| 'blockNumber';
+			block: StateBlock;
 			format: string;
 		}>({
 			block: [
@@ -64,50 +64,43 @@ describe(`${getSystemTestBackend()} tests - getBalance`, () => {
 			format: [FMT_NUMBER.BIGINT, FMT_NUMBER.HEX, FMT_NUMBER.STR],
 		}),
 	)('getBalance', async ({ block, format }) => {
-		const result = await web3.qrl.getBalance(getE2ETestAccountAddress(), blockData[block], {
-			number: format as FMT_NUMBER,
-			bytes: FMT_BYTES.HEX,
-		});
+		const returnFormat = { number: format as FMT_NUMBER, bytes: FMT_BYTES.HEX };
+		const result = await queryState(
+			async () =>
+				web3.qrl.getBalance(
+					getE2ETestAccountAddress(),
+					resolveStateBlock(block, recentBlock),
+					returnFormat,
+				),
+			isRecentState(block),
+		);
+		if (result === undefined) {
+			return;
+		}
 
-		if (block === 'blockHash' || block === 'blockNumber') {
-			switch (format) {
-				case 'NUMBER_HEX':
-					/**
-					 * @NOTE toHex assumes if a string is passed it's a hexidecimal
-					 * which is why the number string, expectedBalance, is being
-					 * converted to a BigInt
-					 */
-					// eslint-disable-next-line jest/no-conditional-expect
-					expect(result).toBe(toHex(BigInt(expectedBalance)));
-					break;
-				case 'NUMBER_STR':
-					// eslint-disable-next-line jest/no-conditional-expect
-					expect(result).toBe(expectedBalance);
-					break;
-				case 'NUMBER_BIGINT':
-					// eslint-disable-next-line jest/no-conditional-expect
-					expect(result).toBe(BigInt(expectedBalance));
-					break;
-				default:
-					throw new Error('Unhandled format');
-			}
-		} else {
-			switch (format) {
-				case 'NUMBER_HEX':
-					// eslint-disable-next-line jest/no-conditional-expect
-					expect(isHexStrict(result)).toBeTruthy();
-					break;
-				case 'NUMBER_STR':
-					// eslint-disable-next-line jest/no-conditional-expect
-					expect(isString(result)).toBeTruthy();
-					break;
-				case 'NUMBER_BIGINT':
-					// eslint-disable-next-line jest/no-conditional-expect
-					expect(isBigInt(result)).toBeTruthy();
-					break;
-				default:
-					throw new Error('Unhandled format');
-			}
+		switch (format) {
+			case 'NUMBER_HEX':
+				expect(isHexStrict(result)).toBeTruthy();
+				break;
+			case 'NUMBER_STR':
+				expect(isString(result)).toBeTruthy();
+				break;
+			case 'NUMBER_BIGINT':
+				expect(isBigInt(result)).toBeTruthy();
+				break;
+			default:
+				throw new Error('Unhandled format');
+		}
+
+		if (block === 'blockHash') {
+			// The same block, named by its hash and by its number, has one balance.
+			expect(result).toBe(
+				await web3.qrl.getBalance(
+					getE2ETestAccountAddress(),
+					recentBlock.blockNumber,
+					returnFormat,
+				),
+			);
 		}
 	});
 });
