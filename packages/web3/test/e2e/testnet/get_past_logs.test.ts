@@ -18,10 +18,13 @@ import { logSchema } from '@theqrl/web3-qrl';
 import { Log } from '@theqrl/web3-types';
 import { format as formatter } from '@theqrl/web3-utils';
 
-import Web3, { FMT_BYTES, FMT_NUMBER } from '../../src';
-import { closeOpenConnection, getSystemTestBackend } from '../shared_fixtures/system_tests_utils';
-import { toAllVariants } from '../shared_fixtures/utils';
-import { getSystemE2ETestProvider, getE2ETestContractAddress, getE2EFixture } from './e2e_utils';
+import Web3, { FMT_BYTES, FMT_NUMBER } from '../../../src';
+import {
+	closeOpenConnection,
+	getSystemTestBackend,
+} from '../../shared_fixtures/system_tests_utils';
+import { toAllVariants } from '../../shared_fixtures/utils';
+import { getSystemE2ETestProvider, getE2EFixture } from '../e2e_utils';
 
 describe(`${getSystemTestBackend()} tests - getPastLogs`, () => {
 	const provider = getSystemE2ETestProvider();
@@ -54,7 +57,7 @@ describe(`${getSystemTestBackend()} tests - getPastLogs`, () => {
 			{
 				fromBlock: expectedLog.blockNumber,
 				toBlock: expectedLog.blockNumber,
-				address: getE2ETestContractAddress(),
+				address: getE2EFixture().contract.address,
 			},
 			returnFormat,
 		);

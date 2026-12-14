@@ -15,10 +15,13 @@ You should have received a copy of the GNU Lesser General Public License
 along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
 import { bytesToHex } from '@theqrl/web3-utils';
-import Web3, { FMT_BYTES, FMT_NUMBER } from '../../src';
-import { closeOpenConnection, getSystemTestBackend } from '../shared_fixtures/system_tests_utils';
-import { toAllVariants } from '../shared_fixtures/utils';
-import { getSystemE2ETestProvider, getE2ETestContractAddress } from './e2e_utils';
+import Web3, { FMT_BYTES, FMT_NUMBER } from '../../../src';
+import {
+	closeOpenConnection,
+	getSystemTestBackend,
+} from '../../shared_fixtures/system_tests_utils';
+import { toAllVariants } from '../../shared_fixtures/utils';
+import { getSystemE2ETestProvider, getE2EFixture } from '../e2e_utils';
 
 describe(`${getSystemTestBackend()} tests - call`, () => {
 	const provider = getSystemE2ETestProvider();
@@ -45,7 +48,7 @@ describe(`${getSystemTestBackend()} tests - call`, () => {
 	)('should call totalSupply of the deployed contract', async ({ format }) => {
 		const result = await web3.qrl.call(
 			{
-				to: getE2ETestContractAddress(),
+				to: getE2EFixture().contract.address,
 				input: web3.qrl.abi.encodeFunctionSignature('totalSupply()'),
 			},
 			undefined,

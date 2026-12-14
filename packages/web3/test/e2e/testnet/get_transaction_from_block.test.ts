@@ -20,10 +20,13 @@ import { transactionInfoSchema } from '@theqrl/web3-qrl';
 import { DEFAULT_RETURN_FORMAT, Numbers, TransactionInfo } from '@theqrl/web3-types';
 import { format as formatter } from '@theqrl/web3-utils';
 
-import Web3 from '../../src';
-import { getSystemE2ETestProvider, getE2EFixture } from './e2e_utils';
-import { closeOpenConnection, getSystemTestBackend } from '../shared_fixtures/system_tests_utils';
-import { toAllVariants } from '../shared_fixtures/utils';
+import Web3 from '../../../src';
+import { getSystemE2ETestProvider, getE2EFixture } from '../e2e_utils';
+import {
+	closeOpenConnection,
+	getSystemTestBackend,
+} from '../../shared_fixtures/system_tests_utils';
+import { toAllVariants } from '../../shared_fixtures/utils';
 
 describe(`${getSystemTestBackend()} tests - getTransactionFromBlock`, () => {
 	const provider = getSystemE2ETestProvider();

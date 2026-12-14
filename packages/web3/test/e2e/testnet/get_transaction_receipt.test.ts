@@ -14,16 +14,19 @@ GNU Lesser General Public License for more details.
 You should have received a copy of the GNU Lesser General Public License
 along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
-import { transactionInfoSchema } from '@theqrl/web3-qrl';
-import { Bytes, DEFAULT_RETURN_FORMAT, TransactionInfo } from '@theqrl/web3-types';
+import { transactionReceiptSchema } from '@theqrl/web3-qrl';
+import { Bytes, DEFAULT_RETURN_FORMAT, TransactionReceipt } from '@theqrl/web3-types';
 import { bytesToUint8Array, format as formatter, hexToBytes } from '@theqrl/web3-utils';
 
-import Web3 from '../../src';
-import { getSystemE2ETestProvider, getE2EFixture } from './e2e_utils';
-import { closeOpenConnection, getSystemTestBackend } from '../shared_fixtures/system_tests_utils';
-import { toAllVariants } from '../shared_fixtures/utils';
+import Web3 from '../../../src';
+import { getSystemE2ETestProvider, getE2EFixture } from '../e2e_utils';
+import {
+	closeOpenConnection,
+	getSystemTestBackend,
+} from '../../shared_fixtures/system_tests_utils';
+import { toAllVariants } from '../../shared_fixtures/utils';
 
-describe(`${getSystemTestBackend()} tests - getTransaction`, () => {
+describe(`${getSystemTestBackend()} tests - getTransactionReceipt`, () => {
 	const provider = getSystemE2ETestProvider();
 	const fixture = getE2EFixture();
 	const transactionHash = fixture.transaction.hash;
@@ -48,19 +51,23 @@ describe(`${getSystemTestBackend()} tests - getTransaction`, () => {
 				new Uint8Array(hexToBytes(transactionHash)),
 			],
 		}),
-	)('getTransaction', async ({ hash }) => {
-		const result = await web3.qrl.getTransaction(hash);
+	)('getTransactionReceipt', async ({ hash }) => {
+		const result = await web3.qrl.getTransactionReceipt(hash);
 
 		expect(result).toEqual(
 			formatter(
-				transactionInfoSchema,
-				fixture.transaction as unknown as TransactionInfo,
+				transactionReceiptSchema,
+				fixture.receipt as unknown as TransactionReceipt,
 				DEFAULT_RETURN_FORMAT,
 			),
 		);
-		// A transaction hash is a Keccak-512 hash; the key and signature are ML-DSA-87.
-		expect(hexToBytes(result.hash as string)).toHaveLength(64);
-		expect(hexToBytes(result.publicKey as string)).toHaveLength(2592);
-		expect(hexToBytes(result.signature as string)).toHaveLength(4627);
+		expect(result.status).toBe(BigInt(1));
+		expect(result.logs).toHaveLength(1);
+		expect(result.logs[0].address).toBe(getE2EFixture().contract.address);
+		// An event topic is a full Keccak-512 hash.
+		expect(result.logs[0].topics?.[0]).toBe(
+			web3.qrl.abi.encodeEventSignature('Transfer(address,address,uint256)'),
+		);
+		expect(hexToBytes(result.logs[0].topics?.[0] as string)).toHaveLength(64);
 	});
 });

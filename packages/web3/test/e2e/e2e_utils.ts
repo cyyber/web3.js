@@ -36,6 +36,10 @@ export type E2EFixture = typeof testnetFixture;
  * The data the tests compare against. It is captured from the network by
  * `scripts/capture_e2e_fixture.js` and holds only what never changes: a block, its
  * transactions, a receipt with its logs and the code of a deployed token contract.
+ *
+ * Suites that compare against it live in `test/e2e/<backend>/`, which only the run for
+ * that backend collects, so a backend without a fixture still runs the suites in
+ * `test/e2e/` itself.
  */
 export const getE2EFixture = (): E2EFixture => {
 	if (getSystemTestBackend() === 'testnet') {

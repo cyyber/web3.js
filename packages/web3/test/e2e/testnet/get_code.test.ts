@@ -18,12 +18,14 @@ along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 
 import { hexToBytes } from '@theqrl/web3-utils';
 
-import Web3, { FMT_BYTES, FMT_NUMBER } from '../../src';
-import { closeOpenConnection, getSystemTestBackend } from '../shared_fixtures/system_tests_utils';
-import { toAllVariants } from '../shared_fixtures/utils';
+import Web3, { FMT_BYTES, FMT_NUMBER } from '../../../src';
+import {
+	closeOpenConnection,
+	getSystemTestBackend,
+} from '../../shared_fixtures/system_tests_utils';
+import { toAllVariants } from '../../shared_fixtures/utils';
 import {
 	getSystemE2ETestProvider,
-	getE2ETestContractAddress,
 	getE2EFixture,
 	getRecentBlock,
 	isRecentState,
@@ -31,7 +33,7 @@ import {
 	RecentBlock,
 	resolveStateBlock,
 	StateBlock,
-} from './e2e_utils';
+} from '../e2e_utils';
 
 describe(`${getSystemTestBackend()} tests - getCode`, () => {
 	const provider = getSystemE2ETestProvider();
@@ -61,7 +63,7 @@ describe(`${getSystemTestBackend()} tests - getCode`, () => {
 		const result = await queryState(
 			async () =>
 				web3.qrl.getCode(
-					getE2ETestContractAddress(),
+					getE2EFixture().contract.address,
 					resolveStateBlock(block, recentBlock),
 					{
 						number: FMT_NUMBER.HEX,

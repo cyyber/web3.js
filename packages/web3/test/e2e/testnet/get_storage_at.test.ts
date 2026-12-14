@@ -16,19 +16,22 @@ along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
 /* eslint-disable jest/no-conditional-expect */
 
-import Web3, { Numbers } from '../../src';
+import Web3, { Numbers } from '../../../src';
 import {
 	getSystemE2ETestProvider,
-	getE2ETestContractAddress,
+	getE2EFixture,
 	getRecentBlock,
 	isRecentState,
 	queryState,
 	RecentBlock,
 	resolveStateBlock,
 	StateBlock,
-} from './e2e_utils';
-import { closeOpenConnection, getSystemTestBackend } from '../shared_fixtures/system_tests_utils';
-import { toAllVariants } from '../shared_fixtures/utils';
+} from '../e2e_utils';
+import {
+	closeOpenConnection,
+	getSystemTestBackend,
+} from '../../shared_fixtures/system_tests_utils';
+import { toAllVariants } from '../../shared_fixtures/utils';
 
 describe(`${getSystemTestBackend()} tests - getStorageAt`, () => {
 	const provider = getSystemE2ETestProvider();
@@ -68,7 +71,7 @@ describe(`${getSystemTestBackend()} tests - getStorageAt`, () => {
 		const result = await queryState(
 			async () =>
 				web3.qrl.getStorageAt(
-					getE2ETestContractAddress(),
+					getE2EFixture().contract.address,
 					storageSlot,
 					resolveStateBlock(block, recentBlock),
 				),
