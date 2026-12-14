@@ -14,21 +14,62 @@ GNU Lesser General Public License for more details.
 You should have received a copy of the GNU Lesser General Public License
 along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
+/* eslint-disable jest/no-conditional-expect */
+
 import { isBigInt, isHexStrict, isNumber, isString } from '@theqrl/web3-validator';
 import { toHex } from '@theqrl/web3-utils';
 
 import Web3, { FMT_BYTES, FMT_NUMBER } from '../../src';
-import { getSystemE2ETestProvider } from './e2e_utils';
+import { getSystemE2ETestProvider, getE2EFixture } from './e2e_utils';
 import { closeOpenConnection, getSystemTestBackend } from '../shared_fixtures/system_tests_utils';
 import { toAllVariants } from '../shared_fixtures/utils';
-import { mainnetBlockData } from './fixtures/mainnet';
+
+const numberInFormat = (value: number, format: string) => {
+	switch (format) {
+		case 'NUMBER_NUMBER':
+			return value;
+		case 'NUMBER_HEX':
+			return toHex(value);
+		case 'NUMBER_STR':
+			return `${value}`;
+		case 'NUMBER_BIGINT':
+			return BigInt(value);
+		default:
+			throw new Error('Unhandled format');
+	}
+};
+
+const expectNumberInFormat = (result: string | number | bigint, format: string) => {
+	switch (format) {
+		case 'NUMBER_NUMBER':
+			expect(isNumber(result as number)).toBeTruthy();
+			break;
+		case 'NUMBER_HEX':
+			expect(isHexStrict(result)).toBeTruthy();
+			break;
+		case 'NUMBER_STR':
+			expect(isString(result)).toBeTruthy();
+			break;
+		case 'NUMBER_BIGINT':
+			expect(isBigInt(result)).toBeTruthy();
+			break;
+		default:
+			throw new Error('Unhandled format');
+	}
+};
 
 describe(`${getSystemTestBackend()} tests - getBlockTransactionCount`, () => {
 	const provider = getSystemE2ETestProvider();
-	// const blockData = getSystemTestBackend() === 'sepolia' ? sepoliaBlockData : mainnetBlockData;
-	// const expectedTransactionCount = getSystemTestBackend() === 'sepolia' ? 30 : 196;
-	const blockData = mainnetBlockData;
-	const expectedTransactionCount = 196;
+	const fixture = getE2EFixture();
+	const blockData = {
+		earliest: 'earliest',
+		latest: 'latest',
+		pending: 'pending',
+		finalized: 'finalized',
+		safe: 'safe',
+		blockNumber: fixture.block.number,
+		blockHash: fixture.block.hash,
+	} as const;
 
 	let web3: Web3;
 
@@ -42,14 +83,7 @@ describe(`${getSystemTestBackend()} tests - getBlockTransactionCount`, () => {
 
 	it.each(
 		toAllVariants<{
-			block:
-				| 'earliest'
-				| 'latest'
-				| 'pending'
-				| 'finalized'
-				| 'safe'
-				| 'blockHash'
-				| 'blockNumber';
+			block: keyof typeof blockData;
 			format: string;
 		}>({
 			block: [
@@ -70,47 +104,9 @@ describe(`${getSystemTestBackend()} tests - getBlockTransactionCount`, () => {
 		});
 
 		if (block === 'blockHash' || block === 'blockNumber') {
-			switch (format) {
-				case 'NUMBER_NUMBER':
-					// eslint-disable-next-line jest/no-conditional-expect
-					expect(result).toBe(expectedTransactionCount);
-					break;
-				case 'NUMBER_HEX':
-					// eslint-disable-next-line jest/no-conditional-expect
-					expect(result).toBe(toHex(expectedTransactionCount));
-					break;
-				case 'NUMBER_STR':
-					// eslint-disable-next-line jest/no-conditional-expect
-					expect(result).toBe(`${expectedTransactionCount}`);
-					break;
-				case 'NUMBER_BIGINT':
-					// eslint-disable-next-line jest/no-conditional-expect
-					expect(result).toBe(BigInt(expectedTransactionCount));
-					break;
-				default:
-					throw new Error('Unhandled format');
-			}
+			expect(result).toBe(numberInFormat(fixture.block.transactionCount, format));
 		} else {
-			switch (format) {
-				case 'NUMBER_NUMBER':
-					// eslint-disable-next-line jest/no-conditional-expect
-					expect(isNumber(result)).toBeTruthy();
-					break;
-				case 'NUMBER_HEX':
-					// eslint-disable-next-line jest/no-conditional-expect
-					expect(isHexStrict(result)).toBeTruthy();
-					break;
-				case 'NUMBER_STR':
-					// eslint-disable-next-line jest/no-conditional-expect
-					expect(isString(result)).toBeTruthy();
-					break;
-				case 'NUMBER_BIGINT':
-					// eslint-disable-next-line jest/no-conditional-expect
-					expect(isBigInt(result)).toBeTruthy();
-					break;
-				default:
-					throw new Error('Unhandled format');
-			}
+			expectNumberInFormat(result, format);
 		}
 	});
 });

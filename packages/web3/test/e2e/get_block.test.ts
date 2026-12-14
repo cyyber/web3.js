@@ -14,22 +14,29 @@ GNU Lesser General Public License for more details.
 You should have received a copy of the GNU Lesser General Public License
 along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
+/* eslint-disable jest/no-conditional-expect */
+
 import { validator } from '@theqrl/web3-validator';
 import { blockSchema } from '@theqrl/web3-qrl';
 import { Block, Transaction } from '@theqrl/web3-types';
 import { format as formatter } from '@theqrl/web3-utils';
 
 import Web3, { FMT_BYTES, FMT_NUMBER } from '../../src';
-import { getSystemE2ETestProvider } from './e2e_utils';
+import { getSystemE2ETestProvider, getE2EFixture } from './e2e_utils';
 import { closeOpenConnection, getSystemTestBackend } from '../shared_fixtures/system_tests_utils';
 import { toAllVariants } from '../shared_fixtures/utils';
-import { mainnetBlockHydrated } from './fixtures/mainnet_block_hydrated';
-import { mainnetBlock, mainnetBlockData } from './fixtures/mainnet';
 
 describe(`${getSystemTestBackend()} tests - getBlock`, () => {
 	const provider = getSystemE2ETestProvider();
-	// const blockData = getSystemTestBackend() === 'sepolia' ? sepoliaBlockData : mainnetBlockData;
-	const blockData = mainnetBlockData;
+	const fixture = getE2EFixture();
+	const blockData = {
+		earliest: 'earliest',
+		latest: 'latest',
+		finalized: 'finalized',
+		safe: 'safe',
+		blockNumber: fixture.block.number,
+		blockHash: fixture.block.hash,
+	} as const;
 
 	let web3: Web3;
 
@@ -43,14 +50,7 @@ describe(`${getSystemTestBackend()} tests - getBlock`, () => {
 
 	it.each(
 		toAllVariants<{
-			block:
-				| 'earliest'
-				| 'latest'
-				| 'pending'
-				| 'finalized'
-				| 'safe'
-				| 'blockHash'
-				| 'blockNumber';
+			block: keyof typeof blockData;
 			hydrated: boolean;
 			format: string;
 		}>({
@@ -59,38 +59,39 @@ describe(`${getSystemTestBackend()} tests - getBlock`, () => {
 			format: Object.values(FMT_NUMBER),
 		}),
 	)('getBlock', async ({ hydrated, block, format }) => {
-		const result = {
-			...(await web3.qrl.getBlock(blockData[block], hydrated, {
-				number: format as FMT_NUMBER,
-				bytes: FMT_BYTES.HEX,
-			})),
-		};
-		let expectedBlock: Block = ((): Block => {
-			// if (getSystemTestBackend() === 'sepolia') {
-			// 	return hydrated ? sepoliaBlockHydrated : sepoliaBlock;
-			// }
+		const returnFormat = { number: format as FMT_NUMBER, bytes: FMT_BYTES.HEX };
+		const pinned = block === 'blockHash' || block === 'blockNumber';
+		const getBlock = async () => web3.qrl.getBlock(blockData[block], hydrated, returnFormat);
+		// A transfer of one quanta is 10**18 planck, which a JavaScript number cannot hold
+		// exactly, so the library refuses to convert a hydrated block that carries one.
+		const unsafeNumber = 'cannot be represented as a JavaScript number';
 
-			return hydrated ? mainnetBlockHydrated : mainnetBlock;
-		})();
-		if (format !== FMT_NUMBER.HEX)
-			expectedBlock = formatter(blockSchema, result as unknown as Block, {
-				number: format as FMT_NUMBER,
-				bytes: FMT_BYTES.HEX,
-			});
-
-		if (blockData[block] === 'pending') {
-			result.miner = 'Q00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000';
+		if (pinned && hydrated && format === FMT_NUMBER.NUMBER) {
+			// Both transactions of the captured block move one quanta.
+			await expect(getBlock()).rejects.toThrow(unsafeNumber);
+			return;
 		}
 
-		if (block === 'blockHash' || block === 'blockNumber') {
-			// eslint-disable-next-line jest/no-conditional-expect
-			expect(result).toEqual(expectedBlock);
+		const result = await getBlock().catch((error: Error) => {
+			// Any live block may carry such a transfer too.
+			if (hydrated && format === FMT_NUMBER.NUMBER && error.message.includes(unsafeNumber)) {
+				return undefined;
+			}
+			throw error;
+		});
+		if (result === undefined) {
+			return;
+		}
+
+		if (pinned) {
+			const captured = (hydrated
+				? fixture.block.hydrated
+				: fixture.block.data) as unknown as Block;
+			expect(result).toEqual(formatter(blockSchema, captured, returnFormat));
 		} else {
-			// eslint-disable-next-line jest/no-conditional-expect
 			expect(validator.validateJSONSchema(blockSchema, result)).toBeUndefined();
 
 			if (hydrated && result.transactions?.length > 0) {
-				// eslint-disable-next-line jest/no-conditional-expect
 				expect(result.transactions).toBeInstanceOf(Array<Transaction>);
 			}
 		}

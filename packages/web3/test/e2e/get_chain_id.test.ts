@@ -17,14 +17,28 @@ along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 import { toHex } from '@theqrl/web3-utils';
 
 import Web3, { FMT_BYTES, FMT_NUMBER } from '../../src';
-import { getSystemE2ETestProvider } from './e2e_utils';
+import { getSystemE2ETestProvider, getE2EFixture } from './e2e_utils';
 import { closeOpenConnection, getSystemTestBackend } from '../shared_fixtures/system_tests_utils';
 import { toAllVariants } from '../shared_fixtures/utils';
 
+const numberInFormat = (value: number, format: string) => {
+	switch (format) {
+		case 'NUMBER_NUMBER':
+			return value;
+		case 'NUMBER_HEX':
+			return toHex(value);
+		case 'NUMBER_STR':
+			return `${value}`;
+		case 'NUMBER_BIGINT':
+			return BigInt(value);
+		default:
+			throw new Error('Unhandled format');
+	}
+};
+
 describe(`${getSystemTestBackend()} tests - getChainId`, () => {
 	const provider = getSystemE2ETestProvider();
-	// const expectedChainId = getSystemTestBackend() === 'sepolia' ? 11155111 : 1;
-	const expectedChainId = 1;
+	const expectedChainId = Number(getE2EFixture().network.chainId);
 
 	let web3: Web3;
 
@@ -48,25 +62,6 @@ describe(`${getSystemTestBackend()} tests - getChainId`, () => {
 			bytes: FMT_BYTES.HEX,
 		});
 
-		switch (format) {
-			case 'NUMBER_NUMBER':
-				// eslint-disable-next-line jest/no-conditional-expect
-				expect(result).toBe(expectedChainId);
-				break;
-			case 'NUMBER_HEX':
-				// eslint-disable-next-line jest/no-conditional-expect
-				expect(result).toBe(toHex(expectedChainId));
-				break;
-			case 'NUMBER_STR':
-				// eslint-disable-next-line jest/no-conditional-expect
-				expect(result).toBe(`${expectedChainId}`);
-				break;
-			case 'NUMBER_BIGINT':
-				// eslint-disable-next-line jest/no-conditional-expect
-				expect(result).toBe(BigInt(expectedChainId));
-				break;
-			default:
-				throw new Error('Unhandled format');
-		}
+		expect(result).toBe(numberInFormat(expectedChainId, format));
 	});
 });

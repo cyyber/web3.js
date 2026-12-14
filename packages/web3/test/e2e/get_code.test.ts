@@ -14,39 +14,35 @@ GNU Lesser General Public License for more details.
 You should have received a copy of the GNU Lesser General Public License
 along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
+/* eslint-disable jest/no-conditional-expect */
+
 import { hexToBytes } from '@theqrl/web3-utils';
 
-import Web3, { FMT_BYTES, FMT_NUMBER } from '../../../src';
+import Web3, { FMT_BYTES, FMT_NUMBER } from '../../src';
+import { closeOpenConnection, getSystemTestBackend } from '../shared_fixtures/system_tests_utils';
+import { toAllVariants } from '../shared_fixtures/utils';
 import {
-	closeOpenConnection,
-	getSystemTestBackend,
-} from '../../shared_fixtures/system_tests_utils';
-import { toAllVariants } from '../../shared_fixtures/utils';
-import { getSystemE2ETestProvider, getE2ETestContractAddress } from '../e2e_utils';
-import { mainnetCode } from '../fixtures/mainnet';
+	getSystemE2ETestProvider,
+	getE2ETestContractAddress,
+	getE2EFixture,
+	getRecentBlock,
+	isRecentState,
+	queryState,
+	RecentBlock,
+	resolveStateBlock,
+	StateBlock,
+} from './e2e_utils';
 
 describe(`${getSystemTestBackend()} tests - getCode`, () => {
 	const provider = getSystemE2ETestProvider();
-	const blockData: {
-		latest: 'latest';
-		pending: 'pending';
-		finalized: 'finalized';
-		safe: 'safe';
-		blockNumber: number;
-		blockHash: string;
-	} = {
-		latest: 'latest',
-		pending: 'pending',
-		finalized: 'finalized',
-		safe: 'safe',
-		blockNumber: 17029884,
-		blockHash: '0x2850e4a813762b2de589fa5268eacb92572defaf9520608deb129699e504cab2',
-	};
+	const expectedCode = getE2EFixture().contract.code;
 
 	let web3: Web3;
+	let recentBlock: RecentBlock;
 
-	beforeAll(() => {
+	beforeAll(async () => {
 		web3 = new Web3(provider);
+		recentBlock = await getRecentBlock(web3);
 	});
 
 	afterAll(async () => {
@@ -55,26 +51,35 @@ describe(`${getSystemTestBackend()} tests - getCode`, () => {
 
 	it.each(
 		toAllVariants<{
-			block: 'latest' | 'pending' | 'finalized' | 'safe' | 'blockHash' | 'blockNumber';
+			block: StateBlock;
 			format: string;
 		}>({
 			block: ['latest', 'pending', 'safe', 'finalized', 'blockHash', 'blockNumber'],
 			format: Object.values(FMT_BYTES),
 		}),
 	)('should getCode for deployed contract', async ({ block, format }) => {
-		const result = await web3.qrl.getCode(getE2ETestContractAddress(), blockData[block], {
-			number: FMT_NUMBER.HEX,
-			bytes: format as FMT_BYTES,
-		});
+		const result = await queryState(
+			async () =>
+				web3.qrl.getCode(
+					getE2ETestContractAddress(),
+					resolveStateBlock(block, recentBlock),
+					{
+						number: FMT_NUMBER.HEX,
+						bytes: format as FMT_BYTES,
+					},
+				),
+			isRecentState(block),
+		);
+		if (result === undefined) {
+			return;
+		}
 
 		switch (format) {
 			case 'BYTES_HEX':
-				// eslint-disable-next-line jest/no-conditional-expect
-				expect(result).toBe(mainnetCode);
+				expect(result).toBe(expectedCode);
 				break;
 			case 'BYTES_UINT8ARRAY':
-				// eslint-disable-next-line jest/no-conditional-expect
-				expect(result).toStrictEqual(new Uint8Array(hexToBytes(mainnetCode)));
+				expect(result).toStrictEqual(new Uint8Array(hexToBytes(expectedCode)));
 				break;
 			default:
 				throw new Error('Unhandled format');

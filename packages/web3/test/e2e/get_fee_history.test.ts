@@ -17,34 +17,20 @@ along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 import { feeHistorySchema } from '@theqrl/web3-qrl';
 
 import Web3, { FMT_BYTES, FMT_NUMBER, Numbers } from '../../src';
-import { getSystemE2ETestProvider } from './e2e_utils';
+import { getSystemE2ETestProvider, getE2EFixture } from './e2e_utils';
 import { closeOpenConnection, getSystemTestBackend } from '../shared_fixtures/system_tests_utils';
 import { toAllVariants } from '../shared_fixtures/utils';
 
-describe(`${getSystemTestBackend()} tests - estimateGas`, () => {
+describe(`${getSystemTestBackend()} tests - getFeeHistory`, () => {
 	const provider = getSystemE2ETestProvider();
-	const blockData: {
-		earliest: 'earliest';
-		latest: 'latest';
-		pending: 'pending';
-		finalized: 'finalized';
-		safe: 'safe';
-		blockNumber: number;
-		blockHash: string;
-	} = {
+	const blockData = {
 		earliest: 'earliest',
 		latest: 'latest',
 		pending: 'pending',
 		finalized: 'finalized',
 		safe: 'safe',
-		// blockNumber: getSystemTestBackend() === 'sepolia' ? 3240768 : 17029884,
-		blockNumber: 17029884,
-		// blockHash:
-		// 	getSystemTestBackend() === 'sepolia'
-		// 		? '0xe5e66eab79bf9236eface52c33ecdbad381069e533dc70e3f54e2f7727b5f6ca'
-		// 		: '0x2850e4a813762b2de589fa5268eacb92572defaf9520608deb129699e504cab2',
-		blockHash: '0x2850e4a813762b2de589fa5268eacb92572defaf9520608deb129699e504cab2',
-	};
+		blockNumber: getE2EFixture().block.number,
+	} as const;
 
 	let web3: Web3;
 
@@ -59,7 +45,7 @@ describe(`${getSystemTestBackend()} tests - estimateGas`, () => {
 	it.each(
 		toAllVariants<{
 			blockCount: Numbers;
-			newestBlock: 'earliest' | 'latest' | 'pending' | 'finalized' | 'safe' | 'blockNumber';
+			newestBlock: keyof typeof blockData;
 			rewardPercentiles: Numbers[];
 			format: string;
 		}>({
@@ -81,6 +67,7 @@ describe(`${getSystemTestBackend()} tests - estimateGas`, () => {
 
 		const resultKeys = Object.keys(result);
 		const schemaProperties = Object.keys(feeHistorySchema.properties);
+		expect(resultKeys.length).toBeGreaterThan(0);
 		resultKeys.forEach(prop => expect(schemaProperties).toContain(prop));
 	});
 });

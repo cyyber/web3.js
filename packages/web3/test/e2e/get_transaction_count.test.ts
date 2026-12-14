@@ -14,21 +14,31 @@ GNU Lesser General Public License for more details.
 You should have received a copy of the GNU Lesser General Public License
 along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
+/* eslint-disable jest/no-conditional-expect */
+
 import Web3 from '../../src';
-import { getSystemE2ETestProvider, getE2ETestAccountAddress } from './e2e_utils';
+import {
+	getSystemE2ETestProvider,
+	getE2ETestAccountAddress,
+	getRecentBlock,
+	isRecentState,
+	queryState,
+	RecentBlock,
+	resolveStateBlock,
+	StateBlock,
+} from './e2e_utils';
 import { closeOpenConnection, getSystemTestBackend } from '../shared_fixtures/system_tests_utils';
 import { toAllVariants } from '../shared_fixtures/utils';
-import { mainnetBlockData } from './fixtures/mainnet';
 
 describe(`${getSystemTestBackend()} tests - getTransactionCount`, () => {
 	const provider = getSystemE2ETestProvider();
-	// const blockData = getSystemTestBackend() === 'sepolia' ? sepoliaBlockData : mainnetBlockData;
-	const blockData = mainnetBlockData;
 
 	let web3: Web3;
+	let recentBlock: RecentBlock;
 
-	beforeAll(() => {
+	beforeAll(async () => {
 		web3 = new Web3(provider);
+		recentBlock = await getRecentBlock(web3);
 	});
 
 	afterAll(async () => {
@@ -37,14 +47,7 @@ describe(`${getSystemTestBackend()} tests - getTransactionCount`, () => {
 
 	it.each(
 		toAllVariants<{
-			block:
-				| 'earliest'
-				| 'latest'
-				| 'pending'
-				| 'finalized'
-				| 'safe'
-				| 'blockHash'
-				| 'blockNumber';
+			block: StateBlock;
 		}>({
 			block: [
 				'earliest',
@@ -57,18 +60,27 @@ describe(`${getSystemTestBackend()} tests - getTransactionCount`, () => {
 			],
 		}),
 	)('getTransactionCount', async ({ block }) => {
-		const result = await web3.qrl.getTransactionCount(
-			getE2ETestAccountAddress(),
-			blockData[block],
+		const result = await queryState(
+			async () =>
+				web3.qrl.getTransactionCount(
+					getE2ETestAccountAddress(),
+					resolveStateBlock(block, recentBlock),
+				),
+			isRecentState(block),
 		);
+		if (result === undefined) {
+			return;
+		}
 
-		if (block === 'blockHash' || block === 'blockNumber') {
-			const expectedTxCount = getSystemTestBackend() === 'sepolia' ? BigInt(1) : BigInt(11);
-			// eslint-disable-next-line jest/no-conditional-expect
-			expect(result).toBe(expectedTxCount);
-		} else {
-			// eslint-disable-next-line jest/no-conditional-expect
-			expect(typeof result).toBe('bigint');
+		expect(typeof result).toBe('bigint');
+
+		if (block === 'blockHash') {
+			expect(result).toBe(
+				await web3.qrl.getTransactionCount(
+					getE2ETestAccountAddress(),
+					recentBlock.blockNumber,
+				),
+			);
 		}
 	});
 });

@@ -15,13 +15,13 @@ You should have received a copy of the GNU Lesser General Public License
 along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
 import Web3 from '../../src';
-import { getSystemE2ETestProvider } from './e2e_utils';
+import { getSystemE2ETestProvider, getE2EFixture } from './e2e_utils';
 import { closeOpenConnection, getSystemTestBackend } from '../shared_fixtures/system_tests_utils';
 
 describe(`${getSystemTestBackend()} tests - getId`, () => {
 	const provider = getSystemE2ETestProvider();
-	// const expectedChainId = getSystemTestBackend() === 'sepolia' ? BigInt(11155111) : BigInt(1);
-	const expectedChainId = BigInt(1);
+	// go-qrl's network id is the chain id unless the node was started with another one.
+	const expectedNetworkId = BigInt(getE2EFixture().network.chainId);
 
 	let web3: Web3;
 
@@ -35,6 +35,6 @@ describe(`${getSystemTestBackend()} tests - getId`, () => {
 
 	it('should get the network id for the connected node', async () => {
 		const result = await web3.qrl.net.getId();
-		expect(result).toBe(expectedChainId);
+		expect(result).toBe(expectedNetworkId);
 	});
 });

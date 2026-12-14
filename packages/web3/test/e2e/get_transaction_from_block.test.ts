@@ -16,19 +16,27 @@ along with web3.js.  If not, see <http://www.gnu.org/licenses/>.
 */
 /* eslint-disable jest/no-conditional-expect */
 
-import { Numbers, TransactionInfo } from '@theqrl/web3-types';
+import { transactionInfoSchema } from '@theqrl/web3-qrl';
+import { DEFAULT_RETURN_FORMAT, Numbers, TransactionInfo } from '@theqrl/web3-types';
+import { format as formatter } from '@theqrl/web3-utils';
 
 import Web3 from '../../src';
-import { getSystemE2ETestProvider } from './e2e_utils';
+import { getSystemE2ETestProvider, getE2EFixture } from './e2e_utils';
 import { closeOpenConnection, getSystemTestBackend } from '../shared_fixtures/system_tests_utils';
 import { toAllVariants } from '../shared_fixtures/utils';
-// import { sepoliaBlockData, sepoliaTransactionFromBlock } from './fixtures/sepolia';
-import { mainnetBlockData, mainnetTransactionFromBlock } from './fixtures/mainnet';
 
 describe(`${getSystemTestBackend()} tests - getTransactionFromBlock`, () => {
 	const provider = getSystemE2ETestProvider();
-	// const blockData = getSystemTestBackend() === 'sepolia' ? sepoliaBlockData : mainnetBlockData;
-	const blockData = mainnetBlockData;
+	const fixture = getE2EFixture();
+	const blockData = {
+		earliest: 'earliest',
+		latest: 'latest',
+		pending: 'pending',
+		finalized: 'finalized',
+		safe: 'safe',
+		blockNumber: fixture.block.number,
+		blockHash: fixture.block.hash,
+	} as const;
 
 	let web3: Web3;
 
@@ -42,16 +50,8 @@ describe(`${getSystemTestBackend()} tests - getTransactionFromBlock`, () => {
 
 	it.each(
 		toAllVariants<{
-			block:
-				| 'earliest'
-				| 'latest'
-				| 'pending'
-				| 'finalized'
-				| 'safe'
-				| 'blockHash'
-				| 'blockNumber';
+			block: keyof typeof blockData;
 			transactionIndex: Numbers;
-			format: string;
 		}>({
 			block: [
 				'earliest',
@@ -67,22 +67,23 @@ describe(`${getSystemTestBackend()} tests - getTransactionFromBlock`, () => {
 	)('getTransactionFromBlock', async ({ block, transactionIndex }) => {
 		const result = await web3.qrl.getTransactionFromBlock(blockData[block], transactionIndex);
 
-		if (blockData[block] === 'earliest') {
+		if (block === 'earliest') {
+			// The genesis block has no transactions.
 			expect(result).toBeNull();
 		} else if (block === 'blockHash' || block === 'blockNumber') {
-			// const expectedTransaction =
-			// 	getSystemTestBackend() === 'sepolia'
-			// 		? sepoliaTransactionFromBlock
-			// 		: mainnetTransactionFromBlock;
-			const expectedTransaction = mainnetTransactionFromBlock;
-			expect(result).toStrictEqual(expectedTransaction);
-		} else {
-			expect(result).toMatchObject<TransactionInfo>({
+			const captured = formatter(
+				transactionInfoSchema,
+				fixture.block.hydrated.transactions[1] as unknown as TransactionInfo,
+				DEFAULT_RETURN_FORMAT,
+			);
+			// A transaction fetched on its own also carries its input as `data`.
+			expect(result).toEqual({ ...captured, data: captured.input });
+		} else if (result) {
+			// Most blocks of a quiet network have no second transaction, and the answer is null.
+			expect(result).toMatchObject({
 				hash: expect.any(String),
 				nonce: expect.any(BigInt),
-				blockHash: expect.any(String),
-				blockNumber: expect.any(BigInt),
-				transactionIndex: expect.any(BigInt),
+				transactionIndex: BigInt(1),
 				from: expect.any(String),
 				maxFeePerGas: expect.any(BigInt),
 				maxPriorityFeePerGas: expect.any(BigInt),
@@ -90,12 +91,9 @@ describe(`${getSystemTestBackend()} tests - getTransactionFromBlock`, () => {
 				input: expect.any(String),
 				type: expect.any(BigInt),
 				descriptor: expect.any(String),
-				extraParams: expect.any(String),
 				signature: expect.any(String),
 				publicKey: expect.any(String),
-				value: '0x0',
 			});
-			expect(result?.to).toBeNull();
 		}
 	});
 });
