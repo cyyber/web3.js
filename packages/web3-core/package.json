@@ -58,7 +58,7 @@
 	"devDependencies": {
 		"@theqrl/eslint-config-base-web3": "workspace:^",
 		"@types/jest": "30.0.0",
-		"@types/jest-when": "3.5.5",
+		"@types/jest-when": "4.0.0",
 		"@types/ws": "8.18.2",
 		"@typescript-eslint/eslint-plugin": "8.75.0",
 		"@typescript-eslint/parser": "8.75.0",
