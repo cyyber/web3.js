@@ -38,6 +38,10 @@ describe('[Common]: Parameter access for param(), paramByHardfork()', () => {
 		expect(c.param('gasPrices', 'shake256Word')).toEqual(BigInt(48));
 		expect(c.param('gasPrices', 'xmssVerifyHash')).toEqual(BigInt(96));
 
+		// The SHA-512 precompile (0x08).
+		expect(c.param('gasPrices', 'sha512')).toEqual(BigInt(60));
+		expect(c.param('gasPrices', 'sha512Word')).toEqual(BigInt(12));
+
 		// The transient storage opcodes of EIP-1153.
 		expect(c.param('gasPrices', 'tstore')).toEqual(BigInt(100));
 		expect(c.param('gasPrices', 'tload')).toEqual(BigInt(100));

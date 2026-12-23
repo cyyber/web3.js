@@ -4,7 +4,7 @@
 
 For Web3 integration checks, a standalone execution node can run without the
 beacon and validator services. It runs go-qrl at commit
-[`62b85c79`](https://github.com/theQRL/go-qrl/commit/62b85c79694680b6f5458471dd5af247047b8d0b),
+[`96686cb8`](https://github.com/theQRL/go-qrl/commit/96686cb809c86caa53973468afdba1619d19c714),
 with the ten public accounts in `scripts/accounts.json` and Clef signing rules
 restricted to those accounts.
 Hash-based archive storage retains historical state for `earliest` block queries.
@@ -12,12 +12,12 @@ An Engine API driver produces blocks and advances finalized fork choice every
 32 blocks. This exercises the real execution client; consensus-client and
 validator behavior still requires the Kurtosis network below.
 
-That commit is on go-qrl `main`, after the 0.3.3 release, and still reports its
-version as `0.3.3-stable`. It has the Keccak-512 hashes and the 512-bit storage
-keys that the SDK follows. The published images stop at 0.3.3, which has
+That commit is on go-qrl `dev`, after the 0.3.3 release, and reports its
+version as `0.4.0-rc.1`. It has the Keccak-512 hashes and the 512-bit storage
+keys that the SDK follows, and the SHA-512 precompile at `0x08`. The published images stop at 0.3.3, which has
 neither: it answers `qrl_createAccessList` with 32-byte storage keys. The
 launcher therefore builds go-qrl's `Dockerfile.alltools` from the pinned commit
-on its first start and reuses the image, `web3-go-qrl:62b85c796946`, afterwards.
+on its first start and reuses the image, `web3-go-qrl:96686cb809c8`, afterwards.
 The build:
 
 - runs on the launcher's two CPUs, with Docker's classic builder, because

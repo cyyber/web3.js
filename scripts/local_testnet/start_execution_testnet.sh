@@ -9,11 +9,11 @@ STATE_DIR="${1:-$(mktemp -d /tmp/web3-execution.XXXXXX)}"
 mkdir -p -- "$STATE_DIR"
 STATE_DIR="$(cd -- "$STATE_DIR" && pwd)"
 CONTAINER="web3-execution-$$"
-# go-qrl main at this commit has the 512-bit storage keys and Keccak-512 hashes that the SDK
+# go-qrl dev at this commit has the 512-bit storage keys and Keccak-512 hashes that the SDK
 # follows. The published images stop at 0.3.3, which has neither, so the all-tools image (gqrl
 # and the matching clef) is built from this commit once and reused. GO_QRL_IMAGE, when set,
 # names the image to run instead.
-GO_QRL_COMMIT=62b85c79694680b6f5458471dd5af247047b8d0b
+GO_QRL_COMMIT=96686cb809c86caa53973468afdba1619d19c714
 IMAGE="${GO_QRL_IMAGE:-web3-go-qrl:${GO_QRL_COMMIT:0:12}}"
 # Pin the launcher, its children and the container to the same two host CPUs.
 CPU_SET=0,1

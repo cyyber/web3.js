@@ -31,7 +31,8 @@ const write = (name, content) =>
 const alloc = Object.fromEntries(
 	accounts.map(account => [account.address, { balance: `0x${(10n ** 27n).toString(16)}` }]),
 );
-for (const precompile of [1, 2, 3, 4, 5])
+// go-qrl's precompiles, which its own developer genesis funds with one planck each.
+for (const precompile of [1, 2, 3, 4, 5, 6, 7, 8])
 	alloc[`Q${precompile.toString(16).padStart(128, '0')}`] = { balance: '0x1' };
 write(
 	'genesis.json',

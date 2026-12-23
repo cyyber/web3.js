@@ -174,6 +174,14 @@ export default {
 			v: 48,
 			d: "Once per 64-byte word of the SHAKE256 precompile's input",
 		},
+		sha512: {
+			v: 60,
+			d: 'Base gas cost of the SHA-512 precompile (address 0x08)',
+		},
+		sha512Word: {
+			v: 12,
+			d: "Once per 64-byte word of the SHA-512 precompile's input",
+		},
 		stop: {
 			v: 0,
 			d: 'Base fee of the STOP opcode',
