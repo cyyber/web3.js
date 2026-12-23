@@ -21,3 +21,20 @@
 # Re-assessed 2026-10-23: braces 3.0.3 (2024-05-21) is still the latest release and no
 # fixed version exists; the exposure is unchanged (tooling-only, trusted glob patterns).
 CVE-2026-93687  # unreachable: tooling-only, trusted glob patterns; revisit by 2027-01-29
+
+# domutils 2.8.0 and 3.2.2: memory exhaustion (CVE-2026-145164) and a quadratic
+# removal algorithm (CVE-2026-145165), fixed only in domutils 4.1.0.
+# domutils is reached only through docs build tooling: cheerio (Docusaurus
+# blog plugin), svgo and renderkid. The documents it walks are the
+# repository's own docs pages and SVG assets and the output of those tools,
+# not RPC or user input. No shipped Web3 runtime dependency uses domutils.
+# The fixed version cannot be forced: css-select 4 and 5, which those tools
+# use, need the domutils 3 interface and fail with domutils 4 ("adapter.isTag
+# is not a function"), and css-select 7, which supports domutils 4, lacks the
+# entry point cheerio-select calls. cheerio 1.2.0, Docusaurus 3.10.2 and
+# renderkid 3.0.0, the latest releases on 2026-12-24, still ask for domutils 2
+# or 3.
+# Remove these exceptions when cheerio, svgo and renderkid accept domutils 4,
+# or when a fixed domutils 2 or 3 release ships, and add an override instead.
+CVE-2026-145164  # unreachable: docs build tooling only, repository-owned HTML and SVG; revisit by 2027-01-29
+CVE-2026-145165  # unreachable: docs build tooling only, repository-owned HTML and SVG; revisit by 2027-01-29
