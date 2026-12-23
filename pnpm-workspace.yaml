@@ -70,6 +70,10 @@ overrides:
   "js-yaml@>=3.0.0 <3.15.2": "3.15.2"
   "js-yaml@>=4.0.0 <4.3.2": "4.3.2"
   "nanoid@<3.3.18": "3.3.18"
+  # CVE-2026-133245 — parse5 DoS on malformed Unicode surrogate input (high);
+  # docs tooling via cheerio (Docusaurus blog plugin) and rehype-raw. parse5 8
+  # is ESM only, which Node.js 22.12 and later load from CommonJS.
+  "parse5@>=7.0.0 <8.1.1": "8.1.1"
   # October 2026 audit: docs/build/release-tooling security fixes.
   "compression@<1.8.2": "1.8.2"
   # CVE-2026-116689 — cross-realm sensitiveHeaders bypass (high); @theqrl/hypc.

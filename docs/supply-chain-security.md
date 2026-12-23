@@ -250,6 +250,7 @@ they execute on developer and CI machines, so they are remediated the same way.
 | `js-yaml@>=3.0.0 <3.15.2` | `3.15.2` | GHSA-2883-xcg3-v3hh and GHSA-5p4m-2wfm-xmqj parsing DoS (high), js-yaml 3 line. |
 | `js-yaml@>=4.0.0 <4.3.2` | `4.3.2` | GHSA-2883-xcg3-v3hh and GHSA-5p4m-2wfm-xmqj parsing DoS (high), js-yaml 4 line. |
 | `nanoid@<3.3.18` | `3.3.18` | GHSA-2v37-7h3g-55p8 and GHSA-28wg-ghj8-5hjv DoS (high); via the Docusaurus/webpack graph. |
+| `parse5@>=7.0.0 <8.1.1` | `8.1.1` | CVE-2026-133245 DoS on malformed Unicode surrogate input (high); docs tooling via `cheerio` (Docusaurus blog plugin) and `rehype-raw`. parse5 8 is ESM only, which Node.js 22.12 and later load from CommonJS. No `cheerio` release asks for parse5 8; its HTML parsing and serialization were checked with the override. |
 | `compression@<1.8.2` | `1.8.2` | CVE-2026-87776 memory leak on prematurely closed responses (high). |
 | `follow-redirects@<1.16.2` | `1.16.2` | CVE-2026-116689 cross-realm `sensitiveHeaders` bypass (high), plus CVE-2026-111755 / CVE-2026-111756 cross-origin credential disclosure (high). |
 | `http-cache-semantics@<4.3.0` | `4.3.0` | Source-backed upstream release fixing Vary handling (CVE-2026-93750); the separate max-stale report CVE-2026-93748 against 4.2.0 is [disputed by the maintainer](https://github.com/kornelski/http-cache-semantics/issues/56). |
